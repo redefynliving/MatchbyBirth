@@ -6,30 +6,20 @@ import BackButton from '@/components/BackButton.jsx';
 import { usePosts } from '@/lib/usePosts.js';
 import { Calendar, ChevronLeft, ChevronRight, ArrowRight, BookOpen } from 'lucide-react';
 import { ALL_POSTS_CATEGORY, BLOG_CATEGORIES, getPostCategory } from '@/data/blogCategories.js';
-import { ZODIAC_SIGNS, getCanonicalZodiacPairingPages } from '../../../../tools/zodiac-pairings.mjs';
 import { getBlogPostPath } from '@/lib/blogSeo.js';
 
 const POSTS_PER_PAGE = 6;
 
 const CATEGORIES = [ALL_POSTS_CATEGORY, ...BLOG_CATEGORIES];
-const PAIRING_PAGES = getCanonicalZodiacPairingPages();
 
 function BlogPage() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [currentPage, setCurrentPage] = useState(1);
   const posts = usePosts();
 
-  if (!posts) {
-    return (
-      <main className="flex min-h-[60vh] items-center justify-center bg-background px-4 text-sm font-medium text-muted-foreground">
-        Loading blog…
-      </main>
-    );
-  }
-
   // Enrich posts with category
   const enrichedPosts = useMemo(() => {
-    return posts.map(p => ({ ...p, category: getPostCategory(p) }));
+    return (posts || []).map(p => ({ ...p, category: getPostCategory(p) }));
   }, [posts]);
 
   // Filter by category
@@ -55,7 +45,7 @@ function BlogPage() {
     <>
       <Helmet>
         <title>Astrology Blog & Guides | Match by Birth</title>
-        <meta name="description" content="Explore astrology compatibility guides, zodiac pair deep dives, and relationship insights. Find out how the stars align for you." />
+        <meta name="description" content="Read Match by Birth guides about birth date compatibility, zodiac signs, life path numbers, relationship timing, and how to read a compatibility score." />
         <link rel="canonical" href="https://matchbybirth.com/blog" />
       </Helmet>
 
@@ -186,47 +176,6 @@ function BlogPage() {
               </button>
             </nav>
           )}
-
-          <section className="mt-20" aria-labelledby="pairing-directory-title">
-            <div className="mx-auto mb-8 max-w-2xl text-center">
-              <h2 id="pairing-directory-title" className="text-2xl md:text-3xl font-extrabold text-foreground">
-                Find your zodiac pairing
-              </h2>
-              <p className="mt-3 text-sm md:text-base text-muted-foreground">
-                Pick either sign to reach the same compatibility guide.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {ZODIAC_SIGNS.map((sign) => {
-                const signPages = PAIRING_PAGES.filter((page) => (
-                  page.firstSign.name === sign.name || page.secondSign.name === sign.name
-                ));
-
-                return (
-                  <details key={sign.name} className="group self-start rounded-2xl border border-border bg-card p-4 shadow-sm">
-                    <summary className="cursor-pointer font-bold text-foreground">
-                      {sign.label} compatibility
-                    </summary>
-                    <ul className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-3">
-                      {signPages.map((page) => {
-                        const partner = page.firstSign.name === sign.name ? page.secondSign : page.firstSign;
-                        return (
-                          <li key={page.slug}>
-                            <Link
-                              to={page.path}
-                              className="block rounded-lg px-2 py-1.5 text-sm font-medium text-primary hover:bg-primary/10"
-                            >
-                              {sign.label} + {partner.label}
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </details>
-                );
-              })}
-            </div>
-          </section>
 
           {/* CTA Banner */}
           <div className="relative overflow-hidden bg-gradient-to-br from-primary to-violet-700 text-white rounded-3xl p-8 md:p-12 text-center shadow-lg shadow-primary/10 mt-20">

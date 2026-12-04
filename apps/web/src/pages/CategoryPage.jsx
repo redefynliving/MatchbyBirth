@@ -4,7 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import BackButton from '@/components/BackButton.jsx';
 import { usePosts } from '@/lib/usePosts.js';
 import { Calendar, ArrowRight, BookOpen } from 'lucide-react';
-import { getCategoryMeta, getPostCategory } from '@/data/blogCategories.js';
+import { getCategoryMeta, getPostCategory, isCategoryIndexable } from '@/data/blogCategories.js';
 import { getBlogPostPath } from '@/lib/blogSeo.js';
 
 function CategoryPage() {
@@ -24,6 +24,11 @@ function CategoryPage() {
 
   if (!meta || categoryPosts.length === 0) {
     return (
+      <>
+      <Helmet>
+        <title>Category not found | Match by Birth</title>
+        <meta name="robots" content="noindex,follow" />
+      </Helmet>
       <main className="py-24 bg-background min-h-screen flex items-center justify-center relative overflow-hidden">
         <div className="pointer-events-none absolute top-0 right-1/4 h-[300px] w-[300px] rounded-full opacity-[0.07] blur-3xl bg-primary" />
         <div className="max-w-md mx-auto text-center px-4 relative z-10">
@@ -32,6 +37,7 @@ function CategoryPage() {
           <BackButton fallbackTo="/blog" label="Back to Blog" />
         </div>
       </main>
+      </>
     );
   }
 
@@ -41,6 +47,7 @@ function CategoryPage() {
         <title>{meta.seoTitle}</title>
         <meta name="description" content={meta.seoDescription} />
         <link rel="canonical" href={`https://matchbybirth.com/blog/category/${category}`} />
+        <meta name="robots" content={isCategoryIndexable(category, posts) ? 'index,follow' : 'noindex,follow'} />
       </Helmet>
 
       <main className="py-16 md:py-24 bg-background min-h-screen relative overflow-hidden">

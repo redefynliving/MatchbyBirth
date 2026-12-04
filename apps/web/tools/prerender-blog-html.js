@@ -3,8 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import posts from '../src/data/posts/index.js';
-import { BLOG_CATEGORIES, getPostCategory } from '../src/data/blogCategories.js';
-import { ZODIAC_SIGNS, getCanonicalZodiacPairingPages, getRelatedPairings } from '../../../tools/zodiac-pairings.mjs';
+import { BLOG_CATEGORIES, getPostCategory, isCategoryIndexable } from '../src/data/blogCategories.js';
 import {
   buildArticleSchema,
   buildBreadcrumbSchema,
@@ -41,7 +40,7 @@ function extractAssetTags(template) {
 }
 
 function renderJsonLd(data) {
-  return `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`;
+  return `<script type="application/ld+json" data-react-helmet="true">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`;
 }
 
 function renderDocument({
@@ -54,6 +53,7 @@ function renderDocument({
   canonical = '',
   image = 'https://matchbybirth.com/og-image.png',
   type = 'website',
+  robots = 'index,follow',
 }) {
   const assetTags = extractAssetTags(template);
   const safeTitle = escapeHtml(title);
@@ -68,7 +68,7 @@ function renderDocument({
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title data-react-helmet="true">${safeTitle}</title>
     <meta name="description" content="${safeDescription}" data-react-helmet="true" />
-    <meta name="robots" content="index,follow" />
+    <meta name="robots" content="${escapeHtml(robots)}" />
     <link rel="canonical" href="${safeCanonical}" data-react-helmet="true" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:type" content="${escapeHtml(type)}" />
@@ -122,33 +122,6 @@ function articleCard(post) {
       <h2><a href="${escapeHtml(getBlogPostPath(post))}">${escapeHtml(post.title)}</a></h2>
       <p>${escapeHtml(post.description)}</p>
     </article>
-  `;
-}
-
-function renderPairingDirectoryHtml() {
-  const pages = getCanonicalZodiacPairingPages();
-
-  return `
-    <section class="static-pairing-directory" aria-labelledby="pairing-directory-title">
-      <h2 id="pairing-directory-title">Find your zodiac pairing</h2>
-      <p>Choose either sign to open the same canonical compatibility guide.</p>
-      ${ZODIAC_SIGNS.map((sign) => {
-        const signPages = pages.filter((page) => (
-          page.firstSign.name === sign.name || page.secondSign.name === sign.name
-        ));
-        return `
-          <details>
-            <summary>${escapeHtml(sign.label)} compatibility</summary>
-            <ul>
-              ${signPages.map((page) => {
-                const partner = page.firstSign.name === sign.name ? page.secondSign : page.firstSign;
-                return `<li><a href="${escapeHtml(page.path)}">${escapeHtml(sign.label)} and ${escapeHtml(partner.label)}</a></li>`;
-              }).join('')}
-            </ul>
-          </details>
-        `;
-      }).join('')}
-    </section>
   `;
 }
 
@@ -224,7 +197,6 @@ export function renderBlogIndexHtml({ template, allPosts = posts } = {}) {
         <p>Browse practical articles about birth date compatibility, zodiac signs, life path numbers, relationship timing, and group dynamics.</p>
       </header>
       <section>${allPosts.map(articleCard).join('')}</section>
-      ${renderPairingDirectoryHtml()}
     </main>
   `;
 
@@ -256,13 +228,13 @@ export function renderCategoryHtml({ template, category, allPosts = posts } = {}
     description: category.seoDescription,
     route: `/blog/category/${category.key}`,
     body,
+    robots: isCategoryIndexable(category.key, allPosts) ? 'index,follow' : 'noindex,follow',
   });
 }
 
 export function renderArticleHtml({ template, post } = {}) {
   const description = post.description || stripHtml(post.content).slice(0, 155);
   const relatedPosts = getRelatedPosts(post, posts);
-  const relatedPairings = Array.isArray(post.firstSign) || post.firstSign ? getRelatedPairings(post, 8) : [];
   const seo = getBlogPostSeo({ ...post, description });
   const postOgImage = `${SITE_URL}/og/${post.slug}.png`;
   const body = `
@@ -284,17 +256,6 @@ export function renderArticleHtml({ template, post } = {}) {
               <a href="${escapeHtml(getBlogPostPath(related))}">
                 <strong>${escapeHtml(related.title)}</strong>
                 <span>${escapeHtml(related.description)}</span>
-              </a>
-            `).join('')}
-          </section>
-        ` : ''}
-        ${relatedPairings.length > 0 ? `
-          <section class="static-related">
-            <h2>More zodiac pairings</h2>
-            ${relatedPairings.map((page) => `
-              <a href="${escapeHtml(page.path)}">
-                <strong>${escapeHtml(page.firstSign.label)} and ${escapeHtml(page.secondSign.label)} compatibility</strong>
-                <span>Explore their elemental rhythm, communication style, and how to connect.</span>
               </a>
             `).join('')}
           </section>

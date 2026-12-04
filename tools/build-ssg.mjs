@@ -2,8 +2,15 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import posts from '../apps/web/src/data/posts/index.js';
-import { getZodiacPairingPosts } from './zodiac-pairings.mjs';
-import { prerenderBlogHtml, renderArticleHtml } from '../apps/web/tools/prerender-blog-html.js';
+import { prerenderBlogHtml } from '../apps/web/tools/prerender-blog-html.js';
+import {
+  CRUSH_CONTENT,
+  HOME_CONTENT,
+  LIFE_PATH_CONTENT,
+  MOON_CONTENT,
+  buildFaqPageSchema,
+  renderExplainerHtml,
+} from '../apps/web/src/data/toolPageContent.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, '../dist/apps/web');
@@ -147,7 +154,7 @@ function preRenderPages() {
           <p>Timing notes are written as conversation prompts, not guarantees. The point is not to tell people what will happen. The point is to make the next honest conversation easier to start.</p>
           <h2>Privacy and limits</h2>
           <p>Birth dates are processed for the calculation and are not used for identity profiling. Optional birth time and place help refine sign placement, especially near cusp dates, but date-only readings remain available. Shared result links are opaque and do not expose raw birth details in the URL.</p>
-          <p><a href="/#calculator">Try the calculator</a> or <a href="/blog/what-compatibility-score-means">read the score guide</a>.</p>
+          <p><a href="/#calculator">Try the calculator</a> or <a href="/blog/why-birth-time-matters-in-compatibility">read why birth time matters</a>.</p>
         </article>
       `
     },
@@ -312,8 +319,9 @@ function preRenderPages() {
     },
     {
       route: '',
-      title: 'Birth Date Compatibility Calculator | Match by Birth',
-      description: 'Compare two people or a group by birth date. Get a free compatibility score in seconds. No signup, and birth dates are not stored.',
+      title: HOME_CONTENT.seoTitle,
+      description: HOME_CONTENT.seoDescription,
+      jsonLd: buildFaqPageSchema(HOME_CONTENT),
       content: `
         <main class="flex-1 bg-background">
           <section class="brand-hero relative overflow-hidden py-16 md:py-24">
@@ -351,6 +359,10 @@ function preRenderPages() {
                 </form>
               </div>
             </div>
+          </section>
+          <section class="content-container mx-auto max-w-3xl py-12">
+            ${renderExplainerHtml(HOME_CONTENT)}
+            <p><a href="/how-it-works">Read the full methodology</a> or browse the <a href="/blog">compatibility guides</a>.</p>
           </section>
         </main>
       `,
@@ -445,8 +457,9 @@ function preRenderPages() {
     },
     {
       route: 'tools/crush-birthday-compatibility',
-      title: 'Crush Birthday Compatibility Calculator | Match by Birth',
-      description: 'Compare your birthday with your crush birth date. Get a private compatibility score, strengths, watch area, and conversation prompt in seconds.',
+      title: CRUSH_CONTENT.seoTitle,
+      description: CRUSH_CONTENT.seoDescription,
+      jsonLd: buildFaqPageSchema(CRUSH_CONTENT),
       content: `
         <header>
           <p>Private birthday compatibility check</p>
@@ -457,20 +470,16 @@ function preRenderPages() {
         <article>
           <h2>What this checks</h2>
           <p>Match by Birth compares two birth dates to frame natural rhythm, possible friction, and one useful next conversation prompt. It is designed for quick reflection, not a relationship verdict.</p>
-          <h2>Do I need their birth time?</h2>
-          <p>No. You can start with names and birth dates only. Birth time and place are optional for people who want a more precise Sun sign check near a sign boundary.</p>
-          <h2>Will they know I checked?</h2>
-          <p>No. Match by Birth does not notify anyone. You can use the result privately or share it only if you choose to.</p>
-          <h2>Is this a relationship verdict?</h2>
-          <p>No. The score is a conversation starter. It points to strengths, possible friction, and one useful next step, but it should not replace your own judgment.</p>
+          ${renderExplainerHtml(CRUSH_CONTENT)}
           <p>Read <a href="/how-it-works">how Match by Birth works</a> or browse the <a href="/blog">compatibility guides</a>.</p>
         </article>
       `
     },
     {
       route: 'tools/life-path-compatibility',
-      title: 'Life Path Compatibility Calculator & Chart | Match by Birth',
-      description: 'Compare two birth dates with a free Life Path compatibility calculator. See every number pairing in a 1–9 chart, including master numbers 11, 22, and 33.',
+      title: LIFE_PATH_CONTENT.seoTitle,
+      description: LIFE_PATH_CONTENT.seoDescription,
+      jsonLd: buildFaqPageSchema(LIFE_PATH_CONTENT),
       content: `
         <header>
           <p>Free birth date numerology calculator</p>
@@ -483,29 +492,24 @@ function preRenderPages() {
           <p>This free Life Path compatibility calculator compares two birth dates by default. You can also switch modes to use it as a Life Path number calculator for one person.</p>
           <h2>What is a life path number?</h2>
           <p>A life path number is a numerology shorthand made from the digits in a birth date. On Match by Birth, it is used as one reflection layer beside zodiac and birthday-based compatibility.</p>
-          <h2>How to calculate your life path number</h2>
-          <p>Start with the full birth date, add the month, day, and year separately, reduce each part, then add those three results together. Reduce again unless the final number is 11, 22, or 33.</p>
-          <p>Example: August 24, 1995 becomes month 8, day 6, and year 6. Together that is 20, then 2 + 0 = 2.</p>
-          <h2>Master numbers</h2>
-          <p>Most life path numbers reduce to one digit, but 11, 22, and 33 are kept as master numbers when the final calculation lands there.</p>
           <h2>Life path meanings</h2>
           <p>The root numbers describe patterns like independence, emotional attunement, creative expression, structure, freedom, care, depth, focus, and compassion. Master numbers add a stronger layer of sensitivity, responsibility, or devoted care.</p>
           <h2>Life Path number compatibility chart</h2>
           <p>Life Path 1 tends to flow more easily with 3, 5, and 8, while pairings with 4, 6, and 7 may need more translation. Life Path 2 tends to flow with 4, 6, and 9. Life Path 3 tends to flow with 1, 5, and 9. Life Path 4 tends to flow with 2, 6, and 8. Life Path 5 tends to flow with 1, 3, and 9. Life Path 6 tends to flow with 2, 4, and 9. Life Path 7 tends to flow with 4, 6, and 9. Life Path 8 tends to flow with 1, 4, and 6. Life Path 9 tends to flow with 2, 3, and 6.</p>
           <h2>Life Path 1 and 4 compatibility</h2>
           <p>Life Path 1 and 4 can feel productive but firm: 1 pushes for movement while 4 protects structure. The pairing works best when both people agree on who leads, what stays flexible, and which promises cannot move.</p>
-          <h2>Responsible use</h2>
-          <p>Life path compatibility is a reflection tool, not a relationship verdict. Use it to start a clearer conversation, not to outsource judgment.</p>
+          ${renderExplainerHtml(LIFE_PATH_CONTENT)}
           <h2>Related guides</h2>
-          <p>Read the <a href="/blog/how-to-calculate-life-path-number">how to calculate your Life Path number</a>, compare <a href="/blog/life-path-vs-zodiac">Life Path vs Zodiac</a>, or learn <a href="/blog/how-to-read-compatibility-responsibly">how to use compatibility results responsibly</a>.</p>
+          <p>Read the <a href="/blog/how-to-calculate-life-path-number">how to calculate your Life Path number</a>, read <a href="/blog/life-path-in-friendships">Life Path numbers in friendships</a>, or see <a href="/blog/expression-number-compatibility">Expression number compatibility</a>.</p>
           <p>Read <a href="/how-it-works">how Match by Birth works</a> or try the <a href="/tools/crush-birthday-compatibility">crush birthday compatibility calculator</a>.</p>
         </article>
       `
     },
     {
       route: 'tools/moon-sign-compatibility',
-      title: 'Moon Sign Calculator & Compatibility | Match by Birth',
-      description: 'Find your Moon sign or compare two Moon signs. See emotional needs, compatibility patterns, watch areas, and one useful conversation prompt.',
+      title: MOON_CONTENT.seoTitle,
+      description: MOON_CONTENT.seoDescription,
+      jsonLd: buildFaqPageSchema(MOON_CONTENT),
       content: `
         <header>
           <p>Emotional astrology calculator</p>
@@ -516,15 +520,30 @@ function preRenderPages() {
         <article>
           <h2>Find your Moon sign or compare two people</h2>
           <p>This page works as a Moon sign calculator for one person and a Moon sign compatibility calculator for two people.</p>
-          <h2>What is a Moon sign?</h2>
-          <p>Your Moon sign is the zodiac sign occupied by the Moon when you were born. Astrology uses it to describe emotional instincts, comfort, reactions under stress, and the kind of care that feels easiest to receive.</p>
-          <h2>Do I need an exact birth time?</h2>
-          <p>A birth date gives a useful estimate. Birth time and birthplace make the result more precise, especially on a day when the Moon changed signs.</p>
-          <h2>How to read Moon sign compatibility</h2>
-          <p>Easy matches often recognize each other's emotional language quickly. Supportive matches bring complementary styles. Growth matches benefit from clear requests instead of expecting mind reading.</p>
-          <h2>Responsible use</h2>
-          <p>Moon sign compatibility is a reflection tool, not a relationship verdict. Use it to name emotional needs and start a clearer conversation.</p>
-          <p>Read the <a href="/blog/category/moon-signs">Moon Sign compatibility guides</a>, try the <a href="/tools/life-path-compatibility">Life Path compatibility calculator</a>, or check <a href="/tools/crush-birthday-compatibility">crush birthday compatibility</a>.</p>
+          ${renderExplainerHtml(MOON_CONTENT)}
+          <p>Read the <a href="/blog/moon-signs-emotional-compatibility">Moon sign emotional compatibility guide</a>, try the <a href="/tools/life-path-compatibility">Life Path compatibility calculator</a>, or check <a href="/tools/crush-birthday-compatibility">crush birthday compatibility</a>.</p>
+        </article>
+      `
+    },
+    {
+      route: 'tools/team-compatibility',
+      title: 'Team Compatibility Calculator | Match by Birth',
+      description: 'Compare your work team by birth date. See the group rhythm, collaboration strengths, and where friction may show — free, no signup.',
+      content: `
+        <header>
+          <p>Group compatibility for work teams</p>
+          <h1>Team Compatibility Calculator</h1>
+          <p>Add 3 to 7 teammates by name and birth date. Match by Birth scores every pair, ranks them, and averages them into one team score.</p>
+          <p><a href="/tools/team-compatibility#calculator">Open the calculator</a></p>
+        </header>
+        <article>
+          <h2>How the team score works</h2>
+          <p>Each pair is scored the same way as the main calculator: Sun-sign elements set a starting range and five areas (chemistry, communication, stability, growth and emotional intuition) are adjusted using both birth dates. The team score is the average of every pair, and the result points out the strongest pair and the pair that needs the most attention.</p>
+          <h2>Is this a performance review?</h2>
+          <p>No. Team compatibility points to working styles and collaboration patterns, not ability or fit. Use it as a conversation tool, not a verdict.</p>
+          <h2>Do I need everyone's birth time?</h2>
+          <p>No. Names and birth dates are enough to start. Birth time and place are optional for a more precise Sun sign check near a sign boundary.</p>
+          <p>Read <a href="/how-it-works">how Match by Birth works</a>.</p>
         </article>
       `
     },
@@ -587,7 +606,7 @@ function preRenderPages() {
 
           <h2>Use it as a lens</h2>
           <p>A daily horoscope is a prompt for attention, not a script. The useful move is to notice one theme that fits and act on it — name the postponed conversation, send the small gesture, protect the routine that steadies you.</p>
-          <p>See your own pattern underneath the signs: <a href="/#calculator">run a private compatibility check</a> or read the <a href="/blog/category/moon-signs">Moon Sign guides</a>.</p>
+          <p>See your own pattern underneath the signs: <a href="/#calculator">run a private compatibility check</a> or read the <a href="/blog/moon-signs-emotional-compatibility">Moon sign guide</a>.</p>
         </article>
       `,
     },
@@ -650,7 +669,7 @@ function preRenderPages() {
 
           <h2>Use it as a lens</h2>
           <p>A weekly horoscope is a prompt for attention across seven days, not a forecast. Pick one theme, act on it once, and notice what shifts.</p>
-          <p>See your own pattern underneath the signs: <a href="/#calculator">run a private compatibility check</a> or read the <a href="/blog/category/moon-signs">Moon Sign guides</a>.</p>
+          <p>See your own pattern underneath the signs: <a href="/#calculator">run a private compatibility check</a> or read the <a href="/blog/moon-signs-emotional-compatibility">Moon sign guide</a>.</p>
         </article>
       `,
     },
@@ -702,7 +721,7 @@ function preRenderPages() {
       .replace(/<div id="root">[\s\S]*?<\/div>/g, `<div id="root">${page.content}</div>`);
 
     if (page.jsonLd) {
-      const jsonLdScript = `\n\t\t<script type="application/ld+json">${JSON.stringify(page.jsonLd)}</script>`;
+      const jsonLdScript = `\n\t\t<script type="application/ld+json" data-react-helmet="true">${JSON.stringify(page.jsonLd)}</script>`;
       pageHtml = pageHtml.replace(/(<script type="module"[^>]*><\/script>)/, `${jsonLdScript}\n\t\t$1`);
     }
 
@@ -726,26 +745,11 @@ function preRenderPages() {
   const blogFiles = prerenderBlogHtml({ outputRoot: DIST_DIR, templatePath: TEMPLATE_PATH });
   console.log(`[SSG] Blog HTML pre-rendered with ${blogFiles.length} files.`);
 
-  // Pre-render the 144 zodiac pairings (Programmatic SEO)
-  preRenderZodiacPairings(template);
+  // The 144 programmatic zodiac pairing pages were retired (templated, low
+  // value). Their URLs 301 to /blog/zodiac-sign-compatibility-ranked via
+  // vercel.json; see apps/web/src/data/posts/retired-posts.js.
 
   console.log('[SSG] All pages successfully pre-rendered!');
-}
-
-function preRenderZodiacPairings(template) {
-  console.log('[SSG] Starting programmatic 144 zodiac pairings generator...');
-  let count = 0;
-
-  for (const post of getZodiacPairingPosts()) {
-    const postDir = path.join(DIST_DIR, 'blog', post.slug);
-
-    fs.mkdirSync(postDir, { recursive: true });
-    const postHtml = renderArticleHtml({ template, post });
-    fs.writeFileSync(path.join(postDir, 'index.html'), postHtml, 'utf8');
-    count++;
-  }
-
-  console.log(`[SSG] Successfully pre-rendered ${count} programmatic zodiac pairings!`);
 }
 
 function main() {

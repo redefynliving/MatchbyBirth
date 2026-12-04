@@ -1,27 +1,16 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
+import ToolExplainer from '@/components/ToolExplainer.jsx';
+import { CRUSH_CONTENT, buildFaqPageSchema } from '@/data/toolPageContent.js';
 import { Link } from 'react-router-dom';
 import { LockKeyhole, MessageCircle, ShieldCheck, Sparkles } from 'lucide-react';
 import CalculatorWithPreview from '@/components/CalculatorWithPreview.jsx';
 
 const pageUrl = 'https://matchbybirth.com/tools/crush-birthday-compatibility';
-const pageTitle = 'Crush Birthday Compatibility Calculator | Match by Birth';
-const pageDescription = "Compare your birthday with your crush's birthday. Get a private compatibility score, strengths, watch area, and conversation prompt in seconds.";
+const pageTitle = CRUSH_CONTENT.seoTitle;
+const pageDescription = CRUSH_CONTENT.seoDescription;
 
-const faqItems = [
-  {
-    question: 'Do I need their birth time?',
-    answer: 'No. You can start with names and birth dates only. Birth time and place are optional for people who want a more precise Sun sign check near a sign boundary.',
-  },
-  {
-    question: 'Will they know I checked?',
-    answer: 'No. Match by Birth does not notify anyone. You can use the result privately or share it only if you choose to.',
-  },
-  {
-    question: 'Is this a relationship verdict?',
-    answer: 'No. The score is a conversation starter. It points to strengths, possible friction, and one useful next step, but it should not replace your own judgment.',
-  },
-];
+const faqItems = CRUSH_CONTENT.faq;
 
 function CrushBirthdayCompatibilityPage() {
   const [mode, setMode] = useState('pair');
@@ -52,20 +41,7 @@ function CrushBirthdayCompatibilityPage() {
             },
           })}
         </script>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: faqItems.map((item) => ({
-              '@type': 'Question',
-              name: item.question,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: item.answer,
-              },
-            })),
-          })}
-        </script>
+        <script type="application/ld+json">{JSON.stringify(buildFaqPageSchema(CRUSH_CONTENT))}</script>
       </Helmet>
 
       <main className="flex-1 bg-background">
@@ -157,6 +133,8 @@ function CrushBirthdayCompatibilityPage() {
             </div>
           </div>
         </section>
+
+        <ToolExplainer content={CRUSH_CONTENT} />
 
         <section className="section-spacing bg-background">
           <div className="content-container max-w-3xl">

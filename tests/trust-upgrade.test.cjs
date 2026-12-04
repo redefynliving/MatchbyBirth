@@ -35,7 +35,7 @@ test('how it works page explains methodology, limits, privacy, and core links', 
   assert.match(source, /not a relationship verdict/i);
   assert.match(source, /Birth dates are processed/);
   assert.match(source, /\/#calculator/);
-  assert.match(source, /\/blog\/what-compatibility-score-means/);
+  assert.match(source, /\/blog\/why-birth-time-matters-in-compatibility/);
   assert.doesNotMatch(source, /<Footer/);
 });
 
@@ -97,7 +97,7 @@ test('blog SEO helper builds Article schema, breadcrumbs, and related posts', as
   const helper = await import(pathToFileURL(path.join(root, 'apps/web/src/lib/blogSeo.js')).href);
   const postsModule = await import(pathToFileURL(path.join(root, 'apps/web/src/data/posts/index.js')).href);
   const posts = postsModule.default;
-  const post = posts.find((candidate) => candidate.slug === 'what-compatibility-score-means');
+  const post = posts.find((candidate) => candidate.slug === 'how-to-calculate-life-path-number');
   const article = helper.buildArticleSchema(post);
   const seo = helper.getBlogPostSeo(post);
   const breadcrumbs = helper.buildBreadcrumbSchema(post);

@@ -164,11 +164,11 @@ async function main() {
 
   // 3. Technical check on key URLs (hit a real pre-rendered article + key pages)
   log(`## Technical check:`);
-  for (const p of ['/', '/blog', '/blog/uranus-retrograde-2026']) {
+  for (const p of ['/', '/blog', '/blog/zodiac-sign-compatibility-ranked']) {
     const c = await checkPage(p);
     const flags = [];
     if (!c.hasJsonLd && p !== '/blog') flags.push('no JSON-LD');
-    if (!c.hasCanonical && p === '/blog/uranus-retrograde-2026') flags.push('no canonical');
+    if (!c.hasCanonical && p === '/blog/zodiac-sign-compatibility-ranked') flags.push('no canonical');
     log(`- ${p} → ${c.status}${flags.length ? ' ⚠️ ' + flags.join(', ') : ' ✓'}`);
     if (flags.length) opps.push({ pri: 'low', impact: 30, text: `Fix on ${p}: ${flags.join(', ')}.` });
   }

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
+import ToolExplainer from '@/components/ToolExplainer.jsx';
+import { MOON_CONTENT, buildFaqPageSchema } from '@/data/toolPageContent.js';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Clock, Loader2, MapPin, Moon, ShieldCheck } from 'lucide-react';
 import PlaceSearch from '@/components/PlaceSearch.jsx';
@@ -12,8 +14,8 @@ import { buildResultNavigation } from '@/lib/result-navigation.js';
 import { calculateMoonSign, compareMoonSigns, moonSignProfiles } from '@/lib/moonSign.js';
 
 const pageUrl = 'https://matchbybirth.com/tools/moon-sign-compatibility';
-const pageTitle = 'Moon Sign Calculator & Compatibility | Match by Birth';
-const pageDescription = 'Find your Moon sign or compare two Moon signs. See emotional needs, compatibility patterns, watch areas, and one useful conversation prompt.';
+const pageTitle = MOON_CONTENT.seoTitle;
+const pageDescription = MOON_CONTENT.seoDescription;
 
 const emptyPerson = () => ({
   name: '',
@@ -23,20 +25,7 @@ const emptyPerson = () => ({
   placeLabel: '',
 });
 
-const faqItems = [
-  {
-    question: 'What does a Moon sign describe?',
-    answer: 'In astrology, the Moon sign is used as a shorthand for emotional needs, instinctive reactions, comfort, and the kind of care that feels natural.',
-  },
-  {
-    question: 'Do I need an exact birth time?',
-    answer: 'A birth date gives a useful estimate. Birth time and birthplace make the result more precise, especially on a day when the Moon changed signs.',
-  },
-  {
-    question: 'Does a difficult Moon match mean the relationship will fail?',
-    answer: 'No. A Moon match is a reflection tool, not a verdict. Different emotional styles can work well when both people name what support and repair look like.',
-  },
-];
+const faqItems = MOON_CONTENT.faq;
 
 const compatibilityTypes = [
   ['01', 'Easy match', 'The emotional language feels familiar, so comfort and reassurance may register quickly.'],
@@ -337,15 +326,7 @@ function MoonSignCompatibilityPage() {
           operatingSystem: 'Web',
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         })}</script>
-        <script type="application/ld+json">{JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: faqItems.map((item) => ({
-            '@type': 'Question',
-            name: item.question,
-            acceptedAnswer: { '@type': 'Answer', text: item.answer },
-          })),
-        })}</script>
+        <script type="application/ld+json">{JSON.stringify(buildFaqPageSchema(MOON_CONTENT))}</script>
       </Helmet>
 
       <main className="flex-1 bg-background">
@@ -436,6 +417,8 @@ function MoonSignCompatibilityPage() {
           </div>
         </section>
 
+        <ToolExplainer content={MOON_CONTENT} />
+
         <section className="section-spacing bg-background">
           <div className="content-container max-w-3xl">
             <div className="mb-8 text-center">
@@ -459,7 +442,7 @@ function MoonSignCompatibilityPage() {
               <a href="#calculator" className="btn-primary mt-5 inline-flex min-h-12 items-center justify-center rounded-xl px-6 text-sm font-semibold">
                 Find my Moon sign <ArrowRight className="ml-2 h-4 w-4" />
               </a>
-              <p className="mt-4 text-xs text-muted-foreground">Prefer to learn first? Read the <Link to="/blog/category/moon-signs" className="font-semibold text-primary hover:underline">Moon Sign compatibility guides</Link>.</p>
+              <p className="mt-4 text-xs text-muted-foreground">Prefer to learn first? Read the <Link to="/blog/moon-signs-emotional-compatibility" className="font-semibold text-primary hover:underline">Moon sign emotional compatibility guide</Link>.</p>
             </div>
           </div>
         </section>

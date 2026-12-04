@@ -22,32 +22,40 @@ test('zodiac pairing helper creates 144 non-colliding and-style URLs', async () 
   assert.equal(getCanonicalZodiacPairingPages().length, 78);
 });
 
-test('SSG pairing generator does not skip stale dist directories', () => {
+test('SSG no longer prerenders the retired programmatic pairing pages', () => {
   const source = fs.readFileSync(path.join(root, 'tools/build-ssg.mjs'), 'utf8');
 
-  assert.match(source, /getZodiacPairingPosts\(\)/);
-  assert.doesNotMatch(source, /fs\.existsSync\(postDir\)/);
+  assert.doesNotMatch(source, /getZodiacPairingPosts\(\)/);
+  assert.doesNotMatch(source, /preRenderZodiacPairings\(/);
 });
 
-test('sitemap includes one canonical URL per zodiac pairing with stable dates', async () => {
+test('sitemap excludes retired pairing pages and has unique URLs', async () => {
   const { generateSitemapXml } = await import(pathToFileURL(
     path.join(root, 'apps/web/tools/generate-sitemap.js'),
   ));
 
   const sitemap = generateSitemapXml();
-
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 
-  assert.match(sitemap, /https:\/\/matchbybirth\.com\/blog\/aries-scorpio-compatibility/);
-  assert.match(sitemap, /https:\/\/matchbybirth\.com\/blog\/aries-and-taurus-compatibility/);
-  assert.match(sitemap, /https:\/\/matchbybirth\.com\/blog\/pisces-and-pisces-compatibility/);
-  assert.doesNotMatch(sitemap, /https:\/\/matchbybirth\.com\/blog\/aries-and-scorpio-compatibility/);
-  assert.doesNotMatch(sitemap, /https:\/\/matchbybirth\.com\/blog\/scorpio-and-aries-compatibility/);
-  assert.doesNotMatch(sitemap, /https:\/\/matchbybirth\.com\/blog\/gemini-libra-compatibility/);
-  assert.match(sitemap, /https:\/\/matchbybirth\.com\/blog\/libra-gemini-air-sign-romance/);
-  assert.equal((sitemap.match(/-and-[a-z]+-compatibility/g) || []).length, 63);
+  assert.equal((sitemap.match(/-and-[a-z]+-compatibility/g) || []).length, 0);
+  assert.doesNotMatch(sitemap, /https:\/\/matchbybirth\.com\/blog\/aries-scorpio-compatibility/);
+  assert.match(sitemap, /https:\/\/matchbybirth\.com\/blog\/zodiac-sign-compatibility-ranked/);
   assert.equal(new Set(locations).size, locations.length);
-  assert.match(sitemap, /<lastmod>2026-07-12<\/lastmod>/);
+});
+
+test('every programmatic pairing URL 301s to the ranked compatibility pillar', async () => {
+  const { getZodiacPairingPages } = await import(pathToFileURL(
+    path.join(root, 'tools/zodiac-pairings.mjs'),
+  ));
+  const vercel = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+  const redirects = new Map(vercel.redirects.filter((r) => !r.has).map((r) => [r.source, r]));
+
+  for (const page of getZodiacPairingPages()) {
+    const redirect = redirects.get(page.path);
+    assert.ok(redirect, `missing redirect for ${page.path}`);
+    assert.equal(redirect.destination, '/blog/zodiac-sign-compatibility-ranked');
+    assert.equal(redirect.permanent, true);
+  }
 });
 
 test('generated zodiac pairing routes resolve to substantive runtime posts', async () => {
@@ -94,7 +102,7 @@ test('inverse pairing routes share one canonical URL and article identity', asyn
   );
 });
 
-test('blog index exposes crawlable links to every canonical pairing', () => {
+test('blog index no longer links to retired pairing pages', () => {
   const staticRenderer = fs.readFileSync(
     path.join(root, 'apps/web/tools/prerender-blog-html.js'),
     'utf8',
@@ -104,10 +112,9 @@ test('blog index exposes crawlable links to every canonical pairing', () => {
     'utf8',
   );
 
-  assert.match(staticRenderer, /getCanonicalZodiacPairingPages/);
-  assert.match(staticRenderer, /Find your zodiac pairing/);
-  assert.match(blogPage, /getCanonicalZodiacPairingPages/);
-  assert.match(blogPage, /Find your zodiac pairing/);
+  assert.doesNotMatch(staticRenderer, /getCanonicalZodiacPairingPages/);
+  assert.doesNotMatch(blogPage, /getCanonicalZodiacPairingPages/);
+  assert.doesNotMatch(blogPage, /Find your zodiac pairing/);
 });
 
 test('editorial duplicates resolve to the strongest existing article', async () => {
@@ -128,12 +135,12 @@ test('editorial duplicates resolve to the strongest existing article', async () 
   );
 });
 
-test('runtime blog route falls back to generated pairing data', () => {
+test('runtime blog route does not resurrect retired pairing pages', () => {
   const source = fs.readFileSync(
     path.join(root, 'apps/web/src/pages/BlogPostPage.jsx'),
     'utf8',
   );
 
-  assert.match(source, /getZodiacPairingPostBySlug\(slug\)/);
+  assert.doesNotMatch(source, /getZodiacPairingPostBySlug\(slug\)/);
   assert.match(source, /noindex,nofollow/);
 });

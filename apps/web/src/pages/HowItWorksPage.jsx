@@ -290,8 +290,8 @@ function HowItWorksPage() {
               <Link to="/#calculator" className="btn-primary rounded-xl px-5 py-3 text-sm font-semibold text-center">
                 Try the calculator
               </Link>
-              <Link to="/blog/what-compatibility-score-means" className="rounded-xl border border-border px-5 py-3 text-sm font-semibold text-primary text-center hover:bg-secondary/40">
-                Read the score guide
+              <Link to="/blog/why-birth-time-matters-in-compatibility" className="rounded-xl border border-border px-5 py-3 text-sm font-semibold text-primary text-center hover:bg-secondary/40">
+                Why birth time matters
               </Link>
               <Link to="/blog" className="rounded-xl border border-border px-5 py-3 text-sm font-semibold text-primary text-center hover:bg-secondary/40">
                 Browse guides

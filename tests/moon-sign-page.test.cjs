@@ -61,7 +61,7 @@ test('moon sign compatibility page is routed, crawlable, and linked beside the o
   assert.match(page, /calculateMoonSign/);
   assert.match(page, /compareMoonSigns/);
   assert.match(page, /source="moon_sign_compatibility"/);
-  assert.match(page, /Birth time and birthplace make the result more precise/);
+  assert.match(read('apps/web/src/data/toolPageContent.js'), /Birth time and birthplace make the result more precise/);
   assert.match(page, /Birth details are not stored/);
   assert.match(page, /result\.person\.precision === 'exact'/);
   assert.match(page, /Evidence/);

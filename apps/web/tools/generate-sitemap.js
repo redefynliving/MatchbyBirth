@@ -3,11 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import posts from '../src/data/posts/index.js';
-import { BLOG_CATEGORIES, getPostCategory } from '../src/data/blogCategories.js';
-import {
-  getCanonicalBlogPostSlug,
-  getCanonicalZodiacPairingPosts,
-} from '../../../tools/zodiac-pairings.mjs';
+import { BLOG_CATEGORIES, getPostCategory, isCategoryIndexable } from '../src/data/blogCategories.js';
+import { getCanonicalBlogPostSlug } from '../../../tools/zodiac-pairings.mjs';
 
 const SITE_URL = 'https://matchbybirth.com';
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
@@ -85,7 +82,11 @@ export function generateSitemapXml() {
     priority: pagePath === '/' ? '1.0' : '0.7',
   }));
 
-  const categoryEntries = BLOG_CATEGORIES.map((category) => entry({
+  // Thin category archives (fewer than MIN_INDEXABLE_CATEGORY_POSTS) are
+  // noindex and stay out of the sitemap.
+  const categoryEntries = BLOG_CATEGORIES.filter((category) => (
+    isCategoryIndexable(category.key, posts)
+  )).map((category) => entry({
     pagePath: `/blog/category/${category.key}`,
     lastmod: latestPostDateForCategory(category.key),
     changefreq: 'weekly',
@@ -101,15 +102,6 @@ export function generateSitemapXml() {
     priority: '0.8',
   }));
 
-  const pairingEntries = getCanonicalZodiacPairingPosts().filter((post) => (
-    post.canonicalSlug === post.slug
-  )).map((post) => entry({
-    pagePath: `/blog/${post.canonicalSlug}`,
-    lastmod: post.updatedAt,
-    changefreq: 'monthly',
-    priority: '0.7',
-  }));
-
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -117,7 +109,6 @@ export function generateSitemapXml() {
       ...pageEntries,
       ...categoryEntries,
       ...postEntries,
-      ...pairingEntries,
     ]),
     '</urlset>',
     '',

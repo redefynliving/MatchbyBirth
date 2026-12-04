@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link, useLocation } from 'react-router-dom';
 import CalculatorWithPreview from '@/components/CalculatorWithPreview.jsx';
+import ToolExplainer from '@/components/ToolExplainer.jsx';
+import { HOME_CONTENT, buildFaqPageSchema } from '@/data/toolPageContent.js';
 import HomeEmailCapture from '@/components/HomeEmailCapture.jsx';
 import HomeHeroBackdrop from '@/components/home/HomeHeroBackdrop.jsx';
 import HomeProofBand from '@/components/home/HomeProofBand.jsx';
@@ -33,10 +35,10 @@ function HomePage() {
   return (
     <>
       <Helmet>
-        <title>Birth Date Compatibility Calculator | Match by Birth</title>
-        <meta name="description" content="Compare two people or a group by birth date. Get a free compatibility score in seconds. No signup, and birth dates are not stored." />
-        <meta property="og:title" content="Birth Date Compatibility Calculator | Match by Birth" />
-        <meta property="og:description" content="Compare two people or a group by birth date. Get a free compatibility score in seconds." />
+        <title>{HOME_CONTENT.seoTitle}</title>
+        <meta name="description" content={HOME_CONTENT.seoDescription} />
+        <meta property="og:title" content={HOME_CONTENT.seoTitle} />
+        <meta property="og:description" content={HOME_CONTENT.seoDescription} />
         <meta property="og:image" content="https://matchbybirth.com/og-image.png" />
         <meta property="og:url" content={SITE_URL} />
         <link rel="canonical" href={SITE_URL} />
@@ -67,7 +69,7 @@ function HomePage() {
             '@type': 'Organization',
             name: 'Match by Birth',
             url: 'https://matchbybirth.com',
-            logo: 'https://matchbybirth.com/logo.png',
+            logo: 'https://matchbybirth.com/icon-512.png',
             description: 'Astrology compatibility tools that explain WHY you work or don\'t work with someone.',
             sameAs: [
               'https://twitter.com/matchbybirth',
@@ -75,48 +77,8 @@ function HomePage() {
           })}
         </script>
 
-        {/* Structured Data: FAQPage */}
-        <script type="application/ld+json">
-          {JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: [
-              {
-                '@type': 'Question',
-                name: 'Do I need an exact birth time?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'No. Match by Birth uses calendar birth dates for a quick compatibility reading.',
-                },
-              },
-              {
-                '@type': 'Question',
-                name: 'Are birth dates stored?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'Birth dates are processed for the calculation and are not stored or included in share links.',
-                },
-              },
-              {
-                '@type': 'Question',
-                name: 'Can I compare a group?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'Yes. Group mode compares 3–7 people and ranks every unique pair within the group.',
-                },
-              },
-              {
-                '@type': 'Question',
-                name: 'What is the MatchByBirth Compatibility Framework?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'The MatchByBirth Compatibility Framework scores a relationship across five dimensions: Overall Harmony, Emotional Support, Communication Flow, Physical Chemistry, and Conflict Risk. Each dimension is translated into strengths, watch areas, and one practical conversation prompt.',
-                },
-              },
-            ],
-          })}
-        </script>
-
+        {/* Structured Data: FAQPage (matches the visible FAQ below) */}
+        <script type="application/ld+json">{JSON.stringify(buildFaqPageSchema(HOME_CONTENT))}</script>
         {/* Structured Data: the MatchByBirth Compatibility Framework (HowTo) */}
         <script type="application/ld+json">
           {JSON.stringify({
@@ -250,6 +212,8 @@ function HomePage() {
           </div>
         </section>
 
+        <ToolExplainer content={HOME_CONTENT} />
+
         <section className="section-spacing bg-background">
           <div className="content-container max-w-3xl">
             <div className="mb-10 text-center">
@@ -260,32 +224,16 @@ function HomePage() {
             </div>
 
             <Accordion type="single" collapsible className="w-full space-y-3">
-              <AccordionItem value="item-1" className="rounded-xl border border-border bg-card px-6 shadow-sm transition-shadow hover:shadow-md">
-                <AccordionTrigger className="py-4 text-left font-semibold hover:no-underline hover:text-primary">
-                  Do I need an exact birth time?
-                </AccordionTrigger>
-                <AccordionContent className="pb-4 leading-relaxed text-muted-foreground">
-                  No. Match by Birth uses calendar birth dates for a quick compatibility reading.
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="item-2" className="rounded-xl border border-border bg-card px-6 shadow-sm transition-shadow hover:shadow-md">
-                <AccordionTrigger className="py-4 text-left font-semibold hover:no-underline hover:text-primary">
-                  Are birth dates stored?
-                </AccordionTrigger>
-                <AccordionContent className="pb-4 leading-relaxed text-muted-foreground">
-                  Birth dates are processed for the calculation and are not stored or included in share links.
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="item-3" className="rounded-xl border border-border bg-card px-6 shadow-sm transition-shadow hover:shadow-md">
-                <AccordionTrigger className="py-4 text-left font-semibold hover:no-underline hover:text-primary">
-                  Can I compare a group?
-                </AccordionTrigger>
-                <AccordionContent className="pb-4 leading-relaxed text-muted-foreground">
-                  Yes. Group mode compares 3–7 people and ranks every unique pair within the group.
-                </AccordionContent>
-              </AccordionItem>
+              {HOME_CONTENT.faq.map((item, index) => (
+                <AccordionItem key={item.question} value={`item-${index + 1}`} className="rounded-xl border border-border bg-card px-6 shadow-sm transition-shadow hover:shadow-md">
+                  <AccordionTrigger className="py-4 text-left font-semibold hover:no-underline hover:text-primary">
+                    {item.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-4 leading-relaxed text-muted-foreground">
+                    {item.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
             </Accordion>
             <div className="mt-8 text-center">
               <Link to="/faq" className="text-sm font-semibold text-primary hover:underline">

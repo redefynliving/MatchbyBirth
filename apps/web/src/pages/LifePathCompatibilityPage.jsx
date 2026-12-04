@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
+import ToolExplainer from '@/components/ToolExplainer.jsx';
+import { LIFE_PATH_CONTENT, buildFaqPageSchema } from '@/data/toolPageContent.js';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Calculator, Loader2, LockKeyhole, MessageCircle, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -16,23 +18,10 @@ import {
 } from '@/lib/lifePath.js';
 
 const pageUrl = 'https://matchbybirth.com/tools/life-path-compatibility';
-const pageTitle = 'Life Path Compatibility Calculator & Chart | Match by Birth';
-const pageDescription = 'Compare two birth dates with a free Life Path compatibility calculator. See every number pairing in a 1–9 chart, including master numbers 11, 22, and 33.';
+const pageTitle = LIFE_PATH_CONTENT.seoTitle;
+const pageDescription = LIFE_PATH_CONTENT.seoDescription;
 
-const faqItems = [
-  {
-    question: 'Is a life path number the same as a zodiac sign?',
-    answer: 'No. A zodiac sign is based on the season of birth. A life path number is calculated from the digits in a birth date. Match by Birth treats it as a reflection layer, not a prediction.',
-  },
-  {
-    question: 'Do I need birth time or place?',
-    answer: 'No. Life path numbers only need a calendar birth date. Time and place can matter for astrology, but they are not needed for this numerology layer.',
-  },
-  {
-    question: 'Are master numbers included?',
-    answer: 'Yes. Most life path numbers reduce to one digit, but Match by Birth keeps 11, 22, and 33 when the final calculation lands on one of those master numbers.',
-  },
-];
+const faqItems = LIFE_PATH_CONTENT.faq;
 
 const compatibilityChart = [
   { number: '1', easyFlow: '3, 5, 8', moreTranslation: '4, 6, 7', need: 'Independence without turning decisions into a contest.' },
@@ -63,8 +52,8 @@ const readingModes = [
 
 const relatedGuides = [
   ['How to Calculate Your Life Path Number', '/blog/how-to-calculate-life-path-number'],
-  ['Life Path vs Zodiac', '/blog/life-path-vs-zodiac'],
-  ['How to Use Compatibility Results Responsibly', '/blog/how-to-read-compatibility-responsibly'],
+  ['Life Path Numbers in Friendships', '/blog/life-path-in-friendships'],
+  ['Expression Number Compatibility', '/blog/expression-number-compatibility'],
 ];
 
 function LifePathTool({ source = 'life_path_compatibility' }) {
@@ -410,20 +399,7 @@ function LifePathCompatibilityPage() {
             },
           })}
         </script>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: faqItems.map((item) => ({
-              '@type': 'Question',
-              name: item.question,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: item.answer,
-              },
-            })),
-          })}
-        </script>
+        <script type="application/ld+json">{JSON.stringify(buildFaqPageSchema(LIFE_PATH_CONTENT))}</script>
       </Helmet>
 
       <main className="flex-1 bg-background">
@@ -603,6 +579,8 @@ function LifePathCompatibilityPage() {
             </div>
           </div>
         </section>
+
+        <ToolExplainer content={LIFE_PATH_CONTENT} />
 
         <section className="section-spacing bg-background">
           <div className="content-container max-w-3xl">

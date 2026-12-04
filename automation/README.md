@@ -1,5 +1,15 @@
 # Match by Birth — Daily Blog Automation
 
+> **Paused (Dec 2026).** The daily schedule in `.github/workflows/blog-sync.yml`
+> and the weekly schedule in `.github/workflows/topic-replenish.yml` are
+> commented out after the SEO quality cleanup (AdSense flagged "low value
+> content"). The code is unchanged and both workflows can still be run by hand.
+> To resume: uncomment the `schedule:` block in each workflow, and keep
+> `BLOG_AUTO_PUBLISH=0` so new posts land as drafts for review instead of going
+> live automatically. Retired post slugs are listed in
+> `apps/web/src/data/posts/retired-posts.js`; a re-synced Sanity copy of a
+> retired post stays hidden and redirected.
+
 Hooks a free, slop-gated, multi-vertical blog post into the **existing Sanity blog**
 (`matchbybirth.com/blog`). Runs daily at 08:00 PT via GitHub Actions. No new domain,
 no new site — it writes straight into the live `blogPost` dataset.

@@ -12,8 +12,38 @@ import part8 from './posts-legacy-part8.js';
 import part9 from './posts-legacy-part9.js';
 import part10 from './posts-legacy-part10.js';
 import part11 from './posts-legacy-part11.js';
+import { getRetiredRedirect, isRetiredPostSlug } from './retired-posts.js';
 
 const posts = [...part1, ...part2, ...part3, ...part4, ...part5, ...part6, ...part7, ...part8, ...part9, ...part10, ...part11];
 
-export const existingPosts = posts;
-export default [...editorialPostsOct2026, ...editorialPosts, ...posts, ...sanityPosts];
+// Point internal links at the final destination of a retired URL so readers and
+// crawlers never hop through a redirect.
+const BLOG_LINK_PATTERN = /href=(["'])(?:https:\/\/(?:www\.)?matchbybirth\.com)?\/blog\/([a-z0-9-]+)\/?(#[^"']*)?\1/g;
+
+export function rewriteRetiredLinks(html) {
+  if (typeof html !== 'string') return html;
+  return html.replace(BLOG_LINK_PATTERN, (match, quote, slug, hash = '') => {
+    const target = getRetiredRedirect(slug);
+    return target ? `href=${quote}${target}${quote}` : match;
+  });
+}
+
+function publishable(allPosts) {
+  const seen = new Set();
+  return allPosts
+    .filter((post) => {
+      if (!post?.slug || isRetiredPostSlug(post.slug) || seen.has(post.slug)) return false;
+      seen.add(post.slug);
+      return true;
+    })
+    .map((post) => ({
+      ...post,
+      content: rewriteRetiredLinks(post.content),
+      relatedSlugs: Array.isArray(post.relatedSlugs)
+        ? post.relatedSlugs.filter((slug) => !isRetiredPostSlug(slug))
+        : post.relatedSlugs,
+    }));
+}
+
+export const existingPosts = publishable(posts);
+export default publishable([...editorialPostsOct2026, ...editorialPosts, ...posts, ...sanityPosts]);
