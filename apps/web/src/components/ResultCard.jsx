@@ -7,6 +7,7 @@ import {
   HeartHandshake,
   LockKeyhole,
   MessageCircle,
+  Share2,
   ShieldCheck,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -103,6 +104,25 @@ function ResultCard({
       ...(funnelContext || {}),
       ...getFunnelAttribution(),
     });
+  };
+
+  const storyShareSlug = (() => {
+    try {
+      return new URL(resultUrl || '', 'https://matchbybirth.com').searchParams.get('share');
+    } catch {
+      return null;
+    }
+  })();
+
+  const shareStory = async () => {
+    if (!storyShareSlug) return;
+    try {
+      const { shareStoryCard } = await import('@/lib/story-card.js');
+      const outcome = await shareStoryCard(`/api/og?share=${encodeURIComponent(storyShareSlug)}&format=story`);
+      if (outcome !== 'cancelled') trackEvent('story_card_shared', { source: 'free_result', placement: outcome, score });
+    } catch {
+      toast.error('The story image could not be created.');
+    }
   };
 
   const downloadResult = async () => {
@@ -333,6 +353,16 @@ function ResultCard({
               <Download className="h-4 w-4" />
               {downloadInProgress ? 'Preparing image...' : 'Download result image'}
             </button>
+            {storyShareSlug && (
+              <button
+                type="button"
+                onClick={shareStory}
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <Share2 className="h-4 w-4" />
+                Share to story
+              </button>
+            )}
           </div>
         </footer>
       </article>

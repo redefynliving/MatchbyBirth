@@ -1,46 +1,42 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { Loader2, LockKeyhole } from 'lucide-react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import ReportView from '@/components/report/ReportView.jsx';
+import { NextStepOffers, ReportShareActions } from '@/components/report/ReportRetention.jsx';
 
 function ReportPage() {
   const [searchParams] = useSearchParams();
+  const params = useParams();
+  // /report/:token is the saved private page. /report?purchase=&token= still works.
   const purchase = searchParams.get('purchase');
-  const token = searchParams.get('token');
+  const token = params.token || searchParams.get('token');
   const reportRef = useRef(null);
-  const [state, setState] = useState({ status: 'loading', report: null, result: null, error: '' });
+  const [state, setState] = useState({ status: 'loading', data: null, error: '' });
   const [downloading, setDownloading] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
 
     async function loadReport() {
-      if (!purchase || !token) {
-        setState({ status: 'error', report: null, result: null, error: 'This report link is incomplete.' });
+      if (!token) {
+        setState({ status: 'error', data: null, error: 'This report link is incomplete.' });
         return;
       }
 
       try {
-        const query = new URLSearchParams({ purchase, token });
+        const query = new URLSearchParams({ token });
+        if (purchase) query.set('purchase', purchase);
         const response = await fetch(`/api/report?${query.toString()}`);
         const data = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(data.error || 'Unable to load this report.');
-        if (!cancelled) {
-          setState({
-            status: 'ready',
-            report: data.report,
-            result: data.result,
-            error: '',
-          });
-        }
+        if (!cancelled) setState({ status: 'ready', data, error: '' });
       } catch (error) {
         if (!cancelled) {
           setState({
             status: 'error',
-            report: null,
-            result: null,
+            data: null,
             error: error.message || 'Unable to load this report.',
           });
         }
@@ -52,6 +48,12 @@ function ReportPage() {
       cancelled = true;
     };
   }, [purchase, token]);
+
+  // Move legacy query links onto the clean private URL once the report loads.
+  useEffect(() => {
+    if (state.status !== 'ready' || params.token || !token) return;
+    window.history.replaceState(null, '', `/report/${encodeURIComponent(token)}`);
+  }, [state.status, params.token, token]);
 
   const downloadPdf = async () => {
     if (!reportRef.current) return;
@@ -94,12 +96,14 @@ function ReportPage() {
     );
   }
 
-  const { report, result } = state;
+  const { report, result, links, nextOffers, membership, resultId, email } = state.data;
+  const names = (result?.people || []).map((person) => person.name);
   return (
     <>
       <Helmet>
         <title>{report.title} | Private Match by Birth Report</title>
         <meta name="robots" content="noindex,nofollow,noarchive" />
+        <meta name="referrer" content="no-referrer" />
       </Helmet>
       <ReportView
         report={report}
@@ -110,6 +114,16 @@ function ReportPage() {
         isPrivate
         showDownload
         mode="paid"
+        toolbarExtras={<ReportShareActions links={links} names={names} />}
+        afterReport={(
+          <NextStepOffers
+            offers={nextOffers}
+            membership={membership}
+            resultId={resultId}
+            email={email}
+            source="paid_report"
+          />
+        )}
       />
     </>
   );

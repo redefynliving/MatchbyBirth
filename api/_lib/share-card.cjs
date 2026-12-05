@@ -143,8 +143,70 @@ function buildShareCardSvg(result) {
 </svg>`;
 }
 
+// Wrap text into lines of at most maxChars, breaking on spaces.
+function wrapText(value, maxChars, maxLines) {
+  const words = String(value || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  const lines = [];
+  let current = '';
+  for (const word of words) {
+    const next = current ? `${current} ${word}` : word;
+    if (next.length > maxChars && current) {
+      lines.push(current);
+      current = word;
+    } else {
+      current = next;
+    }
+  }
+  if (current) lines.push(current);
+  if (lines.length > maxLines) {
+    const kept = lines.slice(0, maxLines);
+    kept[maxLines - 1] = clampText(`${kept[maxLines - 1]} ${lines.slice(maxLines).join(' ')}`, maxChars);
+    return kept;
+  }
+  return lines;
+}
+
+// 1080x1920 story card: score plus one line (the report headline when the
+// buyer shares from their private report, otherwise the score band label).
+// No birth dates, emails, or report body text are ever placed on the card.
+const STORY_CARD_WIDTH = 1080;
+const STORY_CARD_HEIGHT = 1920;
+
+function buildStoryCardSvg(result, options = {}) {
+  const meta = buildShareCardMeta(result);
+  const { score, band, names } = meta;
+  const line = clampText(options.line || band.label, 60);
+  const lineRows = wrapText(line, 24, 3);
+  const nameRows = wrapText(names, 20, 2);
+  const nameText = nameRows.map((row, index) => (
+    `<text x="540" y="${420 + index * 92}" text-anchor="middle" font-family="Georgia, serif" font-size="80" fill="#27222d">${escapeXml(row)}</text>`
+  )).join('');
+  const lineText = lineRows.map((row, index) => (
+    `<text x="540" y="${1290 + index * 90}" text-anchor="middle" font-family="Georgia, serif" font-size="70" font-style="italic" fill="#27222d">${escapeXml(row)}</text>`
+  )).join('');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg width="${STORY_CARD_WIDTH}" height="${STORY_CARD_HEIGHT}" viewBox="0 0 ${STORY_CARD_WIDTH} ${STORY_CARD_HEIGHT}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1080" height="1920" fill="#fbf8f3"/>
+  <circle cx="900" cy="260" r="260" fill="${band.wash}"/>
+  <circle cx="160" cy="1700" r="300" fill="#f5efe8"/>
+  <rect x="80" y="160" width="920" height="1600" rx="56" fill="#fffdf9" fill-opacity="0.92" stroke="#e7ded2" stroke-width="3"/>
+  <text x="540" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="8" fill="#7a559f">MATCH BY BIRTH</text>
+  ${nameText}
+  <circle cx="540" cy="820" r="290" fill="${band.wash}" stroke="#dfd3e9" stroke-width="4"/>
+  <text x="540" y="880" text-anchor="middle" font-family="Georgia, serif" font-size="168" font-weight="700" fill="${band.accent}">${score}%</text>
+  <text x="540" y="960" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="6" fill="#7a559f">OVERALL FIT</text>
+  ${lineText}
+  <text x="540" y="1660" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#7a559f">matchbybirth.com</text>
+  <text x="540" y="1710" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#71687b">For fun and reflection</text>
+</svg>`;
+}
+
 module.exports = {
+  STORY_CARD_HEIGHT,
+  STORY_CARD_WIDTH,
   buildShareCardMeta,
   buildShareCardSvg,
+  buildStoryCardSvg,
   getScoreBand,
 };

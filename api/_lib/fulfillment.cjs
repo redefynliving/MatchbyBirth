@@ -12,6 +12,7 @@ function fulfillConfiguredPurchase(purchaseId) {
     tokenSecret: process.env.REPORT_TOKEN_SECRET,
     generateReport: generateStructuredReport,
     sendReportEmail,
+    scheduleCheckin: (record) => store.insertCheckin(record),
   });
 }
 

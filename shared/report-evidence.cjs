@@ -53,6 +53,16 @@ const CLARITY_GOALS = {
   full_compatibility: new Set(['communication', 'conflict', 'long_term_fit']),
 };
 
+// "What's going on right now?" The first step before checkout. Labels are
+// written to slot into a sentence: "Right now ${label}."
+const SITUATIONS = {
+  just_started: 'you just started talking',
+  fighting: 'you are fighting a lot',
+  long_distance: 'you are doing long distance',
+  on_and_off: 'things keep going on and off',
+  steady: 'things are steady and you want to keep them that way',
+};
+
 const DEFAULT_CLARITY_GOALS = {
   moon_sign: 'repair_after_conflict',
   crush: 'mixed_signals',
@@ -88,6 +98,11 @@ function normalizeClarityGoal(focusValue, goalValue) {
   return CLARITY_GOALS[focus].has(goal) ? goal : DEFAULT_CLARITY_GOALS[focus];
 }
 
+function normalizeSituation(value) {
+  const situation = String(value || '').trim();
+  return Object.hasOwn(SITUATIONS, situation) ? situation : null;
+}
+
 function buildPersonReportEvidence(person) {
   const moonPlacement = calculateMoonPlacement(person);
   const moonProfile = MOON_PROFILES[moonPlacement.sign];
@@ -112,9 +127,11 @@ function buildPersonReportEvidence(person) {
 
 function buildReportContext(input = {}) {
   const focus = normalizeReportFocus(input.reportFocus || input.source);
+  const situation = normalizeSituation(input.situation);
   return {
     focus,
     clarityGoal: normalizeClarityGoal(focus, input.clarityGoal),
+    ...(situation ? { situation } : {}),
   };
 }
 
@@ -124,9 +141,11 @@ module.exports = {
   LIFE_PATH_PROFILES,
   MASTER_NUMBERS,
   MOON_PROFILES,
+  SITUATIONS,
   buildPersonReportEvidence,
   buildReportContext,
   calculateLifePathNumber,
   normalizeClarityGoal,
   normalizeReportFocus,
+  normalizeSituation,
 };

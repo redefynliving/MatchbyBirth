@@ -13,7 +13,7 @@ import {
 import { toast } from 'sonner';
 import { trackEvent } from '@/lib/analytics.js';
 import { getFunnelAttribution } from '@/lib/funnel-attribution.js';
-import { getReportFocusConfig } from '@/lib/report-focus.js';
+import { SITUATION_OPTIONS, getReportFocusConfig } from '@/lib/report-focus.js';
 
 const FEATURE_ICONS = {
   alert: TriangleAlert,
@@ -44,6 +44,9 @@ function SaveResultModal({
   const [clarityGoal, setClarityGoal] = useState(
     defaultClarityGoal || reportConfig.defaultClarityGoal,
   );
+  // Step one asks what is going on right now; step two is email and payment.
+  const [step, setStep] = useState('situation');
+  const [situation, setSituation] = useState(null);
   const offer = {
     ...reportConfig,
     type: reportType === 'deep_synastry' ? 'deep_synastry' : 'standard',
@@ -60,6 +63,7 @@ function SaveResultModal({
   useEffect(() => {
     if (isOpen) {
       setClarityGoal(defaultClarityGoal || reportConfig.defaultClarityGoal);
+      setStep('situation');
       trackEvent('report_upsell_viewed', {
         mode: 'pair',
         report_type: offer.type,
@@ -89,6 +93,7 @@ function SaveResultModal({
 	      report_type: offer.type,
 	      report_focus: reportFocus,
 	      clarity_goal: clarityGoal,
+	      situation: situation || 'none',
 	      price: offer.priceCents,
 	      currency: 'usd',
 	      discount_applied: false,
@@ -108,6 +113,7 @@ function SaveResultModal({
           reportType: offer.type,
           reportFocus,
           clarityGoal,
+          ...(situation ? { situation } : {}),
         }),
       });
       const data = await response.json().catch(() => ({}));
@@ -260,7 +266,31 @@ function SaveResultModal({
 	            </div>
           </div>
 
-          <form onSubmit={startCheckout} className="mt-4 space-y-4">
+          {step === 'situation' ? (
+          <div className="mt-4 space-y-4">
+            <fieldset>
+              <legend className="mb-1 block text-sm font-semibold text-foreground">
+                What's going on right now?
+              </legend>
+              <p className="mb-2 text-xs text-muted-foreground">Your report uses this to pick its examples.</p>
+              <div className="grid gap-2">
+                {SITUATION_OPTIONS.map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => setSituation(situation === value ? null : value)}
+                    aria-pressed={situation === value}
+                    className={`rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-colors ${
+                      situation === value
+                        ? 'border-primary bg-primary text-primary-foreground'
+                        : 'border-border bg-card text-foreground hover:border-primary/50'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
             <fieldset>
               <legend className="mb-2 block text-sm font-semibold text-foreground">
                 {offer.clarityPrompt}
@@ -283,6 +313,36 @@ function SaveResultModal({
                 ))}
               </div>
             </fieldset>
+            <button
+              type="button"
+              onClick={() => {
+                trackEvent('report_situation_selected', {
+                  report_focus: reportFocus,
+                  clarity_goal: clarityGoal,
+                  situation: situation || 'none',
+                });
+                setStep('checkout');
+              }}
+              className="btn-primary h-12 w-full rounded-xl font-semibold cursor-pointer"
+            >
+              Continue
+            </button>
+          </div>
+          ) : (
+          <form onSubmit={startCheckout} className="mt-4 space-y-4">
+            <div className="rounded-xl border border-border bg-card/70 px-3 py-2 text-xs text-foreground">
+              <span className="font-semibold">
+                {offer.clarityGoals.find(([value]) => value === clarityGoal)?.[1] || 'Your focus'}
+                {situation ? ` · ${SITUATION_OPTIONS.find(([value]) => value === situation)?.[1]}` : ''}
+              </span>
+              <button
+                type="button"
+                onClick={() => setStep('situation')}
+                className="ml-2 font-semibold text-primary hover:underline"
+              >
+                Change
+              </button>
+            </div>
 
             <div>
               <label htmlFor="report-email" className="mb-2 block text-sm font-semibold text-foreground">
@@ -327,6 +387,7 @@ function SaveResultModal({
 	              {status === 'loading' ? 'Opening secure checkout...' : offer.button}
             </button>
           </form>
+          )}
 
           <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-xs text-foreground/80">
             <ShieldCheck className="h-3.5 w-3.5 text-primary" />

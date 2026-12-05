@@ -6,7 +6,7 @@ export const REPORT_FOCUS_CONFIG = {
     title: 'See what care and repair look like for both of you',
     summary: 'A private nine-section report about emotional needs, common misreads, reassurance, and repair.',
     previewTitle: 'Moon Sign report preview',
-    previewHeading: 'Your emotional pattern',
+    previewHeading: 'What each of you is really asking for',
     previewCopy: 'The report compares both calculated Moon signs, shows where care can miss, and gives you words for reassurance or repair.',
     detail: 'Includes both Moon signs, emotional needs, the likely misread, a repair script, and a seven-day reality check.',
     button: 'Buy the Moon report for $9.99',
@@ -39,7 +39,7 @@ export const REPORT_FOCUS_CONFIG = {
     title: 'Separate chemistry from real signs of interest',
     summary: 'A private nine-section report about attraction, mixed signals, consistency, pace, and what to do next.',
     previewTitle: 'Crush report preview',
-    previewHeading: 'What creates the pull',
+    previewHeading: 'Where the pull really comes from',
     previewCopy: 'The report compares chemistry with communication and consistency, then gives you a low-pressure next move.',
     detail: 'Includes attraction signals, mixed-signal checks, consistency, an investment watch, a message to send, and a seven-day evidence check.',
     button: 'Buy the Crush report for $9.99',
@@ -72,7 +72,7 @@ export const REPORT_FOCUS_CONFIG = {
     title: 'See how effort, goals, and responsibility fit together',
     summary: 'A private nine-section report about drive, support, decisions, shared goals, and long-term fit.',
     previewTitle: 'Life Path report preview',
-    previewHeading: 'How each of you moves through life',
+    previewHeading: 'How each of you chases what you want',
     previewCopy: 'The report compares both Life Path numbers, shows where effort can be misread, and gives you a thirty-day compatibility test.',
     detail: 'Includes both Life Path numbers, effort styles, shared direction, responsibility, a planning script, and a thirty-day test.',
     button: 'Buy the Life Path report for $9.99',
@@ -105,7 +105,7 @@ export const REPORT_FOCUS_CONFIG = {
     title: 'Turn the score into a real conversation',
     summary: 'A private nine-section report about the strongest area, the repeating risk, emotional pace, reliability, and repair.',
     previewTitle: 'Full report preview',
-    previewHeading: 'The pattern underneath the score',
+    previewHeading: 'What your score is really saying',
     previewCopy: 'The report connects all five score areas with emotional pace, ordinary follow-through, and a usable repair plan.',
     detail: 'Includes the full score spread, emotional pace, reliability, the repeating watch pattern, repair words, and a seven-day plan.',
     button: 'Buy the full report for $9.99',
@@ -132,6 +132,16 @@ export const REPORT_FOCUS_CONFIG = {
     ],
   },
 };
+
+// Step one before checkout: "What's going on right now?" Values mirror
+// SITUATIONS in shared/report-evidence.cjs.
+export const SITUATION_OPTIONS = [
+  ['just_started', 'We just started talking'],
+  ['fighting', 'We are fighting a lot'],
+  ['long_distance', 'We are long distance'],
+  ['on_and_off', 'It keeps going on and off'],
+  ['steady', 'Things are good, I want to keep it that way'],
+];
 
 export function getReportFocusConfig(value) {
   return REPORT_FOCUS_CONFIG[value] || REPORT_FOCUS_CONFIG.full_compatibility;

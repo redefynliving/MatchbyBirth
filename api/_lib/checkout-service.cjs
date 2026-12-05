@@ -5,7 +5,13 @@ const crypto = require('node:crypto');
 const {
   normalizeClarityGoal,
   normalizeReportFocus,
+  normalizeSituation,
 } = require('../../shared/report-evidence.cjs');
+const {
+  getLadderDiscount,
+  isLadderStep,
+} = require('./edition-ladder.cjs');
+const { verifySignedToken } = require('./retention-tokens.cjs');
 
 class CheckoutError extends Error {
   constructor(message, statusCode = 400) {
@@ -83,6 +89,30 @@ async function buildReportLineItem(stripe, priceId, offer = REPORT_OFFERS.standa
   }];
 }
 
+// A ladder upgrade lets a buyer of one edition buy the next edition for the
+// same pair. The signed token proves they own the earlier, delivered report.
+async function resolveLadderUpgrade(input, resultId, dependencies) {
+  if (!input?.ladder) return null;
+  const { store, ladderSecret, ladderPricing } = dependencies;
+  const purchaseId = verifySignedToken('ladder', input.ladder, ladderSecret);
+  if (!purchaseId) throw new CheckoutError('Invalid upgrade link.');
+  const prior = await store.findPurchaseWithResult(purchaseId);
+  if (!prior || prior.status !== 'delivered' || prior.result_id !== resultId) {
+    throw new CheckoutError('Invalid upgrade link.');
+  }
+  const fromFocus = normalizeReportFocus(prior.result?.result_payload?.reportContext?.focus);
+  const toFocus = normalizeReportFocus(input?.reportFocus);
+  if (!isLadderStep(fromFocus, toFocus)) {
+    throw new CheckoutError('That report is not available as an upgrade.');
+  }
+  return {
+    fromPurchaseId: purchaseId,
+    fromFocus,
+    toFocus,
+    discount: getLadderDiscount(fromFocus, toFocus, ladderPricing),
+  };
+}
+
 async function createCheckout(input, dependencies) {
   validateCheckoutInput(input);
   const {
@@ -120,21 +150,29 @@ async function createCheckout(input, dependencies) {
     throw new CheckoutError('Deep Synastry requires a full timed synastry result.');
   }
   const offer = REPORT_OFFERS[reportType];
+  const upgrade = await resolveLadderUpgrade(input, resultId, dependencies);
   const existingContext = result.result_payload?.reportContext || {};
-  const reportFocus = normalizeReportFocus(existingContext.focus || input?.reportFocus);
+  const reportFocus = upgrade
+    ? upgrade.toFocus
+    : normalizeReportFocus(existingContext.focus || input?.reportFocus);
   const clarityGoal = normalizeClarityGoal(
     reportFocus,
     input?.clarityGoal || existingContext.clarityGoal,
   );
+  const situation = normalizeSituation(input?.situation || existingContext.situation);
+  const { situation: _previousSituation, ...contextWithoutSituation } = existingContext;
   const nextPayload = {
     ...(result.result_payload || {}),
     reportContext: {
-      ...existingContext,
+      ...contextWithoutSituation,
       focus: reportFocus,
       clarityGoal,
+      ...(situation ? { situation } : {}),
       reportType,
     },
   };
+  const amountCents = upgrade?.discount ? upgrade.discount.amountCents : offer.amountCents;
+  const lineItemPriceId = upgrade?.discount ? upgrade.discount.priceId : priceId;
 
   if (typeof store.insertResult !== 'function') {
     throw new CheckoutError('Purchase storage is unavailable.', 500);
@@ -159,14 +197,14 @@ async function createCheckout(input, dependencies) {
   const purchase = await store.insertPurchase({
     result_id: purchaseResult.id,
     email,
-    amount_cents: offer.amountCents,
+    amount_cents: amountCents,
     currency: 'usd',
     status: 'checkout_created',
   });
 
   let session;
   try {
-    const lineItems = await buildReportLineItem(stripe, priceId, offer);
+    const lineItems = await buildReportLineItem(stripe, lineItemPriceId, offer);
 
     session = await stripe.checkout.sessions.create({
       mode: 'payment',
@@ -187,6 +225,11 @@ async function createCheckout(input, dependencies) {
         report_type: reportType,
         report_focus: reportFocus,
         clarity_goal: clarityGoal,
+        ...(situation ? { situation } : {}),
+        ...(upgrade ? {
+          upgrade_from_purchase_id: upgrade.fromPurchaseId,
+          upgrade_discounted: upgrade.discount ? 'true' : 'false',
+        } : {}),
         marketing_consent: input?.marketingConsent === true ? 'true' : 'false',
       },
     }, { idempotencyKey: `report-checkout:${purchase.id}` });
