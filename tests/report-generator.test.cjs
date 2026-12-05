@@ -89,9 +89,11 @@ function validGeneratedReport(result = baseResult) {
   const fallback = fallbackReport(result);
   return {
     title: fallback.title,
+    headline: fallback.headline,
     overview: fallback.overview,
     sections: fallback.sections,
     closing: fallback.closing,
+    nextQuestion: fallback.nextQuestion,
   };
 }
 
@@ -111,7 +113,7 @@ test('each paid edition has nine distinct sections and a substantial fallback', 
     assert.equal(report.focus, focus);
     assert.equal(report.focusLabel, REPORT_BLUEPRINTS[focus].label);
     assert.equal(report.sections.length, 9);
-    assert.equal(report.promptVersion, 'structured-v7');
+    assert.equal(report.promptVersion, 'structured-v8');
     assert.equal(report.model, 'fallback-v3');
     assert.equal(validateReportQuality(report, current), true);
     assert.ok(wordCount(copy) >= 650);
@@ -184,7 +186,7 @@ test('generateStructuredReport parses a strict edition-specific JSON response', 
   assert.equal(report.focus, 'life_path');
   assert.equal(report.clarityGoal, 'responsibility');
   assert.equal(report.model, 'claude-haiku-4-5-20251001');
-  assert.equal(report.promptVersion, 'structured-v7');
+  assert.equal(report.promptVersion, 'structured-v8');
 });
 
 test('generateStructuredReport gives the model a grounded paid-report contract', async () => {

@@ -258,25 +258,137 @@ async function listActiveSubscribers() {
   return request(`email_subscribers?${query.toString()}`);
 }
 
+async function findReportByAccessTokenHash(tokenHash) {
+  const query = new URLSearchParams({
+    select: 'id,purchase_id,content,created_at,emailed_at,purchase:purchases(id,status,email,result_id,delivered_at,result:results(id,result_payload))',
+    access_token_hash: `eq.${tokenHash}`,
+    limit: '1',
+  });
+  const rows = await request(`reports?${query.toString()}`);
+  return rows[0] || null;
+}
+
+async function insertCheckin(record) {
+  const rows = await request('report_checkins?on_conflict=purchase_id', {
+    method: 'POST',
+    headers: { Prefer: 'resolution=ignore-duplicates,return=representation' },
+    body: JSON.stringify(record),
+  });
+  return rows[0] || null;
+}
+
+async function listDueCheckins(nowIso, limit = 25) {
+  const query = new URLSearchParams({
+    select: 'id,purchase_id,email,report_focus,send_after,attempts,purchase:purchases(id,status)',
+    status: 'eq.scheduled',
+    send_after: `lte.${nowIso}`,
+    order: 'send_after.asc',
+    limit: String(limit),
+  });
+  return request(`report_checkins?${query.toString()}`);
+}
+
+async function findCheckinById(checkinId) {
+  const query = new URLSearchParams({
+    select: 'id,purchase_id,email,report_focus,status,answer,answered_at,purchase:purchases(id,status,result_id)',
+    id: `eq.${checkinId}`,
+    limit: '1',
+  });
+  const rows = await request(`report_checkins?${query.toString()}`);
+  return rows[0] || null;
+}
+
+async function updateCheckin(checkinId, values) {
+  const query = new URLSearchParams({ id: `eq.${checkinId}` });
+  const rows = await request(`report_checkins?${query.toString()}`, {
+    method: 'PATCH',
+    headers: { Prefer: 'return=representation' },
+    body: JSON.stringify(values),
+  });
+  return rows[0] || null;
+}
+
+async function listActiveMembers(limit = 200) {
+  const query = new URLSearchParams({
+    select: 'email,result_id,membership_started_at',
+    membership_status: 'eq.active',
+    unsubscribed_at: 'is.null',
+    result_id: 'not.is.null',
+    order: 'membership_started_at.asc.nullsfirst',
+    limit: String(limit),
+  });
+  return request(`email_subscribers?${query.toString()}`);
+}
+
+async function findForecast(email, month) {
+  const query = new URLSearchParams({
+    select: 'id,email,month,emailed_at',
+    email: `eq.${email}`,
+    month: `eq.${month}`,
+    limit: '1',
+  });
+  const rows = await request(`pair_forecasts?${query.toString()}`);
+  return rows[0] || null;
+}
+
+async function insertForecast(record) {
+  const rows = await request('pair_forecasts', {
+    method: 'POST',
+    headers: { Prefer: 'return=representation' },
+    body: JSON.stringify(record),
+  });
+  return rows[0];
+}
+
+async function updateForecast(forecastId, values) {
+  const query = new URLSearchParams({ id: `eq.${forecastId}` });
+  const rows = await request(`pair_forecasts?${query.toString()}`, {
+    method: 'PATCH',
+    headers: { Prefer: 'return=representation' },
+    body: JSON.stringify(values),
+  });
+  return rows[0] || null;
+}
+
+async function findForecastByAccessTokenHash(tokenHash) {
+  const query = new URLSearchParams({
+    select: 'id,email,month,content,result_id,created_at',
+    access_token_hash: `eq.${tokenHash}`,
+    limit: '1',
+  });
+  const rows = await request(`pair_forecasts?${query.toString()}`);
+  return rows[0] || null;
+}
+
 module.exports = {
   StoreError,
   claimWebhookEvent,
   completeWebhookEvent,
   findPurchaseByPaymentIntent,
   findPurchaseBySessionId,
+  findCheckinById,
+  findForecast,
+  findForecastByAccessTokenHash,
   findPurchaseWithResult,
+  findReportByAccessTokenHash,
   findReportByPurchaseId,
   findResultById,
   findResultBySlug,
   isConfigured,
+  insertCheckin,
+  insertForecast,
   insertReport,
   insertFunnelEvent,
   insertResult,
   insertPurchase,
   listFunnelEventsSince,
   listRetryablePurchases,
+  listActiveMembers,
   listActiveSubscribers,
+  listDueCheckins,
   request,
+  updateCheckin,
+  updateForecast,
   updateReport,
   updateResult,
   updatePurchase,

@@ -27,6 +27,9 @@ const RefundPolicyPage = lazy(() => import('@/pages/RefundPolicyPage.jsx'));
 const ReportDeliveryPage = lazy(() => import('@/pages/ReportDeliveryPage.jsx'));
 const ResultPage = lazy(() => import('@/pages/ResultPage.jsx'));
 const ReportPage = lazy(() => import('@/pages/ReportPage.jsx'));
+const PartnerPage = lazy(() => import('@/pages/PartnerPage.jsx'));
+const CheckInPage = lazy(() => import('@/pages/CheckInPage.jsx'));
+const ForecastPage = lazy(() => import('@/pages/ForecastPage.jsx'));
 const SampleReportPage = lazy(() => import('@/pages/SampleReportPage.jsx'));
 const ReportSuccess = lazy(() => import('@/pages/ReportSuccess.jsx'));
 const PremiumPage = lazy(() => import('@/pages/premium.jsx'));
@@ -72,6 +75,10 @@ function App() {
               <Route path="/report-delivery" element={<ReportDeliveryPage />} />
               <Route path="/report-success" element={<ReportSuccess />} />
               <Route path="/report" element={<ReportPage />} />
+              <Route path="/report/:token" element={<ReportPage />} />
+              <Route path="/partner/:token" element={<PartnerPage />} />
+              <Route path="/check-in/:token" element={<CheckInPage />} />
+              <Route path="/forecast/:token" element={<ForecastPage />} />
               <Route path="/sample-report" element={<SampleReportPage />} />
               <Route path="/premium" element={<PremiumPage />} />
               <Route path="/unsubscribe" element={<UnsubscribePage />} />

@@ -92,7 +92,11 @@ test('fulfillPurchase stores one structured report, emails it, and marks deliver
   assert.equal(insertedReport.purchase_id, 'purchase-id');
   assert.equal(insertedReport.access_token_hash.length, 64);
   assert.equal(sentEmail.idempotencyKey, 'report-delivery/purchase-id');
-  assert.match(sentEmail.reportUrl, /purchase=purchase-id/);
+  assert.equal(
+    sentEmail.reportUrl,
+    `https://matchbybirth.com/report/${createReportAccess('purchase-id', 'test-secret').token}`,
+  );
+  assert.match(sentEmail.partnerUrl, /^https:\/\/matchbybirth\.com\/partner\/purchase-id\./);
   assert.equal(
     updates.some((update) => update.type === 'purchase' && update.values.status === 'delivered'),
     true,

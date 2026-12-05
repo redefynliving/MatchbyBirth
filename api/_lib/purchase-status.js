@@ -34,7 +34,7 @@ module.exports = async (req, res) => {
         purchase.id,
         process.env.REPORT_TOKEN_SECRET,
       );
-      response.reportUrl = `/report?purchase=${encodeURIComponent(purchase.id)}&token=${encodeURIComponent(token)}`;
+      response.reportUrl = `/report/${encodeURIComponent(token)}`;
     }
     return res.status(200).json(response);
   } catch (error) {

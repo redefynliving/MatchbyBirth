@@ -24,6 +24,8 @@ export default function ReportView({
   fallbackTo = '/',
   showDownload = false,
   mode = 'paid',
+  toolbarExtras = null,
+  afterReport = null,
 }) {
   const snapshot = getReportSnapshot(report, result);
   const people = result?.people || [];
@@ -53,6 +55,8 @@ export default function ReportView({
             {isPrivate && <LockKeyhole className="w-4 h-4" />}
             {isPrivate ? 'Private report' : 'Sample report'}
           </div>
+          <div className="flex flex-wrap items-center justify-end gap-2">
+          {toolbarExtras}
           {showDownload && (
             <button
               type="button"
@@ -64,6 +68,7 @@ export default function ReportView({
               {downloading ? 'Creating PDF...' : 'Download PDF'}
             </button>
           )}
+          </div>
         </div>
 
         <article ref={reportRef} className="overflow-hidden rounded-lg border border-border bg-card shadow-[0_18px_50px_rgba(38,31,43,0.08)]">
@@ -72,6 +77,9 @@ export default function ReportView({
               {isPrivate ? 'Private compatibility report' : 'Sample compatibility report'}
             </p>
             <h1 className="mt-3 text-3xl font-semibold leading-tight text-foreground md:text-5xl">{report.title}</h1>
+            {report.headline && (
+              <p className="mt-3 text-lg font-semibold text-primary md:text-xl">{report.headline}</p>
+            )}
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               {people.map((person) => (
                 <span key={`${person.name}-${person.sign}`} className="rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">
@@ -176,11 +184,18 @@ export default function ReportView({
 
           <footer className="border-t border-border bg-muted/25 px-6 py-8 sm:px-8 md:px-10">
             <p className="max-w-2xl text-base leading-7 text-foreground">{report.closing}</p>
+            {report.nextQuestion && (
+              <div className="mt-6 max-w-2xl border-t border-border pt-6">
+                <p className="text-xs font-semibold uppercase tracking-widest text-primary">The question this report leaves open</p>
+                <p className="mt-2 text-lg font-semibold leading-7 text-foreground">{report.nextQuestion}</p>
+              </div>
+            )}
             <p className="mt-6 text-xs text-muted-foreground">
               For entertainment and reflection only. This report is not professional relationship advice.
             </p>
           </footer>
         </article>
+        {afterReport}
       </div>
     </main>
   );

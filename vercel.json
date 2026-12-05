@@ -1661,6 +1661,22 @@
       "destination": "/index.html"
     },
     {
+      "source": "/report/:token",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/partner/:token",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/forecast/:token",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/check-in/:token",
+      "destination": "/index.html"
+    },
+    {
       "source": "/admin/funnel",
       "destination": "/index.html"
     },
@@ -1745,6 +1761,42 @@
       ]
     },
     {
+      "source": "/report/:token",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/partner/:token",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/forecast/:token",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/check-in/:token",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
       "source": "/admin/funnel",
       "headers": [
         {
@@ -1807,6 +1859,10 @@
     {
       "path": "/api/send-weekly-updates",
       "schedule": "0 9 * * 1"
+    },
+    {
+      "path": "/api/run-retention-jobs",
+      "schedule": "0 15 * * *"
     }
   ]
 }

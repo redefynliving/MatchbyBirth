@@ -1,6 +1,21 @@
 'use strict';
 
 const crypto = require('node:crypto');
+const { createSignedToken } = require('./retention-tokens.cjs');
+
+const CHECKIN_DELAY_MS = 7 * 24 * 60 * 60 * 1000;
+
+// Private, tokenized report page: /report/<token>. The token is the same
+// signed access token stored (hashed) on the report row, so links from
+// before this route existed keep working through /report?purchase=&token=.
+function buildReportUrl(token, appUrl) {
+  return new URL(`/report/${encodeURIComponent(token)}`, appUrl).toString();
+}
+
+function buildPartnerUrl(purchaseId, appUrl, tokenSecret) {
+  const token = createSignedToken('partner', purchaseId, tokenSecret);
+  return new URL(`/partner/${encodeURIComponent(token)}`, appUrl).toString();
+}
 
 function createReportAccess(purchaseId, secret) {
   if (!secret) throw new Error('Report token secret is not configured.');
@@ -28,6 +43,7 @@ async function fulfillPurchase(purchaseId, dependencies) {
     tokenSecret,
     generateReport,
     sendReportEmail,
+    scheduleCheckin,
   } = dependencies;
   const purchase = await store.findPurchaseWithResult(purchaseId);
   if (!purchase) throw new Error('Purchase not found.');
@@ -58,6 +74,7 @@ async function fulfillPurchase(purchaseId, dependencies) {
         reportType: purchase.report_type || reportContext.reportType || 'standard',
         reportFocus: purchase.report_focus || reportContext.focus,
         clarityGoal: purchase.clarity_goal || reportContext.clarityGoal,
+        ...(reportContext.situation ? { situation: reportContext.situation } : {}),
       });
       console.log(`FULFILL GENERATED: purchase ${purchaseId} — model: ${content.model || 'unknown'}`);
       
@@ -70,15 +87,15 @@ async function fulfillPurchase(purchaseId, dependencies) {
       });
     }
 
-    const reportUrl = new URL('/report', appUrl);
-    reportUrl.searchParams.set('purchase', purchaseId);
-    reportUrl.searchParams.set('token', access.token);
+    const reportUrl = buildReportUrl(access.token, appUrl);
+    const partnerUrl = buildPartnerUrl(purchaseId, appUrl, tokenSecret);
 
     console.log(`FULFILL EMAILING: purchase ${purchaseId} → ${purchase.email}`);
     const emailResponse = await sendReportEmail({
       to: purchase.email,
       report: report.content,
-      reportUrl: reportUrl.toString(),
+      reportUrl,
+      partnerUrl,
       idempotencyKey: `report-delivery/${purchaseId}`,
     });
     console.log(`FULFILL EMAILED: purchase ${purchaseId} — email id: ${emailResponse.id || 'unknown'}`);
@@ -96,12 +113,28 @@ async function fulfillPurchase(purchaseId, dependencies) {
     });
     await store.updateResult(purchase.result_id, { expires_at: null });
 
+    if (scheduleCheckin) {
+      try {
+        await scheduleCheckin({
+          purchase_id: purchaseId,
+          email: purchase.email,
+          report_focus: report.content?.focus
+            || purchase.result.result_payload?.reportContext?.focus
+            || 'full_compatibility',
+          send_after: new Date(Date.parse(deliveredAt) + CHECKIN_DELAY_MS).toISOString(),
+        });
+      } catch (error) {
+        // A missed check-in must never undo a delivered report.
+        console.error(`FULFILL CHECKIN SCHEDULE FAILED: purchase ${purchaseId}`, { message: error.message });
+      }
+    }
+
     console.log(`FULFILL COMPLETE: purchase ${purchaseId} delivered at ${deliveredAt}`);
 
     return {
       purchaseId,
       status: 'delivered',
-      reportUrl: reportUrl.toString(),
+      reportUrl,
     };
   } catch (error) {
     console.error(`FULFILL ERROR: purchase ${purchaseId}`, {
@@ -118,6 +151,9 @@ async function fulfillPurchase(purchaseId, dependencies) {
 }
 
 module.exports = {
+  CHECKIN_DELAY_MS,
+  buildPartnerUrl,
+  buildReportUrl,
   createReportAccess,
   fulfillPurchase,
   verifyReportAccess,

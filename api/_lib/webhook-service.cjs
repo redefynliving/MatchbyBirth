@@ -68,12 +68,16 @@ async function processStripeEvent(event, dependencies) {
 
       if (checkoutType === 'subscription') {
         if (!email) throw new Error('Stripe subscription session is missing an email.');
+        const startedAt = new Date().toISOString();
         await store.upsertSubscriber({
           email,
           result_id: resultId || null,
           consent_source: 'subscription_checkout',
-          consented_at: new Date().toISOString(),
+          consented_at: startedAt,
           unsubscribed_at: null,
+          // The saved pair (result_id) receives the monthly forecast.
+          membership_status: 'active',
+          membership_started_at: startedAt,
         });
         console.log(`WEBHOOK SUBSCRIPTION: ${event.type} → ${email}`);
       } else {
@@ -116,6 +120,7 @@ async function processStripeEvent(event, dependencies) {
       if (email) {
         await store.updateSubscriberByEmail(email, {
           unsubscribed_at: new Date().toISOString(),
+          membership_status: 'canceled',
         });
         console.log(`WEBHOOK SUBSCRIPTION CANCELLED: ${email}`);
       }

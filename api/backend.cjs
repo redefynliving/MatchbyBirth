@@ -8,6 +8,7 @@ const { subscribeEmail } = require('./_lib/subscription-service.cjs');
 const { generateStructuredReport } = require('./_lib/report-generator.cjs');
 const { fulfillPurchase } = require('./_lib/report-service.cjs');
 const { createCalculateResultHandler } = require('../shared/api-handlers.cjs');
+const { getLadderPricing } = require('./_lib/edition-ladder.cjs');
 
 const STRIPE_API_VERSION = '2026-02-25.clover';
 const REQUIRED_STRIPE_MERCHANT_NAME = 'match by birth';
@@ -115,6 +116,8 @@ function createReportCheckoutHandler(dependencies = {}) {
         stripe,
         appUrl: config.appUrl,
         priceId: config.priceId,
+        ladderSecret: config.reportTokenSecret,
+        ladderPricing: getLadderPricing(dependencies.env || process.env),
       });
       return res.status(200).json({ ok: true, ...response });
     } catch (error) {

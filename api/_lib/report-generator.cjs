@@ -1,12 +1,14 @@
 'use strict';
 
 const {
+  SITUATIONS,
   normalizeClarityGoal,
   normalizeReportFocus,
+  normalizeSituation,
 } = require('../../shared/report-evidence.cjs');
 
 const MODEL = 'claude-haiku-4-5-20251001';
-const PROMPT_VERSION = 'structured-v7';
+const PROMPT_VERSION = 'structured-v8';
 
 const REPORT_BLUEPRINTS = {
   moon_sign: {
@@ -18,15 +20,15 @@ const REPORT_BLUEPRINTS = {
       emotional_distance: 'what emotional distance may mean',
     },
     sections: [
-      ['emotional_snapshot', 'Your emotional pattern'],
-      ['care_language', 'What care looks like to each of you'],
-      ['emotional_ease', 'Where feelings are easier to read'],
-      ['misread_pattern', 'The misunderstanding to catch early'],
-      ['conflict_pattern', 'What happens when tension rises'],
-      ['repair', 'How to repair without chasing'],
-      ['emotional_load', 'How to keep one person from carrying it all'],
-      ['words_to_use', 'Words you can use'],
-      ['seven_day_check', 'A seven-day reality check'],
+      ['emotional_snapshot', 'What each of you is really asking for'],
+      ['care_language', 'Why your kindness can miss'],
+      ['emotional_ease', 'When you read each other right'],
+      ['misread_pattern', 'The misread waiting to happen'],
+      ['conflict_pattern', 'What a fight turns into'],
+      ['repair', 'How to make up without chasing'],
+      ['emotional_load', 'Who is quietly carrying this'],
+      ['words_to_use', 'Words to use tonight'],
+      ['seven_day_check', 'Your seven-day reality check'],
     ],
   },
   crush: {
@@ -38,15 +40,15 @@ const REPORT_BLUEPRINTS = {
       next_move: 'what to do next',
     },
     sections: [
-      ['attraction_snapshot', 'What creates the pull'],
-      ['interest_signals', 'What interest may look like here'],
-      ['easy_connection', 'Where conversation or chemistry flows'],
-      ['mixed_signals', 'Where signals can get crossed'],
-      ['consistency', 'Chemistry compared with consistency'],
-      ['next_move', 'The next move with the least pressure'],
-      ['investment_watch', 'What not to over-invest in'],
+      ['attraction_snapshot', 'Where the pull really comes from'],
+      ['interest_signals', 'How to tell if they are into you'],
+      ['easy_connection', 'Where it already clicks'],
+      ['mixed_signals', 'The signal you might be misreading'],
+      ['consistency', 'Spark or something real'],
+      ['next_move', 'Your next move, with zero pressure'],
+      ['investment_watch', 'Where not to over-invest'],
       ['words_to_use', 'A message you can actually send'],
-      ['seven_day_check', 'A seven-day evidence check'],
+      ['seven_day_check', 'Seven days of real evidence'],
     ],
   },
   life_path: {
@@ -58,15 +60,15 @@ const REPORT_BLUEPRINTS = {
       responsibility: 'how to divide responsibility',
     },
     sections: [
-      ['drive_snapshot', 'How each of you moves through life'],
-      ['effort_style', 'How effort and support can differ'],
-      ['shared_direction', 'Where your direction lines up'],
-      ['decision_pattern', 'How decisions can become a struggle'],
-      ['responsibility', 'How to divide the real work'],
-      ['repair', 'How to reset after a disagreement'],
-      ['long_term_watch', 'What long-term fit requires'],
-      ['words_to_use', 'A planning conversation to use'],
-      ['thirty_day_plan', 'A thirty-day compatibility test'],
+      ['drive_snapshot', 'How each of you chases what you want'],
+      ['effort_style', 'Why help can feel like pressure'],
+      ['shared_direction', 'Where you are headed the same way'],
+      ['decision_pattern', 'The decision you keep arguing about'],
+      ['responsibility', 'Who does the real work'],
+      ['repair', 'How to reset after a stalemate'],
+      ['long_term_watch', 'What staying together asks of you'],
+      ['words_to_use', 'The planning talk to have'],
+      ['thirty_day_plan', 'Your thirty-day test'],
     ],
   },
   full_compatibility: {
@@ -78,15 +80,15 @@ const REPORT_BLUEPRINTS = {
       long_term_fit: 'long-term fit',
     },
     sections: [
-      ['core_pattern', 'The pattern underneath the score'],
+      ['core_pattern', 'What your score is really saying'],
       ['strongest_asset', 'What already works'],
-      ['watch_pattern', 'The problem most likely to repeat'],
-      ['conversation_style', 'How your conversations can cross'],
-      ['emotional_pace', 'How your emotional pace differs'],
-      ['reliability', 'What makes this dependable'],
-      ['repair', 'How to repair a rough moment'],
-      ['words_to_use', 'Words you can use'],
-      ['seven_day_plan', 'A seven-day plan'],
+      ['watch_pattern', "The fight you'll keep having"],
+      ['conversation_style', 'Where your conversations cross wires'],
+      ['emotional_pace', 'Why one of you needs more time'],
+      ['reliability', 'What makes this hold up'],
+      ['repair', 'How to come back from a rough moment'],
+      ['words_to_use', 'The line to say out loud'],
+      ['seven_day_plan', 'Your seven-day plan'],
     ],
   },
 };
@@ -106,6 +108,74 @@ const REJECTED_REPORT_PATTERNS = [
 ];
 
 const ACTION_PATTERN = /\b(ask|say|name|write|choose|plan|notice|compare|agree|send|watch|try|check|pause|set|answer|share|schedule|decide|repeat|keep|stop|track|review)\b/i;
+
+// The edition ladder: which report answers the question the current one leaves open.
+const NEXT_EDITION = {
+  crush: 'full_compatibility',
+  full_compatibility: 'moon_sign',
+  moon_sign: 'life_path',
+  life_path: 'moon_sign',
+};
+
+const NEXT_QUESTIONS = {
+  crush: (first, second) => `Once the early pull settles, which disagreement between ${first} and ${second} is most likely to come back?`,
+  full_compatibility: (first, second) => `When ${first} has a hard day, what does ${second} need to do so it actually feels like care?`,
+  moon_sign: (first, second) => `When a real decision has to be made, whose priorities lead, and how do ${first} and ${second} split the work?`,
+  life_path: (first, second) => `When a plan falls apart, what does each of you need emotionally before ${first} and ${second} can fix it?`,
+};
+
+// Headline vocabulary: "Strong pull, slow trust". Keys are score dimensions.
+const HEADLINE_STRENGTHS = {
+  chemistry: 'Strong pull',
+  communication: 'Easy talk',
+  stability: 'Steady footing',
+  growth: 'Shared momentum',
+  intuition: 'Quick emotional read',
+};
+
+const HEADLINE_WATCHES = {
+  chemistry: 'a slower spark',
+  communication: 'crossed wires',
+  stability: 'slow trust',
+  growth: 'stalled plans',
+  intuition: 'missed cues',
+};
+
+const HEADLINE_PATTERN = /^[A-Z][A-Za-z' ,-]*[A-Za-z]$/;
+
+function getNextEdition(focusValue) {
+  return NEXT_EDITION[normalizeReportFocus(focusValue)];
+}
+
+function buildNextQuestion(facts) {
+  const [first, second] = facts.people;
+  return NEXT_QUESTIONS[facts.focus](first?.name || 'one of you', second?.name || 'the other');
+}
+
+function buildFallbackHeadline(facts) {
+  const strength = HEADLINE_STRENGTHS[facts.strongestKey] || 'Real potential';
+  const watch = facts.watchKey === facts.strongestKey
+    ? 'one thing to name'
+    : (HEADLINE_WATCHES[facts.watchKey] || 'one thing to name');
+  return `${strength}, ${watch}`;
+}
+
+function isValidHeadline(value) {
+  const headline = String(value || '').trim();
+  const words = wordCount(headline);
+  return typeof value === 'string'
+    && headline.length >= 8
+    && headline.length <= 48
+    && words >= 2
+    && words <= 7
+    && HEADLINE_PATTERN.test(headline)
+    && !REJECTED_REPORT_PATTERNS.some((pattern) => pattern.test(headline));
+}
+
+function getSituationLabel(value) {
+  const situation = normalizeSituation(value);
+  return situation ? SITUATIONS[situation] : null;
+}
 
 function sentenceCount(value) {
   return String(value || '').split(/[.!?]+/).filter((part) => part.trim().length > 0).length;
@@ -200,6 +270,7 @@ function buildReportFacts(result, options = {}) {
   );
   const blueprint = getBlueprint(focus);
   const people = (result?.people || []).slice(0, 2).map(buildPersonFacts);
+  const situation = normalizeSituation(options.situation || result?.reportContext?.situation);
 
   const facts = {
     score: Math.round(Number(result?.score || 0)),
@@ -216,6 +287,7 @@ function buildReportFacts(result, options = {}) {
     people,
     evidenceSummary: buildEvidenceSummary(focus, people, scores),
     precisionNote: buildPrecisionNote(people),
+    ...(situation ? { situation, situationLabel: SITUATIONS[situation] } : {}),
   };
 
   if (result?.calculationMode === 'full-synastry' && result?.synastry) {
@@ -360,17 +432,24 @@ function fallbackReport(result, options = {}) {
     body: bodies[index],
   }));
 
+  const situationLine = facts.situationLabel
+    ? ` You said that right now ${facts.situationLabel}. Read each section with that situation in mind.`
+    : '';
   const report = {
     title: `${first.name} & ${second.name}`,
+    headline: buildFallbackHeadline(facts),
     focus: facts.focus,
     focusLabel: facts.focusLabel,
     clarityGoal: facts.clarityGoal,
     clarityGoalLabel: facts.clarityGoalLabel,
     evidenceSummary: facts.evidenceSummary,
     precisionNote: facts.precisionNote,
-    overview: `${first.name} and ${second.name} score ${facts.score}% for this ${facts.relationship}. ${facts.strongestLabel} is highest at ${scoreFor(facts, facts.strongestKey)}, while ${facts.watchLabel} is lowest at ${scoreFor(facts, facts.watchKey)}. This ${facts.focusLabel} is focused on ${facts.clarityGoalLabel}. It uses the score spread, the pair's calculated signs, and the edition-specific evidence shown below. Treat the result as a set of questions to test against real behavior, not as a prediction.`,
+    overview: `${first.name} and ${second.name} score ${facts.score}% for this ${facts.relationship}. ${facts.strongestLabel} is highest at ${scoreFor(facts, facts.strongestKey)}, while ${facts.watchLabel} is lowest at ${scoreFor(facts, facts.watchKey)}. This ${facts.focusLabel} is focused on ${facts.clarityGoalLabel}. It uses the score spread, the pair's calculated signs, and the edition-specific evidence shown below. Treat the result as a set of questions to test against real behavior, not as a prediction.${situationLine}`,
     sections: addSynastryEvidence(baseSections, facts),
     closing: `The useful test is what ${first.name} and ${second.name} do after reading this. Keep the parts that lead to clearer requests, steadier follow-through, and less guessing. Leave behind any interpretation that does not match the relationship you can actually observe.`,
+    nextQuestion: buildNextQuestion(facts),
+    nextEdition: getNextEdition(facts.focus),
+    ...(facts.situation ? { situation: facts.situation } : {}),
     reportType,
     model: 'fallback-v3',
     promptVersion: PROMPT_VERSION,
@@ -463,11 +542,24 @@ function validateReportQuality(report, result, options = {}) {
     throw new Error('Report sections do not match the selected edition.');
   }
 
+  if (!isValidHeadline(report?.headline)) {
+    throw new Error('Report must open with a short, valid headline.');
+  }
+  if (
+    typeof report?.nextQuestion !== 'string'
+    || !report.nextQuestion.trim().endsWith('?')
+    || sentenceCount(report.nextQuestion) !== 1
+  ) {
+    throw new Error('Report must end with exactly one open question for the next edition.');
+  }
+
   const serialized = [
     report?.title,
+    report?.headline,
     report?.overview,
     ...(report?.sections || []).flatMap((section) => [section.title, section.body]),
     report?.closing,
+    report?.nextQuestion,
   ].join(' ');
 
   if (REJECTED_REPORT_PATTERNS.some((pattern) => pattern.test(serialized))) {
@@ -574,6 +666,8 @@ async function generateStructuredReport(result, options = {}) {
         'When Moon precision is date-only, state that the Moon detail is approximate. Do not present it as exact.',
         'When synastry aspects are supplied, cite only those exact aspect labels and orbs. Distinguish supplied supportive contacts from tension contacts.',
         'The report must mention the overall score, relationship type, strongest area, watch area, selected clarity goal, and a practical next step.',
+        'Write a headline of two to seven plain words that names the strongest area and the watch area as a contrast, such as "Strong pull, slow trust". No numbers, names, or punctuation other than a comma.',
+        'When a current situation is supplied, set the examples and the next step inside that situation. Do not assume details about it beyond what is supplied.',
       ].join(' '),
       messages: [{
         role: 'user',
@@ -582,9 +676,11 @@ async function generateStructuredReport(result, options = {}) {
           edition: facts.focusLabel,
           reportType,
           selectedClarityGoal: facts.clarityGoalLabel,
+          ...(facts.situationLabel ? { currentSituation: `Right now ${facts.situationLabel}.` } : {}),
           requiredFacts: facts,
           requiredShape: {
             title: 'string',
+            headline: 'string',
             overview: 'string',
             sections: blueprint.sections.map(([key, title]) => ({ key, title, body: 'string' })),
             closing: 'string',
@@ -598,8 +694,21 @@ async function generateStructuredReport(result, options = {}) {
 
   try {
     const data = await response.json();
+    const parsed = parseModelReport(data?.content?.[0]?.text, requiredKeys);
     const report = {
-      ...parseModelReport(data?.content?.[0]?.text, requiredKeys),
+      ...parsed,
+      // Section titles are product copy (hooks), so the blueprint owns them.
+      sections: parsed.sections.map((section, index) => ({
+        key: section.key,
+        title: blueprint.sections[index][1],
+        body: section.body,
+      })),
+      headline: isValidHeadline(parsed.headline)
+        ? parsed.headline.trim()
+        : buildFallbackHeadline(facts),
+      nextQuestion: buildNextQuestion(facts),
+      nextEdition: getNextEdition(facts.focus),
+      ...(facts.situation ? { situation: facts.situation } : {}),
       focus: facts.focus,
       focusLabel: facts.focusLabel,
       clarityGoal: facts.clarityGoal,
@@ -618,13 +727,24 @@ async function generateStructuredReport(result, options = {}) {
 }
 
 module.exports = {
+  ACTION_PATTERN,
+  MODEL,
+  NEXT_EDITION,
+  PROMPT_VERSION,
+  REJECTED_REPORT_PATTERNS,
   REPORT_BLUEPRINTS,
   buildConversationPrompt,
+  buildFallbackHeadline,
+  buildNextQuestion,
   buildReportFacts,
   fallbackReport,
   generateStructuredReport,
   getBlueprint,
+  getNextEdition,
+  getSituationLabel,
+  isValidHeadline,
   parseModelReport,
+  sentenceCount,
   validateReportQuality,
   wordCount,
 };

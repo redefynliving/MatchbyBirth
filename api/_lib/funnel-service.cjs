@@ -13,6 +13,13 @@ const ALLOWED_EVENTS = new Set([
   'checkout_redirected',
   'purchase_completed',
   'report_delivered',
+  'report_situation_selected',
+  'story_card_shared',
+  'partner_link_shared',
+  'partner_teaser_viewed',
+  'ladder_offer_clicked',
+  'membership_offer_clicked',
+  'checkin_answered',
 ]);
 
 const SAFE_PROPERTY_KEYS = new Set([

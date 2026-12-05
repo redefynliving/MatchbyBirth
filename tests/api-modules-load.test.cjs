@@ -21,6 +21,12 @@ const productionApiModules = [
   'api/_lib/unsubscribe.js',
   'api/_lib/webhook.js',
   'api/_lib/places.js',
+  'api/_lib/checkin-answer.js',
+  'api/_lib/checkin-route.js',
+  'api/_lib/forecast.js',
+  'api/_lib/partner.js',
+  'api/_lib/run-retention-jobs.js',
+  'api/_lib/story-card.js',
 ];
 
 test('production API modules load before deployment', () => {
