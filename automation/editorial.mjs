@@ -46,8 +46,8 @@ Use the lens to start a conversation, then check the real thing. ${internalLink(
 You do not need a special moment to use this. Pick the one relationship or group that has felt slightly off, and name one pattern out loud using this lens — not as a complaint, but as a description. "I think we've been on different clocks this week" lands differently than "you've been distant." The first opens a conversation; the second closes one. That single habit, repeated, is most of what people mean when they say a bond "communicates well."
 
 ## Related reading
-- [Aries and Scorpio compatibility](https://matchbybirth.com/blog/aries-scorpio-compatibility)
-- [Most compatible zodiac signs of 2026](https://matchbybirth.com/blog/most-compatible-zodiac-signs-2026)
+- [Zodiac compatibility, ranked](https://matchbybirth.com/blog/zodiac-sign-compatibility-ranked)
+- [Chemistry vs compatibility](https://matchbybirth.com/blog/chemistry-vs-compatibility)
 - [Try the Match by Birth calculator](https://matchbybirth.com/)`;
   const faq = [
     { q: `What is ${kw}?`, a: `${kw} describes ${angle}. It is a timing or pattern lens, not a fixed verdict.` },

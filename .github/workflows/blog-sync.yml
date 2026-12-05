@@ -1,8 +1,13 @@
 name: Blog Sync
 
 on:
-  schedule:
-    - cron: '0 15 * * *'
+  # PAUSED (Dec 2026 SEO cleanup): the daily AI post schedule is disabled so it
+  # stops adding thin, templated posts while AdSense re-reviews the site.
+  # To re-enable, restore the two lines below (remove the leading "# "):
+  # schedule:
+  #   - cron: '0 15 * * *'
+  # Manual runs (Actions > Blog Sync > Run workflow) and the MBBDrafts
+  # "sanity-publish" approval dispatch still work.
   workflow_dispatch:
   repository_dispatch:
     types: [sanity-publish]

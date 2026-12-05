@@ -13,7 +13,7 @@ test('blog data imports editorial and generated Sanity posts before coded posts'
   const source = fs.readFileSync(path.join(root, 'apps/web/src/data/posts/index.js'), 'utf8');
 
   assert.match(source, /import sanityPosts from '\.\/sanity-posts\.generated\.js';/);
-  assert.match(source, /export default \[\.\.\.editorialPosts, \.\.\.posts, \.\.\.sanityPosts\];/);
+  assert.match(source, /export default publishable\(\[\.\.\.editorialPostsOct2026, \.\.\.editorialPosts, \.\.\.posts, \.\.\.sanityPosts\]\);/);
 });
 
 test('web build uses committed Sanity posts before generating SEO files', () => {

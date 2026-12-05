@@ -60,10 +60,34 @@ export function getCategoryMeta(categoryKey) {
   return BLOG_CATEGORIES.find((category) => category.key === categoryKey);
 }
 
+// Legacy/Sanity category keys that are not real category pages.
+const CATEGORY_ALIASES = {
+  'learn-numerology': 'numerology',
+  compatibility: 'learn-astrology',
+  workplace: 'relationships',
+};
+
+const KNOWN_CATEGORY_KEYS = new Set(BLOG_CATEGORIES.map((category) => category.key));
+
+// Category archives with fewer posts than this are thin: they are kept
+// reachable (noindex, follow) but left out of the sitemap.
+export const MIN_INDEXABLE_CATEGORY_POSTS = 3;
+
+export function countPostsInCategory(categoryKey, posts = []) {
+  return posts.filter((post) => getPostCategory(post) === categoryKey).length;
+}
+
+export function isCategoryIndexable(categoryKey, posts = []) {
+  return countPostsInCategory(categoryKey, posts) >= MIN_INDEXABLE_CATEGORY_POSTS;
+}
+
 export function getPostCategory(post) {
   if (post.slug === 'moon-signs-emotional-compatibility') return 'moon-signs';
-  
-  if (post.category) return post.category;
+
+  if (post.category) {
+    const normalized = CATEGORY_ALIASES[post.category] || post.category;
+    if (KNOWN_CATEGORY_KEYS.has(normalized)) return normalized;
+  }
   if (post.tags?.some((tag) => ['moon-signs', 'moon-sign', 'moon'].includes(tag))) return 'moon-signs';
   if (post.slug.endsWith('-compatibility') && !post.slug.includes('-compatibility-')) return 'sign-guide';
   if (post.tags?.some((tag) => ['life-path', 'numerology'].includes(tag))) return 'numerology';

@@ -26,6 +26,7 @@ User-agent: Google-Extended
 Allow: /
 
 User-agent: *
+Allow: /
 
 # Indexation control for user-specific and operational routes is handled with
 # noindex/noarchive meta tags on those pages (/result, /report, /report-success,

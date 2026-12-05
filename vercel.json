@@ -3,6 +3,7 @@
   "buildCommand": "npm ci && npm run build --prefix apps/web",
   "outputDirectory": "dist/apps/web",
   "framework": null,
+  "trailingSlash": false,
   "functions": {
     "api/index.js": {
       "includeFiles": "node_modules/{astronomia,city-timezones,luxon}/**"
@@ -18,11 +19,6 @@
         }
       ],
       "destination": "https://matchbybirth.com/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/mercury-retrograde-dating-guide",
-      "destination": "/blog/mercury-retrograde-2026-relationships",
       "permanent": true
     },
     {
@@ -86,6 +82,1476 @@
       "permanent": true
     },
     {
+      "source": "/blog/best-months-to-start-a-relationship-by-zodiac",
+      "destination": "/blog/relationship-timing-in-astrology",
+      "permanent": true
+    },
+    {
+      "source": "/blog/birth-date-compatibility-vs-zodiac-compatibility",
+      "destination": "/how-it-works",
+      "permanent": true
+    },
+    {
+      "source": "/blog/birth-date-compatibility-without-birth-time",
+      "destination": "/blog/why-birth-time-matters-in-compatibility",
+      "permanent": true
+    },
+    {
+      "source": "/blog/birthday-season-relationship-patterns",
+      "destination": "/blog/same-birthday-compatibility-birthday-twins",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cancer-moon-compatibility",
+      "destination": "/tools/moon-sign-compatibility",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cardinal-fixed-mutable-relationship-compatibility",
+      "destination": "/blog/zodiac-modalities-cardinal-fixed-mutable",
+      "permanent": true
+    },
+    {
+      "source": "/blog/family-compatibility-by-zodiac-sign",
+      "destination": "/blog/zodiac-compatibility-parenting-styles",
+      "permanent": true
+    },
+    {
+      "source": "/blog/friendship-compatibility-by-birth-date",
+      "destination": "/blog/group-zodiac-compatibility-friendship-dynamics",
+      "permanent": true
+    },
+    {
+      "source": "/blog/group-compatibility-how-to-read-results",
+      "destination": "/blog/group-zodiac-compatibility-friendship-dynamics",
+      "permanent": true
+    },
+    {
+      "source": "/blog/high-compatibility-score-meaning",
+      "destination": "/how-it-works",
+      "permanent": true
+    },
+    {
+      "source": "/blog/history-of-astrology-birth-compatibility",
+      "destination": "/blog/zodiac-sign-myths-legends-stories",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-birth-date-compatibility-is-calculated",
+      "destination": "/how-it-works",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-use-compatibility-results-responsibly",
+      "destination": "/how-it-works",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leo-libra-friendship-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-1-compatibility",
+      "destination": "/blog/life-path-1",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-2-compatibility",
+      "destination": "/blog/life-path-2",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-3-compatibility",
+      "destination": "/blog/life-path-3",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-4-compatibility",
+      "destination": "/blog/life-path-4",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-5-compatibility",
+      "destination": "/blog/life-path-5",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-6-compatibility",
+      "destination": "/blog/life-path-6",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-7-compatibility",
+      "destination": "/blog/life-path-7",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-8-compatibility",
+      "destination": "/blog/life-path-8",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-9-compatibility",
+      "destination": "/blog/life-path-9",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-number-compatibility-guide",
+      "destination": "/tools/life-path-compatibility",
+      "permanent": true
+    },
+    {
+      "source": "/blog/low-compatibility-score-meaning",
+      "destination": "/how-it-works",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mercury-retrograde-dating-guide",
+      "destination": "/blog/mercury-retrograde-survival-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/moon-affects-emotions-human-connection",
+      "destination": "/blog/moon-signs-emotional-compatibility",
+      "permanent": true
+    },
+    {
+      "source": "/blog/moon-sign-vs-sun-sign-compatibility",
+      "destination": "/blog/sun-moon-rising-signs-difference",
+      "permanent": true
+    },
+    {
+      "source": "/blog/relationship-timing-by-birth-date",
+      "destination": "/blog/relationship-timing-in-astrology",
+      "permanent": true
+    },
+    {
+      "source": "/blog/saturn-return-relationship-compatibility",
+      "destination": "/blog/saturn-return-relationship-decisions",
+      "permanent": true
+    },
+    {
+      "source": "/blog/venus-retrograde-relationship-timing",
+      "destination": "/blog/venus-retrograde-dating",
+      "permanent": true
+    },
+    {
+      "source": "/blog/what-is-birth-matching",
+      "destination": "/how-it-works",
+      "permanent": true
+    },
+    {
+      "source": "/blog/why-some-people-feel-familiar-right-away",
+      "destination": "/blog/chemistry-vs-compatibility",
+      "permanent": true
+    },
+    {
+      "source": "/blog/workplace-compatibility-by-birth-date",
+      "destination": "/tools/team-compatibility",
+      "permanent": true
+    },
+    {
+      "source": "/blog/zodiac-elements-love-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/7-surprising-compatible-zodiac-pairs",
+      "destination": "/blog/hard-matches-still-last",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aquarius-gemini-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aries-leo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aries-pisces-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aries-sagittarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aries-scorpio-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/astrocartography-relocation-astrology",
+      "destination": "/blog/how-to-read-your-birth-chart-beginners",
+      "permanent": true
+    },
+    {
+      "source": "/blog/august-2026-eclipse-season-leo",
+      "destination": "/blog/eclipse-season-relationship-turning-points",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-zodiac-matches-for-each-sign-2026",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/birth-chart-aspect-patterns",
+      "destination": "/blog/astrology-aspects-explained",
+      "permanent": true
+    },
+    {
+      "source": "/blog/black-moon-lilith-astrology",
+      "destination": "/blog/planets-in-astrology-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cancer-leo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cancer-scorpio-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/capricorn-pisces-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/capricorn-taurus-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/chiron-sign-wounded-healer",
+      "destination": "/blog/chiron-in-relationships",
+      "permanent": true
+    },
+    {
+      "source": "/blog/descendant-relationship-mirror",
+      "destination": "/blog/seventh-house-partnership-axis",
+      "permanent": true
+    },
+    {
+      "source": "/blog/destiny-number-relationships",
+      "destination": "/blog/expression-number-compatibility",
+      "permanent": true
+    },
+    {
+      "source": "/blog/easy-matches-never-deepen",
+      "destination": "/blog/chemistry-vs-compatibility",
+      "permanent": true
+    },
+    {
+      "source": "/blog/eighth-house-intimacy",
+      "destination": "/blog/twelve-astrological-houses-compatibility-complete-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/electional-astrology-relationships",
+      "destination": "/blog/relationship-timing-in-astrology",
+      "permanent": true
+    },
+    {
+      "source": "/blog/eleventh-house-friendship-love",
+      "destination": "/blog/twelve-astrological-houses-compatibility-complete-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/exact-mode-vs-sun-sign",
+      "destination": "/blog/why-birth-time-matters-in-compatibility",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fifth-house-romance",
+      "destination": "/blog/twelve-astrological-houses-compatibility-complete-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/first-date-energy-birth-chart",
+      "destination": "/blog/rising-signs-compatibility-first-impressions",
+      "permanent": true
+    },
+    {
+      "source": "/blog/four-elements-fire-earth-air-water-explained",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/friend-group-click",
+      "destination": "/blog/group-zodiac-compatibility-friendship-dynamics",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gemini-libra-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gemini-sagittarius-opposites-that-work",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/group-compatibility-roommates",
+      "destination": "/blog/group-zodiac-compatibility-friendship-dynamics",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-read-synastry-chart",
+      "destination": "/blog/birth-chart-compatibility-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/jupiter-in-leo-2026",
+      "destination": "/blog/jupiter-signs-compatibility-meaning",
+      "permanent": true
+    },
+    {
+      "source": "/blog/jupiter-retrograde-2026",
+      "destination": "/blog/jupiter-signs-compatibility-meaning",
+      "permanent": true
+    },
+    {
+      "source": "/blog/jupiter-transits-relationship-growth",
+      "destination": "/blog/jupiter-signs-compatibility-meaning",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leo-aquarius-fixed-signs-big-sparks",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leo-sagittarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leo-solar-eclipse-august-12-2026-relationships",
+      "destination": "/blog/eclipse-season-relationship-turning-points",
+      "permanent": true
+    },
+    {
+      "source": "/blog/libra-capricorn-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/libra-gemini-air-sign-romance",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-1-connection-style",
+      "destination": "/blog/life-path-1",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-2-connection-style",
+      "destination": "/blog/life-path-2",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-3-connection-style",
+      "destination": "/blog/life-path-3",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-4-connection-style",
+      "destination": "/blog/life-path-4",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-5-connection-style",
+      "destination": "/blog/life-path-5",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-6-connection-style",
+      "destination": "/blog/life-path-6",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-7-connection-style",
+      "destination": "/blog/life-path-7",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-8-connection-style",
+      "destination": "/blog/life-path-8",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-9-connection-style",
+      "destination": "/blog/life-path-9",
+      "permanent": true
+    },
+    {
+      "source": "/blog/lunar-eclipse-pisces-2026",
+      "destination": "/blog/eclipse-season-relationship-turning-points",
+      "permanent": true
+    },
+    {
+      "source": "/blog/lunar-eclipse-virgo-2026",
+      "destination": "/blog/eclipse-season-relationship-turning-points",
+      "permanent": true
+    },
+    {
+      "source": "/blog/master-numbers-11-22-33",
+      "destination": "/blog/how-to-calculate-life-path-number",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mercury-in-synastry-communication",
+      "destination": "/blog/mercury-signs-communication-style",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mercury-retrograde-2026-relationships",
+      "destination": "/blog/mercury-retrograde-survival-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mercury-retrograde-cancer-2026",
+      "destination": "/blog/mercury-retrograde-survival-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mercury-retrograde-october-2026-scorpio-libra",
+      "destination": "/blog/mercury-retrograde-survival-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mercury-retrograde-pisces-2026",
+      "destination": "/blog/mercury-retrograde-survival-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mercury-retrograde-scorpio-2026",
+      "destination": "/blog/mercury-retrograde-survival-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/most-compatible-zodiac-signs-2026",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mutual-effort-synastry",
+      "destination": "/blog/long-term-potential-synastry",
+      "permanent": true
+    },
+    {
+      "source": "/blog/north-node-synastry",
+      "destination": "/blog/north-south-node-astrology",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pisces-cancer-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pisces-lunar-eclipse-august-27-2026-relationships",
+      "destination": "/blog/eclipse-season-relationship-turning-points",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pisces-lunar-eclipse-august-28-2026-relationship-endings",
+      "destination": "/blog/eclipse-season-relationship-turning-points",
+      "permanent": true
+    },
+    {
+      "source": "/blog/saturn-in-aries-2026",
+      "destination": "/blog/saturn-return-relationship-decisions",
+      "permanent": true
+    },
+    {
+      "source": "/blog/saturn-retrograde-2026",
+      "destination": "/blog/saturn-return-relationship-decisions",
+      "permanent": true
+    },
+    {
+      "source": "/blog/saturn-return-astrology-guide",
+      "destination": "/blog/saturn-return-relationship-decisions",
+      "permanent": true
+    },
+    {
+      "source": "/blog/saturn-sign-commitment-style",
+      "destination": "/blog/saturn-in-synastry",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scorpio-capricorn-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scorpio-pisces-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/solar-eclipse-aquarius-2026",
+      "destination": "/blog/eclipse-season-relationship-turning-points",
+      "permanent": true
+    },
+    {
+      "source": "/blog/solar-eclipse-leo-2026",
+      "destination": "/blog/eclipse-season-relationship-turning-points",
+      "permanent": true
+    },
+    {
+      "source": "/blog/taurus-cancer-nurturing-pair",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/taurus-scorpio-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/taurus-virgo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/this-weekend-sky-pisces-eclipse-venus-saturn-mars-cancer",
+      "destination": "/blog/eclipse-season-relationship-turning-points",
+      "permanent": true
+    },
+    {
+      "source": "/blog/top-10-most-toxic-zodiac-pairings",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/twelve-astrological-houses-explained",
+      "destination": "/blog/twelve-astrological-houses-compatibility-complete-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/venus-in-libra-august-10-2026-relationships",
+      "destination": "/blog/venus-signs-love-language",
+      "permanent": true
+    },
+    {
+      "source": "/blog/venus-mars-aspects-attraction",
+      "destination": "/blog/venus-signs-love-language",
+      "permanent": true
+    },
+    {
+      "source": "/blog/venus-retrograde-2026",
+      "destination": "/blog/venus-retrograde-dating",
+      "permanent": true
+    },
+    {
+      "source": "/blog/venus-retrograde-scorpio-libra-2026-relationship-healing",
+      "destination": "/blog/venus-retrograde-dating",
+      "permanent": true
+    },
+    {
+      "source": "/blog/venus-retrograde-survival-guide-relationship-healing",
+      "destination": "/blog/venus-retrograde-dating",
+      "permanent": true
+    },
+    {
+      "source": "/blog/venus-saturn-eclipse-shadow-august-24-2026",
+      "destination": "/blog/eclipse-season-relationship-turning-points",
+      "permanent": true
+    },
+    {
+      "source": "/blog/vertex-in-synastry",
+      "destination": "/blog/vertex-astrology-fated-encounters",
+      "permanent": true
+    },
+    {
+      "source": "/blog/virgo-pisces-logic-intuition-love",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/virgo-season-after-eclipse-august-2026-rebuild",
+      "destination": "/blog/eclipse-season-relationship-turning-points",
+      "permanent": true
+    },
+    {
+      "source": "/blog/what-is-a-stellium-astrology",
+      "destination": "/blog/how-to-read-your-birth-chart-beginners",
+      "permanent": true
+    },
+    {
+      "source": "/blog/why-opposites-attract-astrology",
+      "destination": "/blog/hard-matches-still-last",
+      "permanent": true
+    },
+    {
+      "source": "/blog/zodiac-compatibility-myths-debunked",
+      "destination": "/blog/chemistry-vs-compatibility",
+      "permanent": true
+    },
+    {
+      "source": "/blog/zodiac-compatibility-red-flags",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/zodiac-compatibility-self-love",
+      "destination": "/blog/what-makes-love-feel-safe",
+      "permanent": true
+    },
+    {
+      "source": "/blog/zodiac-signs-most-likely-to-cheat",
+      "destination": "/blog/zodiac-signs-attachment-styles",
+      "permanent": true
+    },
+    {
+      "source": "/blog/zodiac-signs-that-need-most-emotional-support",
+      "destination": "/blog/moon-signs-emotional-compatibility",
+      "permanent": true
+    },
+    {
+      "source": "/blog/compatibility-for-teams",
+      "destination": "/tools/team-compatibility",
+      "permanent": true
+    },
+    {
+      "source": "/blog/daily-horoscope-guide",
+      "destination": "/blog/sun-moon-rising-signs-difference",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-birth-date-affects-personality-relationships",
+      "destination": "/how-it-works",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-read-compatibility-responsibly",
+      "destination": "/how-it-works",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-use-zodiac-compatibility-in-real-life",
+      "destination": "/how-it-works",
+      "permanent": true
+    },
+    {
+      "source": "/blog/life-path-vs-zodiac",
+      "destination": "/tools/life-path-compatibility",
+      "permanent": true
+    },
+    {
+      "source": "/blog/neptune-retrograde-2026",
+      "destination": "/blog/relationship-timing-in-astrology",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pluto-retrograde-2026",
+      "destination": "/blog/relationship-timing-in-astrology",
+      "permanent": true
+    },
+    {
+      "source": "/blog/saturn-neptune-conjunction-2026",
+      "destination": "/blog/relationship-timing-in-astrology",
+      "permanent": true
+    },
+    {
+      "source": "/blog/uranus-in-gemini-2026",
+      "destination": "/blog/relationship-timing-in-astrology",
+      "permanent": true
+    },
+    {
+      "source": "/blog/uranus-retrograde-2026",
+      "destination": "/blog/relationship-timing-in-astrology",
+      "permanent": true
+    },
+    {
+      "source": "/blog/virgo-season-august-23-2026-relationships",
+      "destination": "/blog/relationship-timing-in-astrology",
+      "permanent": true
+    },
+    {
+      "source": "/blog/what-compatibility-score-means",
+      "destination": "/how-it-works",
+      "permanent": true
+    },
+    {
+      "source": "/blog/when-not-to-use-compatibility",
+      "destination": "/how-it-works",
+      "permanent": true
+    },
+    {
+      "source": "/blog/zodiac-compatibility-breakup-signs",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/zodiac-compatibility-gift-guide",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/zodiac-compatibility-long-distance-relationships",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/zodiac-compatibility-quiz-questions",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/zodiac-compatibility-through-the-ages",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/zodiac-compatibility-workplace-career",
+      "destination": "/tools/team-compatibility",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aries-and-aries-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aries-and-taurus-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aries-and-gemini-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aries-and-cancer-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aries-and-leo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aries-and-virgo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aries-and-libra-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aries-and-scorpio-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aries-and-sagittarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aries-and-capricorn-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aries-and-aquarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aries-and-pisces-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/taurus-and-aries-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/taurus-and-taurus-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/taurus-and-gemini-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/taurus-and-cancer-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/taurus-and-leo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/taurus-and-virgo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/taurus-and-libra-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/taurus-and-scorpio-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/taurus-and-sagittarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/taurus-and-capricorn-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/taurus-and-aquarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/taurus-and-pisces-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gemini-and-aries-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gemini-and-taurus-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gemini-and-gemini-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gemini-and-cancer-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gemini-and-leo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gemini-and-virgo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gemini-and-libra-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gemini-and-scorpio-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gemini-and-sagittarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gemini-and-capricorn-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gemini-and-aquarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gemini-and-pisces-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cancer-and-aries-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cancer-and-taurus-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cancer-and-gemini-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cancer-and-cancer-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cancer-and-leo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cancer-and-virgo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cancer-and-libra-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cancer-and-scorpio-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cancer-and-sagittarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cancer-and-capricorn-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cancer-and-aquarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cancer-and-pisces-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leo-and-aries-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leo-and-taurus-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leo-and-gemini-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leo-and-cancer-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leo-and-leo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leo-and-virgo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leo-and-libra-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leo-and-scorpio-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leo-and-sagittarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leo-and-capricorn-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leo-and-aquarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leo-and-pisces-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/virgo-and-aries-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/virgo-and-taurus-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/virgo-and-gemini-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/virgo-and-cancer-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/virgo-and-leo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/virgo-and-virgo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/virgo-and-libra-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/virgo-and-scorpio-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/virgo-and-sagittarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/virgo-and-capricorn-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/virgo-and-aquarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/virgo-and-pisces-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/libra-and-aries-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/libra-and-taurus-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/libra-and-gemini-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/libra-and-cancer-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/libra-and-leo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/libra-and-virgo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/libra-and-libra-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/libra-and-scorpio-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/libra-and-sagittarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/libra-and-capricorn-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/libra-and-aquarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/libra-and-pisces-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scorpio-and-aries-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scorpio-and-taurus-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scorpio-and-gemini-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scorpio-and-cancer-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scorpio-and-leo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scorpio-and-virgo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scorpio-and-libra-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scorpio-and-scorpio-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scorpio-and-sagittarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scorpio-and-capricorn-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scorpio-and-aquarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scorpio-and-pisces-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sagittarius-and-aries-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sagittarius-and-taurus-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sagittarius-and-gemini-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sagittarius-and-cancer-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sagittarius-and-leo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sagittarius-and-virgo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sagittarius-and-libra-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sagittarius-and-scorpio-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sagittarius-and-sagittarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sagittarius-and-capricorn-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sagittarius-and-aquarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sagittarius-and-pisces-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/capricorn-and-aries-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/capricorn-and-taurus-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/capricorn-and-gemini-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/capricorn-and-cancer-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/capricorn-and-leo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/capricorn-and-virgo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/capricorn-and-libra-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/capricorn-and-scorpio-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/capricorn-and-sagittarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/capricorn-and-capricorn-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/capricorn-and-aquarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/capricorn-and-pisces-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aquarius-and-aries-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aquarius-and-taurus-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aquarius-and-gemini-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aquarius-and-cancer-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aquarius-and-leo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aquarius-and-virgo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aquarius-and-libra-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aquarius-and-scorpio-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aquarius-and-sagittarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aquarius-and-capricorn-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aquarius-and-aquarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/aquarius-and-pisces-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pisces-and-aries-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pisces-and-taurus-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pisces-and-gemini-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pisces-and-cancer-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pisces-and-leo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pisces-and-virgo-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pisces-and-libra-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pisces-and-scorpio-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pisces-and-sagittarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pisces-and-capricorn-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pisces-and-aquarius-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pisces-and-pisces-compatibility",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/category/pair-deep-dive",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
+      "source": "/blog/category/sign-guide",
+      "destination": "/blog/zodiac-sign-compatibility-ranked",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -98,36 +1564,133 @@
     }
   ],
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.js" },
-    { "source": "/about", "destination": "/about/index.html" },
-    { "source": "/how-it-works", "destination": "/how-it-works/index.html" },
-    { "source": "/faq", "destination": "/faq/index.html" },
-    { "source": "/contact", "destination": "/contact/index.html" },
-    { "source": "/privacy", "destination": "/privacy/index.html" },
-    { "source": "/terms", "destination": "/terms/index.html" },
-    { "source": "/disclaimers", "destination": "/disclaimers/index.html" },
-    { "source": "/refund-policy", "destination": "/refund-policy/index.html" },
-    { "source": "/premium", "destination": "/premium/index.html" },
-    { "source": "/sample-report", "destination": "/sample-report/index.html" },
-    { "source": "/report-delivery", "destination": "/report-delivery/index.html" },
-    { "source": "/tools/crush-birthday-compatibility", "destination": "/tools/crush-birthday-compatibility/index.html" },
-    { "source": "/tools/life-path-compatibility", "destination": "/tools/life-path-compatibility/index.html" },
-    { "source": "/tools/moon-sign-compatibility", "destination": "/tools/moon-sign-compatibility/index.html" },
-    { "source": "/tools/team-compatibility", "destination": "/tools/team-compatibility/index.html" },
-    { "source": "/daily-horoscope", "destination": "/daily-horoscope/index.html" },
-    { "source": "/weekly-horoscope", "destination": "/weekly-horoscope/index.html" },
-    { "source": "/blog/category/:slug", "destination": "/blog/category/:slug/index.html" },
-    { "source": "/blog/:slug", "destination": "/blog/:slug/index.html" },
-    { "source": "/blog", "destination": "/blog/index.html" },
-    { "source": "/result", "destination": "/index.html" },
-    { "source": "/report-success", "destination": "/index.html" },
-    { "source": "/report", "destination": "/index.html" },
-    { "source": "/admin/funnel", "destination": "/index.html" },
-    { "source": "/unsubscribe", "destination": "/index.html" },
-    { "source": "/shop", "destination": "/index.html" },
-    { "source": "/404", "destination": "/404/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/how-it-works",
+      "destination": "/how-it-works/index.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms/index.html"
+    },
+    {
+      "source": "/disclaimers",
+      "destination": "/disclaimers/index.html"
+    },
+    {
+      "source": "/refund-policy",
+      "destination": "/refund-policy/index.html"
+    },
+    {
+      "source": "/premium",
+      "destination": "/premium/index.html"
+    },
+    {
+      "source": "/sample-report",
+      "destination": "/sample-report/index.html"
+    },
+    {
+      "source": "/report-delivery",
+      "destination": "/report-delivery/index.html"
+    },
+    {
+      "source": "/tools/crush-birthday-compatibility",
+      "destination": "/tools/crush-birthday-compatibility/index.html"
+    },
+    {
+      "source": "/tools/life-path-compatibility",
+      "destination": "/tools/life-path-compatibility/index.html"
+    },
+    {
+      "source": "/tools/moon-sign-compatibility",
+      "destination": "/tools/moon-sign-compatibility/index.html"
+    },
+    {
+      "source": "/tools/team-compatibility",
+      "destination": "/tools/team-compatibility/index.html"
+    },
+    {
+      "source": "/daily-horoscope",
+      "destination": "/daily-horoscope/index.html"
+    },
+    {
+      "source": "/weekly-horoscope",
+      "destination": "/weekly-horoscope/index.html"
+    },
+    {
+      "source": "/blog/category/:slug",
+      "destination": "/blog/category/:slug/index.html"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/blog/:slug/index.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/index.html"
+    },
+    {
+      "source": "/result",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/report-success",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/report",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/funnel",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/unsubscribe",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/shop",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/404",
+      "destination": "/404/index.html"
+    }
   ],
   "headers": [
+    {
+      "source": "/ads.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
     {
       "source": "/assets/(.*)",
       "headers": [
@@ -140,63 +1703,99 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     },
     {
       "source": "/result",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
       ]
     },
     {
       "source": "/report-success",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
       ]
     },
     {
       "source": "/report",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
       ]
     },
     {
       "source": "/admin/funnel",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
       ]
     },
     {
       "source": "/unsubscribe",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
       ]
     },
     {
       "source": "/shop",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
       ]
     },
     {
       "source": "/404",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
       ]
     },
     {
       "source": "/daily-horoscope",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
       ]
     },
     {
       "source": "/weekly-horoscope",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
       ]
     }
   ],

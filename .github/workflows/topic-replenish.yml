@@ -1,9 +1,11 @@
 name: Topic Replenish
 
 on:
+  # PAUSED (Dec 2026 SEO cleanup) together with the daily Blog Sync schedule.
+  # To re-enable, restore the two lines below (remove the leading "# "):
   # Sunday 09:00 PT during daylight time; GitHub may start a few minutes late.
-  schedule:
-    - cron: '0 16 * * 0'
+  # schedule:
+  #   - cron: '0 16 * * 0'
   workflow_dispatch:
 
 permissions:
