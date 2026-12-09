@@ -1,7 +1,8 @@
 'use strict';
 
 const store = require('./supabase-store.cjs');
-const { sendReportEmail } = require('./email-service.cjs');
+const { sendReportEmail, sendGiftPackEmail } = require('./email-service.cjs');
+const { completeGiftPack } = require('./gift-pack-service.cjs');
 const { generateStructuredReport } = require('./report-generator.cjs');
 const { fulfillPurchase } = require('./report-service.cjs');
 
@@ -15,4 +16,12 @@ function fulfillConfiguredPurchase(purchaseId) {
   });
 }
 
-module.exports = { fulfillConfiguredPurchase };
+function giftPackDependencies() {
+  return { store, sendGiftPackEmail, appUrl: process.env.APP_URL };
+}
+
+function completeConfiguredGiftPack(packId, payment) {
+  return completeGiftPack(packId, payment, giftPackDependencies());
+}
+
+module.exports = { completeConfiguredGiftPack, fulfillConfiguredPurchase, giftPackDependencies };

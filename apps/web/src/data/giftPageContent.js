@@ -10,6 +10,24 @@ export const GIFT_CONTENT = {
     ['Tick "This is a gift"', 'Add their name, who it is from, and a short note. Pay $9.99 through Stripe. There is no subscription.'],
     ['Forward it', 'The report comes to your email with the gift note at the top, plus a private link and a PDF. Forward the email, text the link, or print it for a card.'],
   ],
+  offers: {
+    heading: 'One report, or three',
+    intro: 'Same full report either way. The pack is for when you are giving it to more than one couple.',
+    single: {
+      title: 'One gift report',
+      price: '$9.99',
+      body: 'Run their free result above, tick "This is a gift", add their name and a note. The report comes to your email for you to forward.',
+      button: 'Start with their birthdays',
+    },
+    pack: {
+      title: 'Gift pack: 3 reports',
+      price: '$24.99',
+      compare: '$29.97 if you buy three one at a time. You save $4.98.',
+      body: 'You get three gift codes, on the next page and by email. Send one code to each person. They enter two birthdays, open the full report and add the code. They do not pay anything.',
+      fine: 'Each code works once, for one full report. Codes go to your email only, so you choose when to hand them out.',
+      button: 'Buy the 3-report pack · $24.99',
+    },
+  },
   whoHeading: 'Better for people who already talk about this stuff',
   who: [
     ['Your partner', 'Put the PDF inside a card or under the tree. Section 8 gives you both words to use when a talk goes sideways, which is more useful than a mug.'],
@@ -48,7 +66,11 @@ export const GIFT_CONTENT = {
     },
     {
       question: 'How much is it?',
-      answer: '$9.99, one time. It is the same report as the regular full report, with the gift name and note added.',
+      answer: '$9.99, one time. It is the same report as the regular full report, with the gift name and note added. Gifting more than one couple? The 3-report pack is $24.99 instead of $29.97.',
+    },
+    {
+      question: 'How does the 3-report pack work?',
+      answer: 'You pay $24.99 once and get three gift codes by email. Each person you give a code to runs their own free result, opens the full report and enters the code. The report is sent to their email at no cost to them. Each code works once.',
     },
     {
       question: 'Is this a prediction?',

@@ -1657,6 +1657,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/gift-pack-success",
+      "destination": "/index.html"
+    },
+    {
       "source": "/report",
       "destination": "/index.html"
     },
@@ -1728,6 +1732,15 @@
     },
     {
       "source": "/report-success",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/gift-pack-success",
       "headers": [
         {
           "key": "X-Robots-Tag",

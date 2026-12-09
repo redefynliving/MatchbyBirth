@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import { Gift, Mail, PenLine, Clock3 } from 'lucide-react';
 import CalculatorWithPreview from '@/components/CalculatorWithPreview.jsx';
+import GiftPackOffer from '@/components/GiftPackOffer.jsx';
 import { setFunnelAttribution } from '@/lib/funnel-attribution.js';
 import { GIFT_CONTENT } from '@/data/giftPageContent.js';
 
@@ -59,7 +60,7 @@ function GiftReportPage() {
                   {GIFT_CONTENT.intro}
                 </p>
                 <div className="mt-7 grid gap-3 text-sm text-muted-foreground sm:grid-cols-3 lg:max-w-xl">
-                  <span className="flex items-center gap-2"><Gift className="h-4 w-4 text-primary" />$9.99, one time</span>
+                  <a href="#gift-pack" className="flex items-center gap-2 hover:text-foreground"><Gift className="h-4 w-4 text-primary" />$9.99, or 3 for $24.99</a>
                   <span className="flex items-center gap-2"><Mail className="h-4 w-4 text-primary" />Sent by email</span>
                   <span className="flex items-center gap-2"><Clock3 className="h-4 w-4 text-primary" />Nothing to ship</span>
                 </div>
@@ -76,6 +77,17 @@ function GiftReportPage() {
                 showModeToggle={false}
               />
             </div>
+          </div>
+        </section>
+
+        <section className="section-spacing border-b border-border/60 bg-background">
+          <div className="content-container max-w-5xl">
+            <div className="mb-8 text-center">
+              <p className="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-primary">Prices</p>
+              <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">{GIFT_CONTENT.offers.heading}</h2>
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">{GIFT_CONTENT.offers.intro}</p>
+            </div>
+            <GiftPackOffer content={GIFT_CONTENT.offers} />
           </div>
         </section>
 

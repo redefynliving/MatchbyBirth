@@ -28,7 +28,11 @@ module.exports = async (req, res) => {
       store,
     });
 
-    const response = { ok: true, status: purchase.status };
+    const response = {
+      ok: true,
+      status: purchase.status,
+      amountCents: Number.isFinite(Number(purchase.amount_cents)) ? Number(purchase.amount_cents) : 999,
+    };
     if (purchase.status === 'delivered') {
       const { token } = createReportAccess(
         purchase.id,
