@@ -250,7 +250,7 @@ test('ResultCard free teaser names the watch area and its score, not generic pro
     path.join(root, 'apps/web/src/components/ResultCard.jsx'),
     'utf8',
   );
-  assert.match(card, /watch\.label\.toLowerCase\(\)/);
+  assert.match(card, /\$\{snapshot\.watch\.label\} scores/);
   assert.match(card, /watch\.score/);
   assert.match(card, /repair words/);
   assert.doesNotMatch(card, /score spread/);
