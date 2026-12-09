@@ -78,6 +78,7 @@ function ResultCard({
   };
 
   const openPurchaseModal = () => {
+    if (getFunnelAttribution().funnel_source === 'gift_page') setGiftMode(true);
     if (funnelContext) {
       setFunnelAttribution({
         source: funnelContext.funnel_source || 'share_page',
@@ -274,7 +275,7 @@ function ResultCard({
             <div className="mt-6 border-l-2 border-primary pl-4">
               <p className="text-xs font-semibold uppercase tracking-widest text-primary">Your report preview</p>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-foreground">
-                {`${names[0]} and ${names[1]} score ${snapshot.strongest.score} in ${snapshot.strongest.label.toLowerCase()}. ${snapshot.watch.label.toLowerCase()} scores ${snapshot.watch.score} — the area the full report turns into repair words. ${reportConfig.resultPreview}${isFullSynastry ? ` It also uses ${synastryEvidenceCount} supplied timed aspect signals and measured orbs.` : ''}`}
+                {`${names[0]} and ${names[1]} score ${snapshot.strongest.score} in ${snapshot.strongest.label.toLowerCase()}. ${snapshot.watch.label} scores ${snapshot.watch.score} — the area the full report turns into repair words. ${reportConfig.resultPreview}${isFullSynastry ? ` It also uses ${synastryEvidenceCount} supplied timed aspect signals and measured orbs.` : ''}`}
               </p>
             </div>
             <div className="mt-6 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
@@ -354,7 +355,7 @@ function ResultCard({
       {canPurchase && (
         <SaveResultModal
           isOpen={isModalOpen}
-          onClose={() => { setIsModalOpen(false); setGiftMode(false); }}
+          onClose={() => setIsModalOpen(false)}
           initialGift={giftMode}
           resultId={resultId}
           resultUrl={resultUrl}

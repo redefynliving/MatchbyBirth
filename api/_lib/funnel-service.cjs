@@ -157,7 +157,17 @@ function summarizeFunnelEvents(rows = [], options = {}) {
     conversionRates: {},
   };
 
+  summary.eventCounts = {};
+  summary.eventCountsLast7Days = {};
+  const sevenDaysAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+
   for (const row of rows) {
+    const name = row.event_name || 'unknown';
+    summary.eventCounts[name] = (summary.eventCounts[name] || 0) + 1;
+    const createdAt = Date.parse(row.created_at || '');
+    if (Number.isFinite(createdAt) && createdAt >= sevenDaysAgo) {
+      summary.eventCountsLast7Days[name] = (summary.eventCountsLast7Days[name] || 0) + 1;
+    }
     const band = getBand(row);
     if (!summary.scoreBands[band]) summary.scoreBands[band] = createEmptyMetric();
     const bandMetrics = summary.scoreBands[band];
