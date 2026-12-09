@@ -11,6 +11,7 @@ import {
   buildFaqPageSchema,
   renderExplainerHtml,
 } from '../apps/web/src/data/toolPageContent.js';
+import { GIFT_CONTENT } from '../apps/web/src/data/giftPageContent.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, '../dist/apps/web');
@@ -331,6 +332,7 @@ function preRenderPages() {
                 <h1 class="mx-auto max-w-2xl text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-foreground md:text-[3.25rem]">Discover your birth date compatibility.</h1>
                 <p class="mx-auto mt-5 max-w-lg text-base leading-relaxed text-muted-foreground md:text-lg">Compare two people or a group. Get a compatibility score and a clear breakdown in seconds.</p>
                 <div class="mt-5 flex flex-wrap justify-center gap-2">
+                  <a href="/gift-compatibility-report" class="inline-flex items-center justify-center rounded-full border border-primary/20 bg-card/80 px-4 py-2 text-sm font-semibold text-primary shadow-sm transition-colors hover:bg-primary/5">Gift a report &rarr;</a>
                   <a href="/tools/crush-birthday-compatibility" class="inline-flex items-center justify-center rounded-full border border-primary/20 bg-card/80 px-4 py-2 text-sm font-semibold text-primary shadow-sm transition-colors hover:bg-primary/5">Crush birthday compatibility &rarr;</a>
                   <a href="/tools/life-path-compatibility" class="inline-flex items-center justify-center rounded-full border border-primary/20 bg-card/80 px-4 py-2 text-sm font-semibold text-primary shadow-sm transition-colors hover:bg-primary/5">Life path compatibility &rarr;</a>
                   <a href="/tools/moon-sign-compatibility" class="inline-flex items-center justify-center rounded-full border border-primary/20 bg-card/80 px-4 py-2 text-sm font-semibold text-primary shadow-sm transition-colors hover:bg-primary/5">Moon sign compatibility &rarr;</a>
@@ -522,6 +524,40 @@ function preRenderPages() {
           <p>This page works as a Moon sign calculator for one person and a Moon sign compatibility calculator for two people.</p>
           ${renderExplainerHtml(MOON_CONTENT)}
           <p>Read the <a href="/blog/moon-signs-emotional-compatibility">Moon sign emotional compatibility guide</a>, try the <a href="/tools/life-path-compatibility">Life Path compatibility calculator</a>, or check <a href="/tools/crush-birthday-compatibility">crush birthday compatibility</a>.</p>
+        </article>
+      `
+    },
+    {
+      route: 'gift-compatibility-report',
+      title: GIFT_CONTENT.seoTitle,
+      description: GIFT_CONTENT.seoDescription,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: GIFT_CONTENT.faq.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      },
+      content: `
+        <header>
+          <p>${GIFT_CONTENT.eyebrow}</p>
+          <h1>${GIFT_CONTENT.h1}</h1>
+          <p>${GIFT_CONTENT.intro}</p>
+          <p><a href="/gift-compatibility-report#calculator">Start with their two birthdays</a></p>
+        </header>
+        <article>
+          <h2>How the gift works</h2>
+          <ol>${GIFT_CONTENT.steps.map(([title, body]) => `<li><strong>${title}.</strong> ${body}</li>`).join('')}</ol>
+          <h2>${GIFT_CONTENT.whoHeading}</h2>
+          ${GIFT_CONTENT.who.map(([title, body]) => `<h3>${title}</h3><p>${body}</p>`).join('')}
+          <h2>What is inside the report</h2>
+          <p>${GIFT_CONTENT.insideIntro}</p>
+          <ol>${GIFT_CONTENT.inside.map((item) => `<li>${item}</li>`).join('')}</ol>
+          <h2>Gift questions</h2>
+          ${GIFT_CONTENT.faq.map((item) => `<h3>${item.question}</h3><p>${item.answer}</p>`).join('')}
+          <p>Read the <a href="/sample-report">sample report</a>, <a href="/report-delivery">report delivery</a> and <a href="/refund-policy">refund policy</a>.</p>
         </article>
       `
     },

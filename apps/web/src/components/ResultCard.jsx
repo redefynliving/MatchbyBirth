@@ -70,6 +70,13 @@ function ResultCard({
     cta: `Get the ${reportConfig.shortLabel}`,
   };
 
+  const [giftMode, setGiftMode] = useState(false);
+
+  const openGiftModal = () => {
+    setGiftMode(true);
+    openPurchaseModal();
+  };
+
   const openPurchaseModal = () => {
     if (funnelContext) {
       setFunnelAttribution({
@@ -300,6 +307,13 @@ function ResultCard({
                   {reportOffer.cta}
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </button>
+                <button
+                  type="button"
+                  onClick={openGiftModal}
+                  className="mt-3 block w-full text-center text-xs font-semibold text-primary hover:underline"
+                >
+                  Giving it as a gift? Add their name
+                </button>
                 <Link
                   to="/sample-report"
                   onClick={trackSampleReportView}
@@ -340,7 +354,8 @@ function ResultCard({
       {canPurchase && (
         <SaveResultModal
           isOpen={isModalOpen}
-          onClose={() => setIsModalOpen(false)}
+          onClose={() => { setIsModalOpen(false); setGiftMode(false); }}
+          initialGift={giftMode}
           resultId={resultId}
           resultUrl={resultUrl}
           names={names}

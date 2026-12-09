@@ -83,6 +83,7 @@ test('createCheckout controls price and keeps personal result data out of Stripe
     report_focus: 'crush',
     clarity_goal: 'next_move',
     marketing_consent: 'true',
+    is_gift: 'false',
   });
   assert.equal(JSON.stringify(stripePayload.metadata).includes('Alex'), false);
   assert.deepEqual(purchaseUpdate, {

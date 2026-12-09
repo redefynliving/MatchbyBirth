@@ -25,6 +25,7 @@ const PUBLIC_PAGES = [
   '/tools/crush-birthday-compatibility',
   '/tools/life-path-compatibility',
   '/tools/moon-sign-compatibility',
+  '/gift-compatibility-report',
 ];
 
 function xmlEscape(value) {
