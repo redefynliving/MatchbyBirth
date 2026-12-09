@@ -6,6 +6,7 @@ const {
   normalizeClarityGoal,
   normalizeReportFocus,
 } = require('../../shared/report-evidence.cjs');
+const { normalizeGiftCode } = require('./gift-code.cjs');
 
 class CheckoutError extends Error {
   constructor(message, statusCode = 400) {
@@ -104,6 +105,43 @@ async function buildReportLineItem(stripe, priceId, offer = REPORT_OFFERS.standa
   }];
 }
 
+async function findRedeemableGiftCode(store, value) {
+  const code = normalizeGiftCode(value);
+  if (!code) throw new CheckoutError('That gift code is not valid.');
+  if (typeof store.findGiftCodeByCode !== 'function') {
+    throw new CheckoutError('Gift codes are unavailable.', 500);
+  }
+  const row = await store.findGiftCodeByCode(code);
+  if (!row || row.gift_pack?.status !== 'paid') {
+    throw new CheckoutError('That gift code is not valid.');
+  }
+  if (row.redeemed_at) throw new CheckoutError('That gift code has already been used.');
+  return row;
+}
+
+// The purchase stays checkout_created until the code is claimed, so a lost race
+// never leaves a paid row for the retry job to deliver.
+async function redeemGiftCode(giftCode, purchase, { store, appUrl }) {
+  const claimed = await store.claimGiftCode(giftCode.id, purchase.id);
+  if (!claimed) {
+    await store.updatePurchase(purchase.id, { last_error: 'Gift code already used.' });
+    throw new CheckoutError('That gift code has already been used.');
+  }
+  const sessionId = `giftcode_${crypto.randomUUID()}`;
+  await store.updatePurchase(purchase.id, {
+    status: 'paid',
+    paid_at: new Date().toISOString(),
+    stripe_checkout_session_id: sessionId,
+    last_error: null,
+  });
+  return {
+    purchaseId: purchase.id,
+    sessionId,
+    redeemed: true,
+    url: new URL(`/report-success?session_id=${encodeURIComponent(sessionId)}`, appUrl).toString(),
+  };
+}
+
 async function createCheckout(input, dependencies) {
   validateCheckoutInput(input);
   const {
@@ -141,6 +179,14 @@ async function createCheckout(input, dependencies) {
     throw new CheckoutError('Deep Synastry requires a full timed synastry result.');
   }
   const offer = REPORT_OFFERS[reportType];
+  const giftCodeInput = String(input?.giftCode || '').trim();
+  let giftCode = null;
+  if (giftCodeInput) {
+    if (reportType !== 'standard') {
+      throw new CheckoutError('Gift codes cover the standard report.');
+    }
+    giftCode = await findRedeemableGiftCode(store, giftCodeInput);
+  }
   const gift = normalizeGift(input?.gift);
   const existingContext = result.result_payload?.reportContext || {};
   const reportFocus = normalizeReportFocus(existingContext.focus || input?.reportFocus);
@@ -182,10 +228,14 @@ async function createCheckout(input, dependencies) {
   const purchase = await store.insertPurchase({
     result_id: purchaseResult.id,
     email,
-    amount_cents: offer.amountCents,
+    amount_cents: giftCode ? 0 : offer.amountCents,
     currency: 'usd',
     status: 'checkout_created',
   });
+
+  if (giftCode) {
+    return redeemGiftCode(giftCode, purchase, { store, appUrl });
+  }
 
   let session;
   try {

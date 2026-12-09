@@ -40,7 +40,12 @@ async function recordPurchaseCompleted(store, purchaseId) {
 }
 
 async function processStripeEvent(event, dependencies) {
-  const { store, fulfillPurchase, subscribeMarketing } = dependencies;
+  const {
+    store,
+    fulfillPurchase,
+    subscribeMarketing,
+    completeGiftPack,
+  } = dependencies;
   const claimed = await store.claimWebhookEvent(event.id, event.type);
   if (!claimed) {
     console.log(`WEBHOOK DUPLICATE: ${event.type} (${event.id}) — already processed`);
@@ -66,7 +71,23 @@ async function processStripeEvent(event, dependencies) {
         return 'payment_pending';
       }
 
-      if (checkoutType === 'subscription') {
+      if (checkoutType === 'gift_pack') {
+        const packId = session.metadata?.gift_pack_id;
+        if (!packId) throw new Error('Stripe event is missing gift pack metadata.');
+        if (typeof completeGiftPack !== 'function') throw new Error('Gift pack fulfillment is unavailable.');
+        await completeGiftPack(packId, {
+          paymentIntentId: session.payment_intent || null,
+          source: 'stripe_webhook',
+        });
+        if (session.metadata?.marketing_consent === 'true' && subscribeMarketing && email) {
+          try {
+            await subscribeMarketing({ email, resultId: null, consentSource: 'gift_pack_checkout_paid' });
+          } catch (error) {
+            console.error('gift pack marketing opt-in failed', { packId, message: error.message });
+          }
+        }
+        console.log(`WEBHOOK GIFT PACK: ${event.type} → pack ${packId}`);
+      } else if (checkoutType === 'subscription') {
         if (!email) throw new Error('Stripe subscription session is missing an email.');
         await store.upsertSubscriber({
           email,
@@ -130,6 +151,15 @@ async function processStripeEvent(event, dependencies) {
           refunded_at: new Date().toISOString(),
         });
         console.log(`WEBHOOK REFUND: purchase ${purchase.id}`);
+      } else if (store.findGiftPackByPaymentIntent) {
+        const pack = await store.findGiftPackByPaymentIntent(charge.payment_intent);
+        if (pack) {
+          await store.updateGiftPack(pack.id, {
+            status: 'refunded',
+            refunded_at: new Date().toISOString(),
+          });
+          console.log(`WEBHOOK REFUND: gift pack ${pack.id}`);
+        }
       }
     }
 

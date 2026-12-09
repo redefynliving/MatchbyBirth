@@ -34,7 +34,11 @@ export default function ReportSuccess() {
         if (cancelled) return;
 
         if (data.status === 'delivered' && data.reportUrl) {
-          trackEvent('report_delivered', { price: 999, currency: 'usd' });
+          trackEvent('report_delivered', {
+            price: Number.isFinite(data.amountCents) ? data.amountCents : 999,
+            currency: 'usd',
+            ...(data.amountCents === 0 ? { cta_variant: 'gift_code' } : {}),
+          });
           window.location.replace(data.reportUrl);
           return;
         }
@@ -98,7 +102,7 @@ export default function ReportSuccess() {
           <Icon className={`w-6 h-6 ${state.status === 'processing' || state.status === 'checking' ? 'animate-spin' : ''}`} />
         </div>
         <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground font-semibold mb-3">
-          Secure payment received
+          {sessionId?.startsWith('giftcode_') ? 'Gift code accepted' : 'Secure payment received'}
         </p>
         <h1 className="text-3xl font-semibold mb-4">Your report is in progress</h1>
         <p className="text-muted-foreground mb-7">{state.message}</p>

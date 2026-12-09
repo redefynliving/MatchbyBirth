@@ -548,6 +548,12 @@ function preRenderPages() {
           <p><a href="/gift-compatibility-report#calculator">Start with their two birthdays</a></p>
         </header>
         <article>
+          <h2>${GIFT_CONTENT.offers.heading}</h2>
+          <p>${GIFT_CONTENT.offers.intro}</p>
+          <h3>${GIFT_CONTENT.offers.single.title}: ${GIFT_CONTENT.offers.single.price}</h3>
+          <p>${GIFT_CONTENT.offers.single.body}</p>
+          <h3>${GIFT_CONTENT.offers.pack.title}: ${GIFT_CONTENT.offers.pack.price}</h3>
+          <p>${GIFT_CONTENT.offers.pack.compare} ${GIFT_CONTENT.offers.pack.body}</p>
           <h2>How the gift works</h2>
           <ol>${GIFT_CONTENT.steps.map(([title, body]) => `<li><strong>${title}.</strong> ${body}</li>`).join('')}</ol>
           <h2>${GIFT_CONTENT.whoHeading}</h2>

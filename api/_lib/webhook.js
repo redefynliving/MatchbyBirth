@@ -1,7 +1,7 @@
 'use strict';
 
 const { processStripeEvent } = require('./webhook-service.cjs');
-const { fulfillConfiguredPurchase } = require('./fulfillment.cjs');
+const { fulfillConfiguredPurchase, completeConfiguredGiftPack } = require('./fulfillment.cjs');
 const { getServerConfig, getStripeClient, subscribePaidReportBuyer } = require('../backend.cjs');
 
 module.exports = async (req, res) => {
@@ -43,6 +43,7 @@ module.exports = async (req, res) => {
       store: require('./supabase-store.cjs'),
       fulfillPurchase: fulfillConfiguredPurchase,
       subscribeMarketing: subscribePaidReportBuyer,
+      completeGiftPack: completeConfiguredGiftPack,
     });
     console.log(`WEBHOOK PROCESSED: ${event.type} (${event.id}) → ${result}`);
     return res.status(200).json({ ok: true, result });

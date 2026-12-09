@@ -49,6 +49,35 @@ function renderReportEmail(report, reportUrl, gift = null) {
   `;
 }
 
+function renderGiftPackEmail(codes, redeemUrl) {
+  const codeRows = codes.map((code, index) => `
+          <tr>
+            <td style="font-family:Arial,sans-serif;font-size:13px;color:#756b82;padding:10px 0;border-bottom:1px solid #eee5f5;">Code ${index + 1}</td>
+            <td style="font-family:'Courier New',monospace;font-size:20px;letter-spacing:2px;font-weight:700;color:#26212b;text-align:right;padding:10px 0;border-bottom:1px solid #eee5f5;">${escapeHtml(code)}</td>
+          </tr>`).join('');
+  return `
+    <div style="background:#f8f4ee;padding:40px 16px;">
+      <div style="max-width:600px;margin:0 auto;background:#fffdf9;border:1px solid #e8e0d6;border-radius:20px;padding:40px;">
+        <p style="font-family:Arial,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;text-align:center;color:#756b82;margin:0 0 24px;">Match by Birth</p>
+        <h1 style="font-family:Georgia,serif;font-size:32px;font-weight:500;text-align:center;color:#26212b;margin:0 0 16px;">Your gift pack: ${codes.length} report codes</h1>
+        <p style="font-family:Georgia,serif;font-size:17px;line-height:1.75;color:#4d4653;margin:0 0 24px;">Thanks for your order. Each code below gives one person a full compatibility report, free. Each code works once. Send one code to each person you are gifting.</p>
+        <table role="presentation" style="width:100%;border-collapse:collapse;margin:0 0 28px;">${codeRows}
+        </table>
+        <h2 style="font-family:Arial,sans-serif;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#756b82;margin:0 0 8px;">How they use a code</h2>
+        <ol style="font-family:Georgia,serif;font-size:16px;line-height:1.75;color:#26212b;margin:0 0 24px;padding-left:20px;">
+          <li>Go to matchbybirth.com and enter two names and birth dates.</li>
+          <li>On the free result, open the full report.</li>
+          <li>Tap "I have a gift code", enter the code and their email. The report is sent to that email. No card needed.</li>
+        </ol>
+        <div style="text-align:center;margin-top:28px;">
+          <a href="${escapeHtml(redeemUrl)}" style="display:inline-block;background:#6d4ca0;color:#ffffff;text-decoration:none;font-family:Arial,sans-serif;font-weight:600;padding:14px 22px;border-radius:10px;">Go to Match by Birth</a>
+        </div>
+        <p style="font-family:Arial,sans-serif;font-size:11px;line-height:1.5;text-align:center;color:#8b8390;margin:28px 0 0;">Keep this email: it is your receipt and your only copy of the codes. For entertainment and reflection only. This is not professional relationship advice.</p>
+      </div>
+    </div>
+  `;
+}
+
 function renderWelcomeEmail(unsubscribeUrl) {
   return `
     <div style="background:#f8f4ee;padding:40px 16px;">
@@ -94,6 +123,33 @@ async function sendReportEmail(input, options = {}) {
   return response.json();
 }
 
+async function sendGiftPackEmail(input, options = {}) {
+  const apiKey = options.apiKey ?? process.env.RESEND_API_KEY;
+  const fetchImpl = options.fetchImpl || fetch;
+  if (!apiKey) throw new Error('Email service is not configured.');
+
+  const response = await fetchImpl('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+      'Idempotency-Key': input.idempotencyKey,
+    },
+    body: JSON.stringify({
+      from: 'Match by Birth <support@matchbybirth.com>',
+      to: [input.to],
+      subject: `Your Match by Birth gift pack: ${input.codes.length} report codes`,
+      html: renderGiftPackEmail(input.codes, input.redeemUrl),
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Email provider failed with status ${response.status}.`);
+  }
+
+  return response.json();
+}
+
 async function sendWelcomeEmail(input, options = {}) {
   const apiKey = options.apiKey ?? process.env.RESEND_API_KEY;
   const fetchImpl = options.fetchImpl || fetch;
@@ -123,6 +179,8 @@ async function sendWelcomeEmail(input, options = {}) {
 
 module.exports = {
   escapeHtml,
+  renderGiftPackEmail,
+  sendGiftPackEmail,
   renderReportEmail,
   renderWelcomeEmail,
   sendReportEmail,

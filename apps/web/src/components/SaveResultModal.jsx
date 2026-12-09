@@ -47,6 +47,8 @@ function SaveResultModal({
   const [giftRecipientName, setGiftRecipientName] = useState('');
   const [giftFromName, setGiftFromName] = useState('');
   const [giftNote, setGiftNote] = useState('');
+  const [showGiftCode, setShowGiftCode] = useState(false);
+  const [giftCode, setGiftCode] = useState('');
   const [clarityGoal, setClarityGoal] = useState(
     defaultClarityGoal || reportConfig.defaultClarityGoal,
   );
@@ -88,6 +90,15 @@ function SaveResultModal({
     [MessageCircle, 'Instant email delivery'],
   ];
 
+  const canUseGiftCode = offer.type === 'standard';
+  const redeemingCode = canUseGiftCode && showGiftCode && giftCode.trim() !== '';
+  const checkoutErrors = {
+    gift_code_invalid: 'That gift code is not valid. Check it and try again.',
+    gift_code_used: 'That gift code has already been used.',
+    gift_code_report_type: 'Gift codes cover the standard report.',
+    invalid_email: 'Enter a valid email address.',
+  };
+
   const startCheckout = async (event) => {
     event.preventDefault();
     setStatus('loading');
@@ -102,6 +113,7 @@ function SaveResultModal({
 	      ...(funnelContext || {}),
 	      ...getFunnelAttribution(),
 	      ...(isGift ? { cta_variant: 'gift' } : {}),
+	      ...(redeemingCode ? { cta_variant: 'gift_code', price: 0 } : {}),
 	    });
 
     try {
@@ -116,6 +128,7 @@ function SaveResultModal({
           reportType: offer.type,
           reportFocus,
           clarityGoal,
+          giftCode: redeemingCode ? giftCode.trim() : undefined,
           gift: isGift
             ? {
               enabled: true,
@@ -128,9 +141,13 @@ function SaveResultModal({
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        throw new Error(data.error || 'Unable to start checkout.');
+        throw new Error(checkoutErrors[data.error] || 'Unable to start checkout.');
       }
       if (!data.url) throw new Error('Checkout did not return a payment link.');
+      if (data.redeemed) {
+        window.location.assign(data.url);
+        return;
+      }
 	      trackEvent('checkout_redirected', {
 	        mode: 'pair',
 	        report_type: offer.type,
@@ -371,6 +388,35 @@ function SaveResultModal({
               />
             </div>
 
+            {canUseGiftCode && (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setShowGiftCode((value) => !value)}
+                  aria-expanded={showGiftCode}
+                  className="text-xs font-semibold text-primary hover:underline"
+                >
+                  I have a gift code
+                </button>
+                {showGiftCode && (
+                  <div className="mt-2">
+                    <label htmlFor="gift-code" className="mb-1 block text-xs font-semibold text-foreground">Gift code</label>
+                    <input
+                      id="gift-code"
+                      type="text"
+                      value={giftCode}
+                      onChange={(event) => setGiftCode(event.target.value)}
+                      placeholder="MBB-XXXX-XXXX"
+                      autoComplete="off"
+                      maxLength={20}
+                      className="input h-11 w-full border-border bg-card font-mono uppercase tracking-widest text-foreground placeholder:text-muted-foreground"
+                    />
+                    <p className="mt-1 text-xs leading-5 text-muted-foreground">The code covers this report in full. No card needed.</p>
+                  </div>
+                )}
+              </div>
+            )}
+
             <label className="flex cursor-pointer items-start gap-3 text-xs leading-5 text-foreground/90">
               <input
                 type="checkbox"
@@ -395,7 +441,11 @@ function SaveResultModal({
               className="btn-primary h-12 w-full rounded-xl font-semibold cursor-pointer"
               disabled={status === 'loading'}
             >
-	              {status === 'loading' ? 'Opening secure checkout...' : (isGift ? `Gift this report · ${offer.priceLabel}` : offer.button)}
+	              {status === 'loading'
+	                ? (redeemingCode ? 'Checking your code...' : 'Opening secure checkout...')
+	                : redeemingCode
+	                  ? 'Get the report with my code'
+	                  : (isGift ? `Gift this report · ${offer.priceLabel}` : offer.button)}
             </button>
           </form>
 

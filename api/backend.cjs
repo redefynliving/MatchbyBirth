@@ -3,6 +3,7 @@
 const Stripe = require('stripe');
 const store = require('./_lib/supabase-store.cjs');
 const checkoutService = require('./_lib/checkout-service.cjs');
+const giftPackService = require('./_lib/gift-pack-service.cjs');
 const { sendWelcomeEmail } = require('./_lib/email-service.cjs');
 const { subscribeEmail } = require('./_lib/subscription-service.cjs');
 const { generateStructuredReport } = require('./_lib/report-generator.cjs');
@@ -73,6 +74,9 @@ function checkoutErrorCode(error) {
     ['Result is required.', 'result_required'],
     ['Result not found.', 'result_not_found'],
     ['Paid reports are currently available for pair reports only.', 'unsupported_result_mode'],
+    ['That gift code is not valid.', 'gift_code_invalid'],
+    ['That gift code has already been used.', 'gift_code_used'],
+    ['Gift codes cover the standard report.', 'gift_code_report_type'],
   ]);
   return error.statusCode >= 500 ? 'checkout_unavailable' : (codes.get(error.message) || 'invalid_request');
 }
@@ -155,6 +159,36 @@ function createSubscriptionCheckoutHandler(dependencies = {}) {
   };
 }
 
+function createGiftPackCheckoutHandler(dependencies = {}) {
+  const logger = dependencies.logger || console;
+  return async (req, res) => {
+    if (req.method !== 'POST') {
+      res.setHeader('Allow', 'POST');
+      return res.status(405).json({ ok: false, error: 'Method Not Allowed' });
+    }
+    const config = getServerConfig(dependencies.env);
+    if (!config.stripeSecretKey || !config.appUrl) {
+      logger.error('Gift pack checkout configuration is incomplete.');
+      return res.status(500).json({ ok: false, error: 'Checkout is not configured.' });
+    }
+    if (!isCheckoutEnvironmentSafe(config)) {
+      return unsafeLiveCheckoutResponse(res, logger);
+    }
+    try {
+      const stripe = dependencies.stripe || getStripeClient(config.stripeSecretKey);
+      const response = await giftPackService.createGiftPackCheckout(req.body, {
+        store: dependencies.store || store,
+        stripe,
+        appUrl: config.appUrl,
+      });
+      return res.status(200).json({ ok: true, ...response });
+    } catch (error) {
+      const shaped = checkoutErrorResponse(error, 'Unable to start gift pack checkout.', logger);
+      return res.status(shaped.statusCode).json(shaped.body);
+    }
+  };
+}
+
 function subscribePaidReportBuyer(input) {
   const config = getServerConfig();
   return subscribeEmail(input, {
@@ -169,6 +203,7 @@ function subscribePaidReportBuyer(input) {
 module.exports = {
   STRIPE_API_VERSION,
   ...checkoutService,
+  createGiftPackCheckoutHandler,
   createReportCheckoutHandler,
   createSubscriptionCheckoutHandler,
   createCalculateResultHandler,
