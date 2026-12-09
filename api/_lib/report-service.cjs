@@ -79,6 +79,7 @@ async function fulfillPurchase(purchaseId, dependencies) {
       to: purchase.email,
       report: report.content,
       reportUrl: reportUrl.toString(),
+      gift: purchase.result.result_payload?.reportContext?.gift || null,
       idempotencyKey: `report-delivery/${purchaseId}`,
     });
     console.log(`FULFILL EMAILED: purchase ${purchaseId} — email id: ${emailResponse.id || 'unknown'}`);

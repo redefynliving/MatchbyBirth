@@ -68,6 +68,19 @@ export default function ReportView({
 
         <article ref={reportRef} className="overflow-hidden rounded-lg border border-border bg-card shadow-[0_18px_50px_rgba(38,31,43,0.08)]">
           <header className="border-t-4 border-primary px-6 py-9 text-center sm:px-8 md:px-12 md:py-12">
+            {isPrivate && result?.reportContext?.gift?.recipientName && (
+              <div className="mx-auto mb-7 max-w-xl rounded-2xl border border-dashed border-primary/40 bg-secondary/40 px-5 py-4 text-left">
+                <p className="text-xs font-semibold uppercase tracking-widest text-primary">
+                  A gift for {result.reportContext.gift.recipientName}
+                  {result.reportContext.gift.fromName ? ` from ${result.reportContext.gift.fromName}` : ''}
+                </p>
+                {result.reportContext.gift.note && (
+                  <p className="mt-2 font-serif text-base italic leading-7 text-foreground">
+                    &ldquo;{result.reportContext.gift.note}&rdquo;
+                  </p>
+                )}
+              </div>
+            )}
             <p className="text-xs font-semibold uppercase tracking-widest text-primary">
               {isPrivate ? 'Private compatibility report' : 'Sample compatibility report'}
             </p>

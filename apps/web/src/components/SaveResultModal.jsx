@@ -8,6 +8,7 @@ import {
   TriangleAlert,
   X,
   Eye,
+  Gift,
   Sparkles,
 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -35,12 +36,17 @@ function SaveResultModal({
   funnelContext = null,
   strongest = null,
   watch = null,
+  initialGift = false,
 }) {
   const reportConfig = getReportFocusConfig(reportFocus);
   const [email, setEmail] = useState('');
   const [marketingConsent, setMarketingConsent] = useState(false);
   const [status, setStatus] = useState('idle');
   const [showPreview, setShowPreview] = useState(false);
+  const [isGift, setIsGift] = useState(initialGift);
+  const [giftRecipientName, setGiftRecipientName] = useState('');
+  const [giftFromName, setGiftFromName] = useState('');
+  const [giftNote, setGiftNote] = useState('');
   const [clarityGoal, setClarityGoal] = useState(
     defaultClarityGoal || reportConfig.defaultClarityGoal,
   );
@@ -60,6 +66,7 @@ function SaveResultModal({
   useEffect(() => {
     if (isOpen) {
       setClarityGoal(defaultClarityGoal || reportConfig.defaultClarityGoal);
+      setIsGift(initialGift || getFunnelAttribution().funnel_source === 'gift_page');
       trackEvent('report_upsell_viewed', {
         mode: 'pair',
         report_type: offer.type,
@@ -71,7 +78,7 @@ function SaveResultModal({
       });
     }
     return undefined;
-  }, [isOpen, defaultClarityGoal, reportConfig.defaultClarityGoal, reportFocus, offer.type]);
+  }, [isOpen, initialGift, defaultClarityGoal, reportConfig.defaultClarityGoal, reportFocus, offer.type]);
 
   if (!isOpen) return null;
 
@@ -94,6 +101,7 @@ function SaveResultModal({
 	      discount_applied: false,
 	      ...(funnelContext || {}),
 	      ...getFunnelAttribution(),
+	      ...(isGift ? { cta_variant: 'gift' } : {}),
 	    });
 
     try {
@@ -108,6 +116,14 @@ function SaveResultModal({
           reportType: offer.type,
           reportFocus,
           clarityGoal,
+          gift: isGift
+            ? {
+              enabled: true,
+              recipientName: giftRecipientName,
+              fromName: giftFromName,
+              note: giftNote,
+            }
+            : undefined,
         }),
       });
       const data = await response.json().catch(() => ({}));
@@ -284,9 +300,64 @@ function SaveResultModal({
               </div>
             </fieldset>
 
+            <div className="rounded-2xl border border-primary/20 bg-card/70 p-3">
+              <label className="flex cursor-pointer items-center gap-3 text-sm font-semibold text-foreground">
+                <input
+                  type="checkbox"
+                  checked={isGift}
+                  onChange={(event) => setIsGift(event.target.checked)}
+                />
+                <span className="flex items-center gap-2"><Gift className="h-4 w-4 text-primary" /> This is a gift</span>
+              </label>
+              {isGift && (
+                <div className="mt-3 space-y-3">
+                  <div>
+                    <label htmlFor="gift-recipient" className="mb-1 block text-xs font-semibold text-foreground">Who is it for?</label>
+                    <input
+                      id="gift-recipient"
+                      type="text"
+                      value={giftRecipientName}
+                      onChange={(event) => setGiftRecipientName(event.target.value)}
+                      placeholder="Their first name"
+                      maxLength={60}
+                      required
+                      className="input h-11 w-full border-border bg-card text-foreground placeholder:text-muted-foreground"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="gift-from" className="mb-1 block text-xs font-semibold text-foreground">From (optional)</label>
+                    <input
+                      id="gift-from"
+                      type="text"
+                      value={giftFromName}
+                      onChange={(event) => setGiftFromName(event.target.value)}
+                      placeholder="Your name"
+                      maxLength={60}
+                      className="input h-11 w-full border-border bg-card text-foreground placeholder:text-muted-foreground"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="gift-note" className="mb-1 block text-xs font-semibold text-foreground">Gift note (optional)</label>
+                    <textarea
+                      id="gift-note"
+                      value={giftNote}
+                      onChange={(event) => setGiftNote(event.target.value)}
+                      placeholder="Merry Christmas. Read section 4 together."
+                      maxLength={280}
+                      rows={2}
+                      className="input min-h-[4rem] w-full border-border bg-card py-2 text-foreground placeholder:text-muted-foreground"
+                    />
+                  </div>
+                  <p className="text-xs leading-5 text-muted-foreground">
+                    The report comes to your email with the note at the top. Forward it or send them the private link. Nothing ships, so it still works on Christmas morning.
+                  </p>
+                </div>
+              )}
+            </div>
+
             <div>
               <label htmlFor="report-email" className="mb-2 block text-sm font-semibold text-foreground">
-                Email address
+                {isGift ? 'Your email (the report is sent here)' : 'Email address'}
               </label>
               <input
                 id="report-email"
@@ -324,7 +395,7 @@ function SaveResultModal({
               className="btn-primary h-12 w-full rounded-xl font-semibold cursor-pointer"
               disabled={status === 'loading'}
             >
-	              {status === 'loading' ? 'Opening secure checkout...' : offer.button}
+	              {status === 'loading' ? 'Opening secure checkout...' : (isGift ? `Gift this report · ${offer.priceLabel}` : offer.button)}
             </button>
           </form>
 

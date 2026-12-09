@@ -35,6 +35,7 @@ function Footer() {
               <Link to="/faq" className="text-muted-foreground hover:text-primary transition-colors">FAQ</Link>
               <Link to="/blog" className="text-muted-foreground hover:text-primary transition-colors">Blog & Guides</Link>
               <Link to="/shop" className="text-muted-foreground hover:text-primary transition-colors">Shop</Link>
+              <Link to="/gift-compatibility-report" className="text-muted-foreground hover:text-primary transition-colors">Gift a Report</Link>
               <Link to="/contact" className="text-muted-foreground hover:text-primary transition-colors">Contact</Link>
             </nav>
           </div>

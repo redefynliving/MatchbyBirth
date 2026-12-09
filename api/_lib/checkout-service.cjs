@@ -39,6 +39,27 @@ function validateCheckoutInput(input) {
   return input;
 }
 
+function cleanGiftText(value, maxLength) {
+  return String(value || '')
+    .replace(/[\u0000-\u001f\u007f<>]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLength);
+}
+
+function normalizeGift(value) {
+  if (!value || typeof value !== 'object' || value.enabled !== true) return null;
+  const recipientName = cleanGiftText(value.recipientName, 60);
+  if (!recipientName) {
+    throw new CheckoutError('Add the name of the person receiving the gift.');
+  }
+  return {
+    recipientName,
+    fromName: cleanGiftText(value.fromName, 60),
+    note: cleanGiftText(value.note, 280),
+  };
+}
+
 const REPORT_OFFERS = {
   standard: {
     amountCents: 999,
@@ -120,6 +141,7 @@ async function createCheckout(input, dependencies) {
     throw new CheckoutError('Deep Synastry requires a full timed synastry result.');
   }
   const offer = REPORT_OFFERS[reportType];
+  const gift = normalizeGift(input?.gift);
   const existingContext = result.result_payload?.reportContext || {};
   const reportFocus = normalizeReportFocus(existingContext.focus || input?.reportFocus);
   const clarityGoal = normalizeClarityGoal(
@@ -133,6 +155,7 @@ async function createCheckout(input, dependencies) {
       focus: reportFocus,
       clarityGoal,
       reportType,
+      ...(gift ? { gift } : {}),
     },
   };
 
@@ -188,6 +211,7 @@ async function createCheckout(input, dependencies) {
         report_focus: reportFocus,
         clarity_goal: clarityGoal,
         marketing_consent: input?.marketingConsent === true ? 'true' : 'false',
+        is_gift: gift ? 'true' : 'false',
       },
     }, { idempotencyKey: `report-checkout:${purchase.id}` });
 
@@ -266,5 +290,6 @@ module.exports = {
   createCheckout,
   createSubscriptionCheckout,
   normalizeEmail,
+  normalizeGift,
   validateCheckoutInput,
 };

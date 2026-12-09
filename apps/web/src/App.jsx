@@ -37,6 +37,7 @@ const MoonSignCompatibilityPage = lazy(() => import('@/pages/MoonSignCompatibili
 const TeamCompatibilityPage = lazy(() => import('@/pages/TeamCompatibilityPage.jsx'));
 const FunnelDashboardPage = lazy(() => import('@/pages/FunnelDashboardPage.jsx'));
 const ShopPage = lazy(() => import('@/pages/ShopPage.jsx'));
+const GiftReportPage = lazy(() => import('@/pages/GiftReportPage.jsx'));
 
 function RouteFallback() {
   return (
@@ -81,6 +82,7 @@ function App() {
               <Route path="/tools/team-compatibility" element={<TeamCompatibilityPage />} />
               <Route path="/admin/funnel" element={<FunnelDashboardPage />} />
               <Route path="/shop" element={<ShopPage />} />
+              <Route path="/gift-compatibility-report" element={<GiftReportPage />} />
 
               {/* Catch-all route */}
               <Route path="*" element={
