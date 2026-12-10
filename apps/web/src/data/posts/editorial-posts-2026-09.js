@@ -509,10 +509,10 @@ Usually yes, but 2026 is an exception because Venus turns retrograde October 3. 
   {
     slug: "same-birthday-compatibility-birthday-twins",
     title: "Birthday Twin Meaning: What It Means to Share a Birthday With Someone",
-    metaTitle: "Birthday Twin Meaning: What Sharing a Birthday Means | Match by Birth",
+    metaTitle: "Birthday Twin Meaning: Same Birthday, Same Chart? What It Really Means",
     date: "2026-09-27",
     updatedAt: "2026-12-04",
-    description: "A birthday twin is someone born on the same month and day as you. Here is what sharing a birthday means, what it says about compatibility, and what it does not.",
+    description: "Share a birthday with someone? You share a Sun sign, not a chart. What a birthday twin is, the odds, and whether you two are actually compatible.",
     tags: ["birthday-twins", "same-birthday", "compatibility", "relationships"],
     category: "relationships",
     faq: [
