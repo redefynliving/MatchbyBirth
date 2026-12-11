@@ -33,12 +33,13 @@ function CookieConsentBanner() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 p-3 sm:p-4">
-      <div className="mx-auto max-w-2xl rounded-[1.5rem] border border-border/70 bg-card/95 p-3 shadow-[0_18px_50px_rgba(0,0,0,0.12)] backdrop-blur-md sm:p-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+    <div className="fixed bottom-0 left-0 right-0 z-50 p-2 sm:p-4">
+      <div className="mx-auto max-w-2xl rounded-2xl border border-border/70 bg-card/95 p-2.5 shadow-[0_18px_50px_rgba(0,0,0,0.12)] backdrop-blur-md sm:p-4">
+        <div className="flex items-center gap-2 sm:gap-3">
           <div className="min-w-0 flex-1">
             <p className="text-xs leading-5 text-foreground sm:text-sm">
-              This site uses cookies for analytics and to remember your preferences. No personal data is shared with third parties.{' '}
+              <span className="sm:hidden">Cookies for analytics and preferences.</span>
+              <span className="hidden sm:inline">This site uses cookies for analytics and to remember your preferences. No personal data is shared with third parties.</span>{' '}
               <Link to="/privacy" className="font-medium text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">
                 Learn more
               </Link>
@@ -59,7 +60,7 @@ function CookieConsentBanner() {
             </button>
             <button
               onClick={handleDecline}
-              className="rounded-xl p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="hidden rounded-xl p-2 text-muted-foreground sm:block transition-colors hover:bg-muted hover:text-foreground"
               aria-label="Close"
             >
               <X className="h-4 w-4" />
