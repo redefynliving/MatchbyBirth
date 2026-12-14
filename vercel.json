@@ -1561,6 +1561,26 @@
       ],
       "destination": "https://matchbybirth.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/understanding-birth-charts",
+      "destination": "/blog/how-to-read-your-birth-chart-beginners",
+      "permanent": true
+    },
+    {
+      "source": "/building-a-strong-relationship",
+      "destination": "/blog/chemistry-vs-compatibility",
+      "permanent": true
+    },
+    {
+      "source": "/numerology-compatibility",
+      "destination": "/tools/life-path-compatibility",
+      "permanent": true
+    },
+    {
+      "source": "/career-life-path",
+      "destination": "/blog/midheaven-career-astrology",
+      "permanent": true
     }
   ],
   "rewrites": [
