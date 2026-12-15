@@ -25,8 +25,8 @@ function Footer() {
               </a>
             </div>
             <div className="pt-2">
-              <a href="https://www.saashub.com/match-by-birth?utm_source=badge&utm_campaign=badge&utm_content=match-by-birth&badge_variant=color&badge_kind=approved" target="_blank" rel="noreferrer">
-                <img src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="Match by Birth badge" style={{ maxWidth: '150px' }} />
+              <a href="https://www.saashub.com/match-by-birth?utm_source=badge&utm_campaign=badge&utm_content=match-by-birth&badge_variant=neutral&badge_kind=approved" target="_blank" rel="noreferrer">
+                <img src="https://cdn-b.saashub.com/img/badges/approved-neutral.png?v=1" alt="Match by Birth badge" style={{ maxWidth: '150px' }} />
               </a>
             </div>
           </div>
