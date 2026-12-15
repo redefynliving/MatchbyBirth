@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Sparkles } from 'lucide-react';
@@ -23,6 +22,11 @@ function Footer() {
               <a href="mailto:redefynliving@gmail.com" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                 <Mail className="w-4 h-4" />
                 <span>redefynliving@gmail.com</span>
+              </a>
+            </div>
+            <div className="pt-2">
+              <a href="https://www.saashub.com/match-by-birth?utm_source=badge&utm_campaign=badge&utm_content=match-by-birth&badge_variant=color&badge_kind=approved" target="_blank" rel="noreferrer">
+                <img src="https://cdn-b.saashub.com/img/badges/approved-color.png?v=1" alt="Match by Birth badge" style={{ maxWidth: '150px' }} />
               </a>
             </div>
           </div>
