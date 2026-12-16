@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Match by Birth</title>
+  <desc id="desc">A white four-point star with a rose match point on a purple rounded tile.</desc>
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8E6FD0"/>
+      <stop offset="1" stop-color="#5B3E96"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <path d="M30 13c1.6 8.6 4.4 11.4 13 13-8.6 1.6-11.4 4.4-13 13-1.6-8.6-4.4-11.4-13-13 8.6-1.6 11.4-4.4 13-13Z" fill="#FFFFFF"/>
+  <circle cx="46" cy="45" r="6.5" fill="#F2B8CC"/>
+</svg>
