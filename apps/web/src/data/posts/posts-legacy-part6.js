@@ -51,6 +51,7 @@ const postsPart = [
   {
     "slug": "zodiac-signs-attachment-styles",
     "title": "Your Zodiac Sign and Attachment Style: Anxious, Avoidant, or Secure?",
+    "metaTitle": "Zodiac Signs and Attachment Styles: Anxious, Avoidant, Secure | Match by Birth",
     "date": "2026-08-08",
     "description": "Attachment theory explains how you bond — and your zodiac sign adds a layer most people miss. Here is how each sign tends to love, cling, or pull away.",
     "tags": [
