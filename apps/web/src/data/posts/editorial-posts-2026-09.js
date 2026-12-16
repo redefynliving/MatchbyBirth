@@ -509,10 +509,10 @@ Usually yes, but 2026 is an exception because Venus turns retrograde October 3. 
   {
     slug: "same-birthday-compatibility-birthday-twins",
     title: "Birthday Twin Meaning: What It Means to Share a Birthday With Someone",
-    metaTitle: "Birthday Twin Meaning: Same Birthday, Same Chart? What It Really Means",
+    metaTitle: "Birthday Twin Meaning: What It Means to Share a Birthday",
     date: "2026-09-27",
     updatedAt: "2026-12-04",
-    description: "Share a birthday with someone? You share a Sun sign, not a chart. What a birthday twin is, the odds, and whether you two are actually compatible.",
+    description: "What is a birthday twin? You share a month, day and Sun sign — not a whole chart. The real odds, what you share, and how compatible you are.",
     tags: ["birthday-twins", "same-birthday", "compatibility", "relationships"],
     category: "relationships",
     faq: [
@@ -578,6 +578,7 @@ Usually yes, but 2026 is an exception because Venus turns retrograde October 3. 
 <li>Criticism lands double, because it is never clear whether you are annoyed at them or at the part of yourself they are showing you.</li>
 </ul>
 <p>The practical read: sharing a birthday gives you a head start on understanding, not a guarantee of harmony. The work is the same as any relationship. It is just more obviously mirrored.</p>
+<p><strong>Want the full read on your birthday twin?</strong> The <a href="https://matchbybirth.com/birthday-twin-report.html">Birthday Twin Report</a> breaks down all five compatibility areas, what you share, and the blind spots you mirror. $9.99, delivered by email.</p>
 <h2>A Corrective Against Pop Numerology</h2>
 <p>Pop astrology loves to call same-birthday meetings "fated soulmate signs" and leave it there. That framing sells, but it is sloppy.</p>
 <p>A shared birthday is a <strong>shared starting position</strong>, not a shared destiny. The chart describes tendencies and timing, not outcomes. Two people with identical Sun signs can build something great or wreck each other, and the deciding variable is what they do with the mirror, not the mirror itself.</p>
