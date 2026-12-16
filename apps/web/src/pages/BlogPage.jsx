@@ -47,6 +47,16 @@ function BlogPage() {
         <title>Astrology Blog & Guides | Match by Birth</title>
         <meta name="description" content="Read Match by Birth guides about birth date compatibility, zodiac signs, life path numbers, relationship timing, and how to read a compatibility score." />
         <link rel="canonical" href="https://matchbybirth.com/blog" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Blog',
+            name: 'Match by Birth Blog',
+            url: 'https://matchbybirth.com/blog',
+            description: 'Guides about birth date compatibility, zodiac signs, life path numbers, relationship timing, and how to read a compatibility score.',
+            publisher: { '@type': 'Organization', name: 'Match by Birth', url: 'https://matchbybirth.com' },
+          })}
+        </script>
       </Helmet>
 
       <main className="py-16 md:py-24 bg-background min-h-screen relative overflow-hidden">
