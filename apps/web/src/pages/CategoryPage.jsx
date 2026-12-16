@@ -48,6 +48,24 @@ function CategoryPage() {
         <meta name="description" content={meta.seoDescription} />
         <link rel="canonical" href={`https://matchbybirth.com/blog/category/${category}`} />
         <meta name="robots" content={isCategoryIndexable(category, posts) ? 'index,follow' : 'noindex,follow'} />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: meta.seoTitle,
+            description: meta.seoDescription,
+            url: 'https://matchbybirth.com/blog/category/' + category,
+            isPartOf: { '@type': 'Blog', name: 'Match by Birth Blog', url: 'https://matchbybirth.com/blog' },
+            breadcrumb: {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://matchbybirth.com/' },
+                { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://matchbybirth.com/blog' },
+                { '@type': 'ListItem', position: 3, name: meta.title || meta.label, item: 'https://matchbybirth.com/blog/category/' + category },
+              ],
+            },
+          })}
+        </script>
       </Helmet>
 
       <main className="py-16 md:py-24 bg-background min-h-screen relative overflow-hidden">
