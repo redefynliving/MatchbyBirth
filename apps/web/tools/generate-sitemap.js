@@ -26,6 +26,7 @@ const PUBLIC_PAGES = [
   '/tools/life-path-compatibility',
   '/tools/moon-sign-compatibility',
   '/gift-compatibility-report',
+  '/birthday-twin-report.html',
 ];
 
 function xmlEscape(value) {
