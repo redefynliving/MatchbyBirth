@@ -2,6 +2,7 @@ const postsPart = [
   {
     "slug": "jupiter-signs-compatibility-meaning",
     "title": "Jupiter Signs: How Your Jupiter Placement Shapes Love, Luck & Compatibility",
+    "metaTitle": "Jupiter Signs: Love, Luck and Compatibility Meaning | Match by Birth",
     "date": "2026-08-27",
     "updatedAt": "2026-08-28",
     "description": "Jupiter in your birth chart reveals where you grow, what you attract, and how you love at full volume. Here is what each Jupiter sign means for relationships.",
@@ -72,6 +73,7 @@ const postsPart = [
   {
     "slug": "birth-chart-compatibility-guide",
     "title": "Birth Chart Compatibility: How to Read Two Charts for Relationship Potential",
+    "metaTitle": "Birth Chart Compatibility: How to Read Two Charts | Match by Birth",
     "date": "2026-08-27",
     "updatedAt": "2026-08-28",
     "description": "Birth chart compatibility (synastry) goes far beyond sun signs. Here is how astrologers actually read two charts for relationship potential, conflict, and longevity.",
