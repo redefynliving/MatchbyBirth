@@ -176,7 +176,7 @@ export const CRUSH_CONTENT = {
 
 export const LIFE_PATH_CONTENT = {
   path: '/tools/life-path-compatibility',
-  seoTitle: 'Life Path Compatibility Calculator & 1–9 Number Chart | Match by Birth',
+  seoTitle: 'Life Path Compatibility Calculator (Free) | Match by Birth',
   seoDescription: 'Compare two birth dates with a free Life Path compatibility calculator. See how the number score works, every 1–9 pairing, and master numbers 11, 22 and 33.',
   explainer: {
     eyebrow: 'How the score works',

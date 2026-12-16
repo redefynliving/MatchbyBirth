@@ -206,7 +206,9 @@ const editorialPosts = [
 <p>Two of the same sign is a mirror, not a match grade. It doubles the gifts and the shadows at once: two Leos adore and upstage each other in equal measure, two Scorpios build an unbreakable vault or a mutually assured standoff, two Geminis never finish a sentence or a lease. Same-sign pairs work best when both people have done some growing first - self-knowledge is what keeps a mirror from becoming an echo chamber. Every ordered pairing on this site has its own deep dive; the pair pages are linked throughout the sections above.</p>
 
 <h2>Tonight's Action</h2>
-<p>Look up your sign, then look up theirs - but compare notes on one thing only: the <em>reason</em> listed under the pairing, not the placement. If the reason describes a friction you two actually have, you learned something useful. If it does not, your Moon and Venus signs are probably running the show, and the <a href="/blog/sun-moon-rising-signs-difference">Sun, Moon, and Rising guide</a> is your next read. Then run your two birth dates through the <a href="/#calculator">compatibility calculator</a> and read the result the way it was built to be read: as a conversation starter, not a verdict. <a href="/blog/how-to-read-compatibility-responsibly">Here is how to do that well</a>.</p>
+<p>Look up your sign, then look up theirs - but compare notes on one thing only: the <em>reason</em> listed under the pairing, not the placement. If the reason describes a friction you two actually have, you learned something useful. If it does not, your Moon and Venus signs are probably running the show.</p>
+<p>Sharing a birthday with someone? Read the <a href="/blog/same-birthday-compatibility-birthday-twins">birthday twin meaning</a> guide next.</p>
+<p>And if your Moon and Venus signs are running the show, the <a href="/blog/sun-moon-rising-signs-difference">Sun, Moon, and Rising guide</a> is your next read. Then run your two birth dates through the <a href="/#calculator">compatibility calculator</a> and read the result the way it was built to be read: as a conversation starter, not a verdict. <a href="/blog/how-to-read-compatibility-responsibly">Here is how to do that well</a>.</p>
     `,
   },
   {
@@ -412,6 +414,7 @@ const editorialPosts = [
   {
     slug: "libra-season-2026",
     title: "Libra Season 2026: Key Dates and What They Mean for Your Relationships",
+    metaTitle: "Libra Season 2026: Dates and Relationship Meaning | Match by Birth",
     date: "2026-09-23",
     description: "Libra season 2026 runs September 22 to October 23. See the Harvest Moon, Mars in Leo and Venus retrograde dates and what they mean for relationships.",
     tags: ["libra-season", "venus-retrograde", "harvest-moon", "seasonal"],
