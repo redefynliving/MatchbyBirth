@@ -1,3 +1,4 @@
+import editorialPostsDec2026 from './editorial-posts-2026-12.js';
 import editorialPosts from './editorial-posts-2026-09.js';
 import editorialPostsOct2026 from './editorial-posts-2026-10.js';
 import sanityPosts from './sanity-posts.generated.js';
@@ -46,4 +47,4 @@ function publishable(allPosts) {
 }
 
 export const existingPosts = publishable(posts);
-export default publishable([...editorialPostsOct2026, ...editorialPosts, ...posts, ...sanityPosts]);
+export default publishable([...editorialPostsDec2026, ...editorialPostsOct2026, ...editorialPosts, ...posts, ...sanityPosts]);
