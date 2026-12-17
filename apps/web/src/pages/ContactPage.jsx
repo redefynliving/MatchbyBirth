@@ -7,12 +7,11 @@ function ContactPage() {
     <>
       <Helmet>
         <title>Contact Us | Match by Birth</title>
-        <meta name="description" content="Get in touch with the Match by Birth team for report support, payment help, privacy requests, feedback, or press inquiries." />
+        <meta name="description" content="Get in touch with the Match by Birth team for report support, payment help, privacy requests, corrections, press, or partnership inquiries." />
         <link rel="canonical" href="https://matchbybirth.com/contact" />
       </Helmet>
 
       <main className="py-16 md:py-24 bg-background min-h-screen relative overflow-hidden">
-        {/* Decorative background gradients */}
         <div className="pointer-events-none absolute top-0 right-1/4 h-[300px] w-[300px] rounded-full opacity-[0.07] blur-3xl bg-primary" />
 
         <div className="content-container max-w-2xl relative z-10">
@@ -29,7 +28,7 @@ function ContactPage() {
               <a href="mailto:redefynliving@gmail.com" className="text-xl md:text-2xl font-bold text-primary hover:text-primary/95 transition-colors">
                 redefynliving@gmail.com
               </a>
-              <p className="text-muted-foreground text-sm mt-2">We typically reply within 1-2 business days.</p>
+              <p className="text-muted-foreground text-sm mt-2">One inbox handles everything below. We typically reply within 1-2 business days.</p>
             </div>
 
             <section>
@@ -62,9 +61,43 @@ function ContactPage() {
             </section>
 
             <section className="border-t border-border pt-6">
+              <h2 className="text-base md:text-lg font-semibold text-foreground mb-3">Corrections and content feedback</h2>
+              <p className="text-muted-foreground leading-relaxed text-sm md:text-base mb-3">
+                We publish guides on birthday twins, zodiac compatibility, moon signs, and life path numbers. If something in a guide is wrong, out of date, or explained badly, tell us the page URL and the sentence you mean. We correct errors in the article and note the update date at the top of the page.
+              </p>
+              <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
+                We are not a clinical, legal, or financial service, so we cannot give advice about a specific relationship, a diagnosis, or a legal dispute - but we are glad to point you to the right guide.
+              </p>
+            </section>
+
+            <section className="border-t border-border pt-6">
+              <h2 className="text-base md:text-lg font-semibold text-foreground mb-3">Press, partnerships, and link requests</h2>
+              <p className="text-muted-foreground leading-relaxed text-sm md:text-base mb-3">
+                Writers, editors, and directory owners are welcome to get in touch. If you are adding Match by Birth to a roundup or resource list, here is what you need:
+              </p>
+              <ul className="text-muted-foreground space-y-2 leading-relaxed text-sm md:text-base list-disc list-inside">
+                <li>Name: Match by Birth</li>
+                <li>URL: https://matchbybirth.com/</li>
+                <li>One-line description: Match by Birth shows what your birthday says about you and the people you share it with - birthday twin meaning, zodiac compatibility, and free birth chart tools.</li>
+                <li>Best link for a birthday twin roundup: https://matchbybirth.com/blog/same-birthday-compatibility-birthday-twins</li>
+                <li>Best link for a calculator roundup: https://matchbybirth.com/tools/life-path-compatibility</li>
+              </ul>
+              <p className="text-muted-foreground leading-relaxed text-sm md:text-base mt-3">
+                For interviews or data questions, put &quot;press&quot; in the subject line and we will reply with quotes or figures within two business days.
+              </p>
+            </section>
+
+            <section className="border-t border-border pt-6">
               <h2 className="text-base md:text-lg font-semibold text-foreground mb-3">Bugs and feedback</h2>
               <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
                 Something broken or confusing? Tell us the page URL, what you expected, what happened instead, and your device and browser. Feedback about readings, guides, and features is genuinely welcome - this site improves one email at a time.
+              </p>
+            </section>
+
+            <section className="border-t border-border pt-6">
+              <h2 className="text-base md:text-lg font-semibold text-foreground mb-3">Before you write</h2>
+              <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
+                Many quick questions - birth time, privacy, how scores are calculated, refunds, and what a birthday twin is - are already answered on the FAQ page. If your question is not there, email us and we will add it.
               </p>
             </section>
           </div>
