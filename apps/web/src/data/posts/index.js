@@ -21,11 +21,23 @@ const posts = [...part1, ...part2, ...part3, ...part4, ...part5, ...part6, ...pa
 // crawlers never hop through a redirect.
 const BLOG_LINK_PATTERN = /href=(["'])(?:https:\/\/(?:www\.)?matchbybirth\.com)?\/blog\/([a-z0-9-]+)\/?(#[^"']*)?\1/g;
 
+const RANKED_PILLAR = '/blog/zodiac-sign-compatibility-ranked';
+const SIGN_ANCHORS = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'];
+
+// Retired sign and pair posts fold into the ranked pillar. Send those links to
+// the matching sign section instead of the top of the page.
+function signAnchorFor(slug) {
+  const first = String(slug).split('-')[0];
+  return SIGN_ANCHORS.includes(first) ? `#${first}` : '';
+}
+
 export function rewriteRetiredLinks(html) {
   if (typeof html !== 'string') return html;
   return html.replace(BLOG_LINK_PATTERN, (match, quote, slug, hash = '') => {
     const target = getRetiredRedirect(slug);
-    return target ? `href=${quote}${target}${quote}` : match;
+    if (!target) return match;
+    const anchor = hash || (target === RANKED_PILLAR ? signAnchorFor(slug) : '');
+    return `href=${quote}${target}${anchor}${quote}`;
   });
 }
 
