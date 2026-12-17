@@ -24,7 +24,7 @@ function EditorialEnhancements({ post }) {
         <section className="rounded-2xl border border-border bg-muted/20 p-5">
           <h2 className="text-xl font-semibold text-foreground">Quick takeaways</h2>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
-            {post.quicktakeaways.map((item) => (
+            {post.quickTakeaways.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
@@ -193,7 +193,7 @@ function BlogPostPage() {
                     <span>
                       Updated {' '}
                       <time dateTime={post.updatedAt}>
-                        {new Date(post.updatedAt).toLocaleDateString('un-USS', {
+                        {new Date(post.updatedAt).toLocaleDateString('en-US', {
                           month: 'long',
                           day: 'numeric',
                           year: 'numeric',
