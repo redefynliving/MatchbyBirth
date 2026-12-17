@@ -162,7 +162,8 @@ function preRenderPages() {
     {
       route: 'faq',
       title: 'Frequently Asked Questions | Match by Birth',
-      description: 'Find answers to common questions about astrological compatibility, our calculator, and how to interpret your results.',
+      description: 'Answers about birthday twins, how zodiac and life path compatibility scores work, birth time, privacy, the PDF report, and refunds.',
+      jsonLd: {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need an exact birth time?", "acceptedAnswer": {"@type": "Answer", "text": "No. Match by Birth is designed to give you compatibility insights using calendar birth dates alone. If you do have your exact birth time and place, you can toggle \"Exact Mode\" on the calculator to get a highly precise placement of your Sun sign."}}, {"@type": "Question", "name": "What is a birthday twin?", "acceptedAnswer": {"@type": "Answer", "text": "A birthday twin is someone who shares your birthday - the same month and day - whether or not you were born in the same year. Some people use the term only for an exact date match. Our guide to birthday twin meaning explains how rare it is, what birthday twins tend to share, and whether sharing a birthday says anything about compatibility."}}, {"@type": "Question", "name": "Is Match by Birth free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The compatibility calculator, group mode, birthday twin guide, and the zodiac and life path tools are free and need no account. The only paid item is the optional 9.99 USD PDF report, which goes deeper into one match."}}, {"@type": "Question", "name": "Are birth dates stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. We respect your privacy. Birth dates are processed transiently in server memory to calculate your compatibility scores and astrological signs, and are immediately discarded. They are never saved to our database or included in sharing links."}}, {"@type": "Question", "name": "How are compatibility scores calculated?", "acceptedAnswer": {"@type": "Answer", "text": "We determine the precise degree of planetary placements on your birth date. Then, we analyze element interactions (Fire, Earth, Air, Water) and aspect patterns to generate compatibility scores across five key areas: Overall Harmony, Emotional Support, Communication Flow, Chemistry, and Conflict Risk."}}, {"@type": "Question", "name": "How accurate is zodiac compatibility?", "acceptedAnswer": {"@type": "Answer", "text": "Sun sign compatibility is a starting point, not a verdict. It describes elemental tendencies - Fire with Air, Earth with Water - and the aspects between two charts. Treat a score as a prompt for conversation and reflection rather than a prediction about whether a relationship will work."}}, {"@type": "Question", "name": "What is the difference between Sun sign and Moon sign compatibility?", "acceptedAnswer": {"@type": "Answer", "text": "Your Sun sign describes core identity and how you show up in the world. Your Moon sign describes emotional needs and how you seek comfort. Two people can have an easy Sun sign match and still clash emotionally, which is why our Moon sign compatibility tool looks at the Moon separately."}}, {"@type": "Question", "name": "What is life path compatibility?", "acceptedAnswer": {"@type": "Answer", "text": "Life path compatibility is a numerology reading based on the digits of your birth date. It compares two life path numbers for shared strengths and friction points. It is a different lens from astrology, and our free life path compatibility calculator shows both side by side."}}, {"@type": "Question", "name": "Can I compare a group of people?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Group Mode allows you to compare 3 to 7 people at the same time. The calculator ranks every unique pair within the group, shows the strongest cosmic relationships, and computes an overall Group Vibe Score. It is useful for families, friend groups, and work teams."}}, {"@type": "Question", "name": "Can I check compatibility with a crush or a coworker?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the crush compatibility page for a quick read on a romantic interest, or team compatibility when you want to see how a small group works together. Both use the same birth-date-only input as the main calculator."}}, {"@type": "Question", "name": "How do I share my results with someone?", "acceptedAnswer": {"@type": "Answer", "text": "Every result has a share link that opens the same reading for the person you send it to. The link contains only the result, never your email address, and you can ask us to delete a shared result at any time."}}, {"@type": "Question", "name": "What is the detailed PDF report?", "acceptedAnswer": {"@type": "Answer", "text": "For a one-time purchase of 9.99 USD, you get a comprehensive 9-section PDF report detailing your match. It covers communication patterns, physical chemistry, emotional alignment, conflict resolution styles, and practical relationship guidance. The report is delivered securely to your email."}}, {"@type": "Question", "name": "Is payment secure?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All payments are processed securely by Stripe, a world-class payment provider. Match by Birth does not store, see, or process your credit card numbers on our servers."}}, {"@type": "Question", "name": "What is your refund policy?", "acceptedAnswer": {"@type": "Answer", "text": "If a report does not arrive or arrives broken, email us and we will resend it or refund it. The refund policy page lists the full terms, including the window for requesting a refund on a delivered report."}}, {"@type": "Question", "name": "How does the weekly forecast subscription work?", "acceptedAnswer": {"@type": "Answer", "text": "If you opt in, we will send you a weekly astrological compatibility guide containing relationship tips, forecasts, and guide articles. It is completely free, and you can unsubscribe at any time with a single click using the link at the bottom of any email."}}]},
       content: `
         <header>
           <h1>Frequently Asked Questions</h1>
@@ -171,21 +172,41 @@ function preRenderPages() {
         <section>
           <h2>Do I need an exact birth time?</h2>
           <p>No. Match by Birth is designed to give you compatibility insights using calendar birth dates alone. If you do have your exact birth time and place, you can toggle "Exact Mode" on the calculator to get a highly precise placement of your Sun sign.</p>
+          <h2>What is a birthday twin?</h2>
+          <p>A birthday twin is someone who shares your birthday - the same month and day - whether or not you were born in the same year. Some people use the term only for an exact date match. Our guide to birthday twin meaning explains how rare it is, what birthday twins tend to share, and whether sharing a birthday says anything about compatibility.</p>
+          <h2>Is Match by Birth free?</h2>
+          <p>Yes. The compatibility calculator, group mode, birthday twin guide, and the zodiac and life path tools are free and need no account. The only paid item is the optional 9.99 USD PDF report, which goes deeper into one match.</p>
           <h2>Are birth dates stored?</h2>
           <p>No. We respect your privacy. Birth dates are processed transiently in server memory to calculate your compatibility scores and astrological signs, and are immediately discarded. They are never saved to our database or included in sharing links.</p>
-          <h2>Can I compare a group of people?</h2>
-          <p>Yes! Group Mode allows you to compare 3 to 7 people at the same time. The calculator ranks every unique pair within the group, shows the strongest cosmic relationships, and computes an overall "Group Vibe Score." It is perfect for families, friend groups, or work teams.</p>
           <h2>How are compatibility scores calculated?</h2>
           <p>We determine the precise degree of planetary placements on your birth date. Then, we analyze element interactions (Fire, Earth, Air, Water) and aspect patterns to generate compatibility scores across five key areas: Overall Harmony, Emotional Support, Communication Flow, Chemistry, and Conflict Risk.</p>
-          <h2>Is payment security guaranteed?</h2>
+          <h2>How accurate is zodiac compatibility?</h2>
+          <p>Sun sign compatibility is a starting point, not a verdict. It describes elemental tendencies - Fire with Air, Earth with Water - and the aspects between two charts. Treat a score as a prompt for conversation and reflection rather than a prediction about whether a relationship will work.</p>
+          <h2>What is the difference between Sun sign and Moon sign compatibility?</h2>
+          <p>Your Sun sign describes core identity and how you show up in the world. Your Moon sign describes emotional needs and how you seek comfort. Two people can have an easy Sun sign match and still clash emotionally, which is why our Moon sign compatibility tool looks at the Moon separately.</p>
+          <h2>What is life path compatibility?</h2>
+          <p>Life path compatibility is a numerology reading based on the digits of your birth date. It compares two life path numbers for shared strengths and friction points. It is a different lens from astrology, and our free life path compatibility calculator shows both side by side.</p>
+          <h2>Can I compare a group of people?</h2>
+          <p>Yes. Group Mode allows you to compare 3 to 7 people at the same time. The calculator ranks every unique pair within the group, shows the strongest cosmic relationships, and computes an overall Group Vibe Score. It is useful for families, friend groups, and work teams.</p>
+          <h2>Can I check compatibility with a crush or a coworker?</h2>
+          <p>Yes. Use the crush compatibility page for a quick read on a romantic interest, or team compatibility when you want to see how a small group works together. Both use the same birth-date-only input as the main calculator.</p>
+          <h2>How do I share my results with someone?</h2>
+          <p>Every result has a share link that opens the same reading for the person you send it to. The link contains only the result, never your email address, and you can ask us to delete a shared result at any time.</p>
+          <h2>What is the detailed PDF report?</h2>
+          <p>For a one-time purchase of 9.99 USD, you get a comprehensive 9-section PDF report detailing your match. It covers communication patterns, physical chemistry, emotional alignment, conflict resolution styles, and practical relationship guidance. The report is delivered securely to your email.</p>
+          <h2>Is payment secure?</h2>
           <p>Yes. All payments are processed securely by Stripe, a world-class payment provider. Match by Birth does not store, see, or process your credit card numbers on our servers.</p>
+          <h2>What is your refund policy?</h2>
+          <p>If a report does not arrive or arrives broken, email us and we will resend it or refund it. The refund policy page lists the full terms, including the window for requesting a refund on a delivered report.</p>
+          <h2>How does the weekly forecast subscription work?</h2>
+          <p>If you opt in, we will send you a weekly astrological compatibility guide containing relationship tips, forecasts, and guide articles. It is completely free, and you can unsubscribe at any time with a single click using the link at the bottom of any email.</p>
         </section>
       `
     },
     {
       route: 'contact',
       title: 'Contact Us | Match by Birth',
-      description: 'Get in touch with the Match by Birth team for report support, payment help, privacy requests, feedback, or press inquiries.',
+      description: 'Get in touch with the Match by Birth team for report support, payment help, privacy requests, corrections, press, or partnership inquiries.',
       content: `
         <header>
           <h1>Contact Us</h1>
@@ -195,7 +216,7 @@ function preRenderPages() {
           <h2>Email us</h2>
           <p>The fastest way to reach the Match by Birth team is email:</p>
           <p><strong><a href="mailto:redefynliving@gmail.com">redefynliving@gmail.com</a></strong></p>
-          <p>We typically reply within 1-2 business days. Including the details below helps us solve things in one reply instead of three.</p>
+          <p>One inbox handles everything below. We typically reply within 1-2 business days.</p>
 
           <h2>Report delivery and payment help</h2>
           <p>If you purchased a compatibility report and something went wrong - a missing or broken report link, a wrong email address at checkout, or a charge you don't recognize - email us with:</p>
@@ -212,8 +233,26 @@ function preRenderPages() {
           <h2>Privacy requests</h2>
           <p>You can ask us to delete a shared result, a purchased report, or your email from our systems at any time. Send the relevant link or address to <a href="mailto:redefynliving@gmail.com">redefynliving@gmail.com</a> and read the <a href="/privacy">privacy policy</a> for exactly what we store and why.</p>
 
+          <h2>Corrections and content feedback</h2>
+          <p>We publish guides on birthday twins, zodiac compatibility, moon signs, and life path numbers. If something in a guide is wrong, out of date, or explained badly, tell us the page URL and the sentence you mean. We correct errors in the article and note the update date at the top of the page.</p>
+          <p>We are not a clinical, legal, or financial service, so we cannot give advice about a specific relationship, a diagnosis, or a legal dispute - but we are glad to point you to the right guide.</p>
+
+          <h2>Press, partnerships, and link requests</h2>
+          <p>Writers, editors, and directory owners are welcome to get in touch. If you are adding Match by Birth to a roundup or resource list, here is what you need:</p>
+          <ul>
+            <li>Name: Match by Birth</li>
+            <li>URL: https://matchbybirth.com/</li>
+            <li>One-line description: Match by Birth shows what your birthday says about you and the people you share it with - birthday twin meaning, zodiac compatibility, and free birth chart tools.</li>
+            <li>Best link for a birthday twin roundup: https://matchbybirth.com/blog/same-birthday-compatibility-birthday-twins</li>
+            <li>Best link for a calculator roundup: https://matchbybirth.com/tools/life-path-compatibility</li>
+          </ul>
+          <p>For interviews or data questions, put "press" in the subject line and we will reply with quotes or figures within two business days.</p>
+
           <h2>Bugs and feedback</h2>
           <p>Something broken or confusing? Tell us the page URL, what you expected, what happened instead, and your device and browser. Feedback about readings, guides, and features is genuinely welcome - this site improves one email at a time.</p>
+
+          <h2>Before you write</h2>
+          <p>Many quick questions - birth time, privacy, how scores are calculated, refunds, and what a birthday twin is - are already answered on the <a href="/faq">FAQ page</a>. If your question is not there, email us and we will add it.</p>
         </article>
       `
     },
