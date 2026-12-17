@@ -187,6 +187,22 @@ function BlogPostPage() {
                     })}
                   </time>
                 </div>
+                {post.updatedAt && post.updatedAt !== post.date && (
+                  <>
+                    <span>•</span>
+                    <span>
+                      Updated {' '}
+                      <time dateTime={post.updatedAt}>
+                        {new Date(post.updatedAt).toLocaleDateString('en-US', {
+                          month: 'long',
+                          day: 'numeric',
+                          year: 'numeric',
+                          timeZone: 'UTC',
+                        })}
+                      </time>
+                    </span>
+                  </>
+                )}
                 <span>•</span>
                 <span>By <strong>{seo.authorName}</strong></span>
               </div>
