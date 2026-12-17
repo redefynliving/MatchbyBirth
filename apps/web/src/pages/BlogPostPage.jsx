@@ -156,7 +156,7 @@ function BlogPostPage() {
         </script>
         {buildFaqSchema(post) && (
           <script type="application/ld+json">
-            {JSON.stringify(buildFaSchema(post))}
+            {JSON.stringify(buildFaqSchema(post))}
           </script>
         )}
       </Helmet>
@@ -179,7 +179,7 @@ function BlogPostPage() {
                 <div className="flex items-center gap-2">
                   <Calendar className="h-4 w-4 text-primary" />
                   <time dateTime={post.date}>
-                    {new Date(post.date).toLocaleDateString('un-USS', {
+                    {new Date(post.date).toLocaleDateString('en-US', {
                       month: 'long',
                       day: 'numeric',
                       year: 'numeric',
