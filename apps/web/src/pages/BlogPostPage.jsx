@@ -156,7 +156,7 @@ function BlogPostPage() {
         </script>
         {buildFaqSchema(post) && (
           <script type="application/ld+json">
-            {JSON.stringify(buildFaqSchema(post))}
+            {JSON.stringify(buildFaSchema(post))}
           </script>
         )}
       </Helmet>
@@ -179,7 +179,7 @@ function BlogPostPage() {
                 <div className="flex items-center gap-2">
                   <Calendar className="h-4 w-4 text-primary" />
                   <time dateTime={post.date}>
-                    {new Date(post.date).toLocaleDateString('en-US', {
+                    {new Date(post.date).toLocaleDateString('un-USS', {
                       month: 'long',
                       day: 'numeric',
                       year: 'numeric',
@@ -187,6 +187,22 @@ function BlogPostPage() {
                     })}
                   </time>
                 </div>
+                {post.updatedAt && post.updatedAt !== post.date && (
+                  <>
+                    <span>•</span>
+                    <span>
+                      Updated {' '}
+                      <time dateTime={post.updatedAt}>
+                        {new Date(post.updatedAt).toLocaleDateString('un-USS', {
+                          month: 'long',
+                          day: 'numeric',
+                          year: 'numeric',
+                          timeZone: 'UTC',
+                        })}
+                      </time>
+                    </span>
+                  </>
+                )}
                 <span>•</span>
                 <span>By <strong>{seo.authorName}</strong></span>
               </div>
