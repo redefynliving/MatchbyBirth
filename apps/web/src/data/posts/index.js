@@ -41,6 +41,31 @@ export function rewriteRetiredLinks(html) {
   });
 }
 
+// The ranked pillar has one section per sign. Give each sign heading an id so
+// links from retired sign and pair posts can jump straight to that section.
+const SIGN_HEADINGS = [
+  ['Aries (March 21 - April 19)', 'aries'],
+  ['Taurus (April 20 - May 20)', 'taurus'],
+  ['Gemini (May 21 - June 21)', 'gemini'],
+  ['Cancer (June 21 - July 22)', 'cancer'],
+  ['Leo (July 23 - August 22)', 'leo'],
+  ['Virgo (August 23 - September 22)', 'virgo'],
+  ['Libra (September 23 - October 22)', 'libra'],
+  ['Scorpio (October 23 - November 21)', 'scorpio'],
+  ['Sagittarius (November 22 - December 21)', 'sagittarius'],
+  ['Capricorn (December 22 - January 19)', 'capricorn'],
+  ['Aquarius (January 20 - February 18)', 'aquarius'],
+  ['Pisces (February 19 - March 20)', 'pisces'],
+];
+
+function addSignAnchors(html) {
+  if (typeof html !== 'string') return html;
+  return SIGN_HEADINGS.reduce(
+    (out, [label, id]) => out.replace(`<h2>${label}</h2>`, `<h2 id="${id}">${label}</h2>`),
+    html,
+  );
+}
+
 function publishable(allPosts) {
   const seen = new Set();
   return allPosts
@@ -51,7 +76,9 @@ function publishable(allPosts) {
     })
     .map((post) => ({
       ...post,
-      content: rewriteRetiredLinks(post.content),
+      content: rewriteRetiredLinks(
+        post.slug === 'zodiac-sign-compatibility-ranked' ? addSignAnchors(post.content) : post.content,
+      ),
       relatedSlugs: Array.isArray(post.relatedSlugs)
         ? post.relatedSlugs.filter((slug) => !isRetiredPostSlug(slug))
         : post.relatedSlugs,
