@@ -28,6 +28,9 @@ function Footer() {
               <a href="https://www.saashub.com/match-by-birth?utm_source=badge&utm_campaign=badge&utm_content=match-by-birth&badge_variant=neutral&badge_kind=approved" target="_blank" rel="noreferrer">
                 <img src="https://cdn-b.saashub.com/img/badges/approved-neutral.png?v=1" alt="Match by Birth badge" style={{ maxWidth: '150px' }} />
               </a>
+              <a href="https://curlship.com" target="_blank" rel="noreferrer" className="inline-block mt-2">
+                <img src="https://curlship.com/badge.svg" alt="Listed on CurlShip" width="120" height="20" />
+              </a>
             </div>
           </div>
 
