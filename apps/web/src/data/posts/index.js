@@ -21,12 +21,49 @@ const posts = [...part1, ...part2, ...part3, ...part4, ...part5, ...part6, ...pa
 // crawlers never hop through a redirect.
 const BLOG_LINK_PATTERN = /href=(["'])(?:https:\/\/(?:www\.)?matchbybirth\.com)?\/blog\/([a-z0-9-]+)\/?(#[^"']*)?\1/g;
 
+const RANKED_PILLAR = '/blog/zodiac-sign-compatibility-ranked';
+const SIGN_ANCHORS = ['aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo', 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'];
+
+// Retired sign and pair posts fold into the ranked pillar. Send those links to
+// the matching sign section instead of the top of the page.
+function signAnchorFor(slug) {
+  const first = String(slug).split('-')[0];
+  return SIGN_ANCHORS.includes(first) ? `#${first}` : '';
+}
+
 export function rewriteRetiredLinks(html) {
   if (typeof html !== 'string') return html;
   return html.replace(BLOG_LINK_PATTERN, (match, quote, slug, hash = '') => {
     const target = getRetiredRedirect(slug);
-    return target ? `href=${quote}${target}${quote}` : match;
+    if (!target) return match;
+    const anchor = hash || (target === RANKED_PILLAR ? signAnchorFor(slug) : '');
+    return `href=${quote}${target}${anchor}${quote}`;
   });
+}
+
+// The ranked pillar has one section per sign. Give each sign heading an id so
+// links from retired sign and pair posts can jump straight to that section.
+const SIGN_HEADINGS = [
+  ['Aries (March 21 - April 19)', 'aries'],
+  ['Taurus (April 20 - May 20)', 'taurus'],
+  ['Gemini (May 21 - June 21)', 'gemini'],
+  ['Cancer (June 21 - July 22)', 'cancer'],
+  ['Leo (July 23 - August 22)', 'leo'],
+  ['Virgo (August 23 - September 22)', 'virgo'],
+  ['Libra (September 23 - October 22)', 'libra'],
+  ['Scorpio (October 23 - November 21)', 'scorpio'],
+  ['Sagittarius (November 22 - December 21)', 'sagittarius'],
+  ['Capricorn (December 22 - January 19)', 'capricorn'],
+  ['Aquarius (January 20 - February 18)', 'aquarius'],
+  ['Pisces (February 19 - March 20)', 'pisces'],
+];
+
+function addSignAnchors(html) {
+  if (typeof html !== 'string') return html;
+  return SIGN_HEADINGS.reduce(
+    (out, [label, id]) => out.replace(`<h2>${label}</h2>`, `<h2 id="${id}">${label}</h2>`),
+    html,
+  );
 }
 
 function publishable(allPosts) {
@@ -39,7 +76,9 @@ function publishable(allPosts) {
     })
     .map((post) => ({
       ...post,
-      content: rewriteRetiredLinks(post.content),
+      content: rewriteRetiredLinks(
+        post.slug === 'zodiac-sign-compatibility-ranked' ? addSignAnchors(post.content) : post.content,
+      ),
       relatedSlugs: Array.isArray(post.relatedSlugs)
         ? post.relatedSlugs.filter((slug) => !isRetiredPostSlug(slug))
         : post.relatedSlugs,
