@@ -12,10 +12,22 @@ import {
   renderExplainerHtml,
 } from '../apps/web/src/data/toolPageContent.js';
 import { GIFT_CONTENT } from '../apps/web/src/data/giftPageContent.js';
+import { getLifePathCompatibility } from '../apps/web/src/lib/lifePath.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, '../dist/apps/web');
 const TEMPLATE_PATH = path.join(DIST_DIR, 'index.html');
+
+function renderLifePathPairsHtml() {
+  const rows = [];
+  for (let a = 1; a <= 9; a += 1) {
+    for (let b = a; b <= 9; b += 1) {
+      const r = getLifePathCompatibility(a, b);
+      if (r) rows.push('<tr><td>Life Path ' + a + ' and ' + b + ' compatibility</td><td>' + r.score + '</td><td>' + r.pattern + '</td></tr>');
+    }
+  }
+  return '<h2>Every life path pairing, scored</h2><p>All 45 pairings between root numbers 1 and 9, with the score the calculator uses and the pattern behind it. Master numbers 11, 22 and 33 use the root number (2, 4 and 6) and add two points.</p><table><thead><tr><th>Pairing</th><th>Score</th><th>Pattern</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>';
+}
 
 function escapeXml(unsafe) {
   return unsafe.replace(/[<>&'"]/g, (c) => {
@@ -539,6 +551,7 @@ function preRenderPages() {
           <p>Life Path 1 tends to flow more easily with 3, 5, and 8, while pairings with 4, 6, and 7 may need more translation. Life Path 2 tends to flow with 4, 6, and 9. Life Path 3 tends to flow with 1, 5, and 9. Life Path 4 tends to flow with 2, 6, and 8. Life Path 5 tends to flow with 1, 3, and 9. Life Path 6 tends to flow with 2, 4, and 9. Life Path 7 tends to flow with 4, 6, and 9. Life Path 8 tends to flow with 1, 4, and 6. Life Path 9 tends to flow with 2, 3, and 6.</p>
           <h2>Life Path 1 and 4 compatibility</h2>
           <p>Life Path 1 and 4 can feel productive but firm: 1 pushes for movement while 4 protects structure. The pairing works best when both people agree on who leads, what stays flexible, and which promises cannot move.</p>
+          ${renderLifePathPairsHtml()}
           ${renderExplainerHtml(LIFE_PATH_CONTENT)}
           <h2>Related guides</h2>
           <p>Read the <a href="/blog/how-to-calculate-life-path-number">how to calculate your Life Path number</a>, read <a href="/blog/life-path-in-friendships">Life Path numbers in friendships</a>, or see <a href="/blog/expression-number-compatibility">Expression number compatibility</a>.</p>
