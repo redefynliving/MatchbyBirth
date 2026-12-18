@@ -14,6 +14,7 @@ import part9 from './posts-legacy-part9.js';
 import part10 from './posts-legacy-part10.js';
 import part11 from './posts-legacy-part11.js';
 import { getRetiredRedirect, isRetiredPostSlug } from './retired-posts.js';
+import { appendBirthdayTwinLink } from '../birthdayTwinLinks.js';
 
 const posts = [...part1, ...part2, ...part3, ...part4, ...part5, ...part6, ...part7, ...part8, ...part9, ...part10, ...part11];
 
@@ -77,7 +78,10 @@ function publishable(allPosts) {
     .map((post) => ({
       ...post,
       content: rewriteRetiredLinks(
-        post.slug === 'zodiac-sign-compatibility-ranked' ? addSignAnchors(post.content) : post.content,
+        appendBirthdayTwinLink(
+          post.slug,
+          post.slug === 'zodiac-sign-compatibility-ranked' ? addSignAnchors(post.content) : post.content,
+        ),
       ),
       relatedSlugs: Array.isArray(post.relatedSlugs)
         ? post.relatedSlugs.filter((slug) => !isRetiredPostSlug(slug))

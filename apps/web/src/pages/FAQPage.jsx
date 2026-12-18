@@ -12,6 +12,7 @@ const FAQS = [
   {
     q: 'What is a birthday twin?',
     a: 'A birthday twin is someone who shares your birthday - the same month and day - whether or not you were born in the same year. Some people use the term only for an exact date match. Our guide to birthday twin meaning explains how rare it is, what birthday twins tend to share, and whether sharing a birthday says anything about compatibility.',
+    link: { href: '/blog/same-birthday-compatibility-birthday-twins', label: 'Read the birthday twin guide' },
   },
   {
     q: 'Is Match by Birth free?',
@@ -114,6 +115,14 @@ function FAQPage() {
                   </AccordionTrigger>
                   <AccordionContent className="pb-4 leading-relaxed text-muted-foreground text-sm md:text-base">
                     {faq.a}
+                    {faq.link ? (
+                      <>
+                        {' '}
+                        <a href={faq.link.href} className="font-medium text-primary underline underline-offset-2">
+                          {faq.link.label}
+                        </a>
+                      </>
+                    ) : null}
                   </AccordionContent>
                 </AccordionItem>
               ))}
