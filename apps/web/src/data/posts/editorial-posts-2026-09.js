@@ -3,8 +3,8 @@ const editorialPosts = [
   {
     slug: "zodiac-sign-compatibility-ranked",
     title: "Zodiac Compatibility, Ranked: Every Sign's Best and Hardest Matches",
-    metaTitle: "Most Compatible Zodiac Signs, Ranked for All 12 Signs",
     date: "2026-09-28",
+    metaTitle: "Most Compatible Zodiac Signs, Ranked for All 12 Signs",
     description: "What are the most compatible zodiac signs? All 12 ranked with their best and hardest matches, and the element and modality logic behind each pairing.",
     tags: ["zodiac", "compatibility", "sign-guide", "rankings", "love"],
     category: "sign-guide",
