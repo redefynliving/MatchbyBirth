@@ -17,7 +17,8 @@ const postsPart = [
   },
   {
     "slug": "moon-signs-emotional-compatibility",
-    "title": "Moon Signs and Emotional Compatibility: Why Feelings Decide the Real Match",\n    "metaTitle": "Zodiac Signs and Emotional Healing: Moon Sign Compatibility",
+    "title": "Moon Signs and Emotional Compatibility: Why Feelings Decide the Real Match",
+    "metaTitle": "Zodiac Signs and Emotional Healing: Moon Sign Compatibility",
     "date": "2026-06-24",
     "description": "Moon signs reveal what people need to feel safe, loved, and understood. Learn how lunar placements shape emotional compatibility in relationships, friendship, and family.",
     "tags": [
