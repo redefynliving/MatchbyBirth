@@ -156,7 +156,7 @@ function TeamCompatibilityPage() {
                 Team compatibility is a lens on working styles, not a measure of skill or a substitute for management judgment. Match by Birth gives your team language for what they already notice: pace, communication, and where friction comes from.
               </p>
               <p>
-                For the thinking behind the system, read <Link to="/how-it-works" className="font-semibold text-primary hover:underline">how Match by Birth works</Link>. For more on the workplace angle, see our guide on <Link to="/blog/compatibility-for-teams" className="font-semibold text-primary hover:underline">birth-chart compatibility for teams</Link>.
+                For the thinking behind the system, read <Link to="/how-it-works" className="font-semibold text-primary hover:underline">how Match by Birth works</Link>. For more on the workplace angle, see our guide on <Link to="/blog/compatibility-for-teams" className="font-semibold text-primary hover:underline">birth-chart compatibility for teams</Link>. If two teammates share a birthday, <Link to="/blog/same-birthday-compatibility-birthday-twins" className="font-semibold text-primary hover:underline">what it means to be a birthday twin</Link> explains that overlap.
               </p>
             </div>
           </div>
