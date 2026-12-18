@@ -105,8 +105,8 @@ export const HOME_CONTENT = {
 
 export const CRUSH_CONTENT = {
   path: '/tools/crush-birthday-compatibility',
-  seoTitle: 'Crush Birthday Compatibility: Compare Birthdays Free | Match by Birth',
-  seoDescription: 'Enter your birthday and your crush\'s to get a private romantic compatibility score, the five areas behind it, your strongest area, a watch area and a conversation prompt.',
+  seoTitle: 'Crush Birthday Compatibility Calculator: Free Birthday Match Test',
+  seoDescription: 'Crush birthday compatibility calculator: enter two birthdays to see your romantic match score, the five areas behind it and what to talk about next. Free and private.',
   explainer: {
     eyebrow: 'How it works',
     heading: 'How the crush compatibility score is worked out',
@@ -241,6 +241,14 @@ export const LIFE_PATH_CONTENT = {
     {
       question: 'Why is my score different from the main calculator?',
       answer: 'The main calculator scores Sun-sign elements and five relationship areas. This page scores numerology only, so the two numbers measure different things and will not always agree.',
+    },
+    {
+      question: 'What is Life Path 1 and 6 compatibility?',
+      answer: 'In the table on this page, Life Path 1 and 6 score 68: ambition meeting responsibility. Life Path 1 wants to move and decide quickly, while Life Path 6 wants to care for people and keep commitments. It works when each respects what the other is protecting.',
+    },
+    {
+      question: 'What is Life Path 4 compatibility like?',
+      answer: 'Life Path 4 pairs most smoothly with 2, 6 and 8, and needs more translation with 1, 3 and 5. Life Path 4 brings reliability and standards; friction shows up when a partner wants to change plans quickly.',
     },
   ],
 };

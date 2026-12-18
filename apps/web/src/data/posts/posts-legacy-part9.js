@@ -2,7 +2,7 @@ const postsPart = [
   {
     "slug": "jupiter-signs-compatibility-meaning",
     "title": "Jupiter Signs: How Your Jupiter Placement Shapes Love, Luck & Compatibility",
-    "metaTitle": "Jupiter Signs: Love, Luck and Compatibility Meaning | Match by Birth",
+    "metaTitle": "Jupiter Signs: Love, Luck and Compatibility Meaning",
     "date": "2026-08-27",
     "updatedAt": "2026-08-28",
     "description": "Jupiter in your birth chart reveals where you grow, what you attract, and how you love at full volume. Here is what each Jupiter sign means for relationships.",

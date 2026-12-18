@@ -13,6 +13,7 @@ import { buildResultNavigation } from '@/lib/result-navigation.js';
 import {
   calculateLifePathNumber,
   compareLifePaths,
+  getLifePathCompatibility,
   getLifePathProfile,
   lifePathMeanings,
 } from '@/lib/lifePath.js';
@@ -34,6 +35,14 @@ const compatibilityChart = [
   { number: '8', easyFlow: '1, 4, 6', moreTranslation: '2, 3', need: 'Shared ambition without control becoming the measure of love.' },
   { number: '9', easyFlow: '2, 3, 6', moreTranslation: '1, 4', need: 'Compassion with clear limits and specific asks.' },
 ];
+
+const lifePathPairRows = [];
+for (let a = 1; a <= 9; a += 1) {
+  for (let b = a; b <= 9; b += 1) {
+    const result = getLifePathCompatibility(a, b);
+    if (result) lifePathPairRows.push({ a, b, score: result.score, pattern: result.pattern });
+  }
+}
 
 const readingModes = [
   {
@@ -553,6 +562,21 @@ function LifePathCompatibilityPage() {
             <p className="mt-5 text-center text-sm leading-relaxed text-muted-foreground">
               Want the zodiac layer too? Try the <Link to="/#calculator" className="font-semibold text-primary hover:underline">birth date compatibility calculator</Link> or read <Link to="/how-it-works" className="font-semibold text-primary hover:underline">how Match by Birth works</Link>.
             </p>
+            <div className="mt-12">
+              <h3 className="text-center text-2xl font-semibold tracking-tight md:text-3xl">Every life path pairing, scored</h3>
+              <p className="mx-auto mt-3 max-w-3xl text-center text-sm leading-relaxed text-muted-foreground">
+                All 45 pairings between root numbers 1 and 9, with the score the calculator uses and the pattern behind it. Master numbers 11, 22 and 33 use the root number (2, 4 and 6) and add two points.
+              </p>
+              <div className="mt-6 overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+                {lifePathPairRows.map((row) => (
+                  <div key={`${row.a}-${row.b}`} className="grid gap-2 border-b border-border p-4 last:border-b-0 md:grid-cols-[1.15fr_0.3fr_1.6fr] md:items-center">
+                    <h4 className="font-semibold text-foreground">Life Path {row.a} and {row.b} compatibility</h4>
+                    <p className="text-sm font-semibold text-primary">{row.score}</p>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{row.pattern}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
