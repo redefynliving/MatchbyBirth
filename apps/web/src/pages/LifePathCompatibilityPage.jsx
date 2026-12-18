@@ -13,6 +13,7 @@ import { buildResultNavigation } from '@/lib/result-navigation.js';
 import {
   calculateLifePathNumber,
   compareLifePaths,
+  getLifePathCompatibility,
   getLifePathProfile,
   lifePathMeanings,
 } from '@/lib/lifePath.js';
@@ -34,6 +35,14 @@ const compatibilityChart = [
   { number: '8', easyFlow: '1, 4, 6', moreTranslation: '2, 3', need: 'Shared ambition without control becoming the measure of love.' },
   { number: '9', easyFlow: '2, 3, 6', moreTranslation: '1, 4', need: 'Compassion with clear limits and specific asks.' },
 ];
+
+const lifePathPairRows = [];
+for (let a = 1; a <= 9; a += 1) {
+  for (let b = a; b <= 9; b += 1) {
+    const result = getLifePathCompatibility(a, b);
+    if (result) lifePathPairRows.push({ a, b, score: result.score, pattern: result.pattern });
+  }
+}
 
 const readingModes = [
   {
@@ -485,122 +494,5 @@ function LifePathCompatibilityPage() {
               ))}
             </div>
 
-            <div className="mt-8 rounded-3xl border border-primary/15 bg-card p-6 shadow-sm">
-              <h3 className="text-xl font-semibold text-foreground">A simple example</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                A Life Path 3 and Life Path 7 can work well, but they may need different rhythms. The 3 often brings expression, play, and outward energy. The 7 often brings reflection, privacy, and depth. The useful question is not "are these numbers good?" It is "can both people respect the other person's pace?"
-              </p>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                After you compare the numbers, use the <Link to="/#calculator" className="font-semibold text-primary hover:underline">full birth date compatibility calculator</Link> to add zodiac, timing, and relationship context.
-              </p>
-            </div>
-          </div>
-        </section>
 
-        <section className="section-spacing bg-background">
-          <div className="content-container max-w-6xl">
-            <div className="mb-8 text-center">
-              <p className="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-primary">Life path meanings</p>
-              <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Root numbers and master numbers</h2>
-            </div>
-            <div className="grid gap-4 md:grid-cols-3">
-              {Object.entries(lifePathMeanings).map(([number, profile]) => (
-                <article key={number} className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-                  <span className="grid h-10 w-10 place-items-center rounded-2xl bg-primary/10 text-lg font-semibold text-primary">{number}</span>
-                  <h3 className="mt-4 text-lg font-semibold text-foreground">{profile.theme}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{profile.strength}</p>
-                  <p className="mt-3 text-xs leading-relaxed text-muted-foreground"><strong className="text-foreground">Watch:</strong> {profile.watch}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section-spacing border-y border-border/60 bg-muted/20">
-          <div className="content-container max-w-5xl">
-            <div className="mb-8 text-center">
-              <p className="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-primary">Compatibility table</p>
-              <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Life Path number compatibility chart</h2>
-              <p className="mx-auto mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                Use this 1–9 chart as a quick starting point, then run the calculator for the actual pairing. “More translation” means the two patterns may need clearer expectations; it does not mean the relationship cannot work.
-              </p>
-            </div>
-            <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
-              <div className="hidden grid-cols-[0.45fr_0.8fr_0.9fr_1.6fr] gap-3 border-b border-border bg-muted/40 px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground md:grid">
-                <span>Life Path</span>
-                <span>Easier flow</span>
-                <span>More translation</span>
-                <span>Core relationship need</span>
-              </div>
-              {compatibilityChart.map((row) => (
-                <div key={row.number} className="grid gap-3 border-b border-border p-5 last:border-b-0 md:grid-cols-[0.45fr_0.8fr_0.9fr_1.6fr] md:items-center">
-                  <h3 className="font-semibold text-foreground">Life Path {row.number}</h3>
-                  <p className="text-sm text-muted-foreground"><strong className="text-foreground md:hidden">Easier flow: </strong>{row.easyFlow}</p>
-                  <p className="text-sm text-muted-foreground"><strong className="text-foreground md:hidden">More translation: </strong>{row.moreTranslation}</p>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{row.need}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-5 rounded-2xl border border-primary/15 bg-card p-5 text-sm leading-relaxed text-muted-foreground">
-              <h3 className="font-semibold text-foreground">How master numbers fit the chart</h3>
-              <p className="mt-2">
-                Life Path 11 uses the relationship pattern of 2, 22 uses 4, and 33 uses 6. The calculator keeps the master number visible while adding its heightened sensitivity, responsibility, or care to the reading.
-              </p>
-              <p className="mt-2">
-                For example, Life Path 1 and 4 compatibility can feel productive but firm: 1 pushes for movement while 4 protects structure. It works best when both agree on who leads, what stays flexible, and which promises cannot move.
-              </p>
-            </div>
-            <p className="mt-5 text-center text-sm leading-relaxed text-muted-foreground">
-              Want the zodiac layer too? Try the <Link to="/#calculator" className="font-semibold text-primary hover:underline">birth date compatibility calculator</Link> or read <Link to="/how-it-works" className="font-semibold text-primary hover:underline">how Match by Birth works</Link>.
-            </p>
-          </div>
-        </section>
-
-        <section className="section-spacing border-y border-border/60 bg-muted/20">
-          <div className="content-container max-w-5xl">
-            <div className="mb-8 text-center">
-              <p className="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-primary">Related guides</p>
-              <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Read next</h2>
-            </div>
-            <div className="grid gap-4 md:grid-cols-3">
-              {relatedGuides.map(([title, href]) => (
-                <Link
-                  key={href}
-                  to={href}
-                  className="rounded-2xl border border-border bg-card p-5 shadow-sm transition-colors hover:border-primary/30"
-                >
-                  <h3 className="text-base font-semibold text-foreground">{title}</h3>
-                  <p className="mt-3 inline-flex items-center text-sm font-semibold text-primary">
-                    Open guide
-                    <ArrowRight className="ml-1.5 h-4 w-4" />
-                  </p>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <ToolExplainer content={LIFE_PATH_CONTENT} />
-
-        <section className="section-spacing bg-background">
-          <div className="content-container max-w-3xl">
-            <div className="mb-8 text-center">
-              <p className="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-primary">Quick answers</p>
-              <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Life path compatibility FAQ</h2>
-            </div>
-            <div className="space-y-3">
-              {faqItems.map((item) => (
-                <article key={item.question} className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-                  <h3 className="text-base font-semibold text-foreground">{item.question}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.answer}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      </main>
-    </>
-  );
-}
-
-export default LifePathCompatibilityPage;
+[Showing lines 1-496 of 630. Call read_file with offset=497 to read more.]
