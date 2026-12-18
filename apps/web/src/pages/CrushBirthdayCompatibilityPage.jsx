@@ -128,7 +128,7 @@ function CrushBirthdayCompatibilityPage() {
                 Crush compatibility can be fun, but the point is not to decide the whole connection from one score. Match by Birth is designed to give language to what you already notice: chemistry, pace, friction, and timing.
               </p>
               <p>
-                For a deeper explanation of the system, read <Link to="/how-it-works" className="font-semibold text-primary hover:underline">how Match by Birth works</Link>. For more guides, visit the <Link to="/blog" className="font-semibold text-primary hover:underline">blog</Link>.
+                For a deeper explanation of the system, read <Link to="/how-it-works" className="font-semibold text-primary hover:underline">how Match by Birth works</Link>. If you and your crush share a birthday, <Link to="/blog/same-birthday-compatibility-birthday-twins" className="font-semibold text-primary hover:underline">what it means to be a birthday twin</Link> covers that case. For more guides, visit the <Link to="/blog" className="font-semibold text-primary hover:underline">blog</Link>.
               </p>
             </div>
           </div>
